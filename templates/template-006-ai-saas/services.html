@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解決方案與服務 | AI SAAS - 三大企業自動化模組</title>
+    <meta name="description" content="AI SAAS 研發三大核心系統：智慧工作流代理、自動化數據分析管線、與企業客製微調大模型。為各行各業注入極速數位引擎。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="tech-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="tech-logo">AI SAAS</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 tech-nav-menu">
+                <a href="index.html" class="tech-nav-link">首頁</a>
+                <a href="about.html" class="tech-nav-link">關於願景</a>
+                <a href="services.html" class="tech-nav-link active">解決方案</a>
+                <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+                <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+                <a href="faq.html" class="tech-nav-link">常見問題</a>
+                <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+                <a href="process.html" class="tech-nav-link">導入流程</a>
+                <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+                <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+            </nav>
+            <div class="d-flex align-items-center gap-2">
+                <a href="booking.html" class="btn-neon-pill d-none d-sm-inline-block">免費試用</a>
+                <button class="hamburger-btn" id="tech-burger-btn"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="tech-overlay" id="tech-overlay"></div>
+    <div class="tech-drawer" id="tech-drawer">
+        <button class="tech-drawer-close btn btn-close-white" id="tech-drawer-close" style="background:none; border:none; color:white; font-size:2rem; align-self:flex-end;">&times;</button>
+        <a href="index.html" class="tech-nav-link">首頁</a>
+        <a href="about.html" class="tech-nav-link">關於願景</a>
+        <a href="services.html" class="tech-nav-link active">解決方案</a>
+        <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+        <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+        <a href="faq.html" class="tech-nav-link">常見問題</a>
+        <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+        <a href="process.html" class="tech-nav-link">導入流程</a>
+        <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+        <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-100 border-bottom border-secondary">
+            <div class="container">
+                <span class="hero-tagline">Our Services</span>
+                <h1 class="text-light mt-2">企業級自動化解決方案</h1>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Service 1 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="bento-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-2 border border-secondary rounded-4 mb-4">
+                                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500" alt="工作流代理" class="img-fluid rounded-3">
+                                </div>
+                                <h3 class="text-light h4 mb-3">智慧工作流代理 (Workflow Agents)</h3>
+                                <p class="text-muted small">
+                                    自主分析日誌、讀取跨平台檔案，以 AI 代理自主排程並處理繁複的辦公步驟。
+                                </p>
+                            </div>
+                            <a href="service-detail.html" class="btn-outline-neon w-100 mt-4 text-center">瞭解架構細節</a>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="bento-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-2 border border-secondary rounded-4 mb-4">
+                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500" alt="數據管線" class="img-fluid rounded-3">
+                                </div>
+                                <h3 class="text-light h4 mb-3">自動化數據管線 (Data Pipelines)</h3>
+                                <p class="text-muted small">
+                                    秒級 ETL 數據抽取，透過機器學習模型即時產出洞察與視覺圖表，優化商業指標。
+                                </p>
+                            </div>
+                            <a href="booking.html" class="btn-outline-neon w-100 mt-4 text-center">開始試用模組</a>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="bento-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-2 border border-secondary rounded-4 mb-4">
+                                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500" alt="微調大模型" class="img-fluid rounded-3">
+                                </div>
+                                <h3 class="text-light h4 mb-3">專屬客製微調 LLM</h3>
+                                <p class="text-muted small">
+                                    為企業導入封閉式大語言模型微調（Fine-tuning），保證業務知識庫完美對齊。
+                                </p>
+                            </div>
+                            <a href="contact.html" class="btn-outline-neon w-100 mt-4 text-center">聯絡顧問諮詢</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-black border-top border-secondary">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="tech-logo">AI SAAS</div>
+                    <p class="text-muted small">智能化工作流程自動化平台。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-light mb-3">技術中心</h5>
+                    <p class="text-muted small">台北市信義區忠孝東路五段 101 號</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-light mb-3">資源連結</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5">
+                        <a href="#" class="text-light opacity-75"><i class="bi bg-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="text-center text-muted small">&copy; 2026 AI SAAS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+/* Jazz Club Retro Style Sheet */
+
+:root {
+    --jazz-bg: #111113;
+    --jazz-panel: #1a1a1f;
+    --jazz-border: rgba(197, 160, 89, 0.15);
+    --jazz-border-light: rgba(197, 160, 89, 0.3);
+    --jazz-primary: #c5a059; /* Brass Gold */
+    --jazz-accent: #7a1c1c;  /* Crimson Red */
+    --jazz-text: #f3f4f6;
+    --jazz-text-muted: #a0a0a9;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-display: 'Cinzel', serif;
+}
+
+body {
+    background-color: var(--jazz-bg);
+    color: var(--jazz-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+    letter-spacing: 0.05em;
+}
+
+.text-muted {
+    color: var(--jazz-text-muted) !important;
+}
+.font-serif {
+    font-family: var(--font-serif);
+}
+.font-display {
+    font-family: var(--font-display);
+    letter-spacing: 2px;
+}
+
+/* Header & Navigation */
+.jazz-header {
+    background: rgba(17, 17, 19, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--jazz-border);
+}
+.jazz-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--jazz-primary) !important;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.jazz-nav-link {
+    font-family: var(--font-display);
+    color: var(--jazz-text-muted) !important;
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+.jazz-nav-link:hover, .jazz-nav-link.active {
+    color: var(--jazz-primary) !important;
+}
+
+.hamburger-toggle {
+    background: none;
+    border: 1px solid var(--jazz-primary);
+    color: var(--jazz-primary);
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1.4rem;
+}
+
+/* Mobile Drawer */
+.jazz-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(5px);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.jazz-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.jazz-drawer {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background: var(--jazz-bg);
+    border-left: 2px solid var(--jazz-primary);
+    z-index: 1050;
+    transition: right 0.3s ease;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.jazz-drawer.open {
+    right: 0;
+}
+.jazz-drawer .jazz-nav-link {
+    font-size: 1.1rem;
+    padding: 0.6rem 0 !important;
+}
+
+/* Stage Spotlight Hero */
+.jazz-hero {
+    min-height: 80vh;
+    background: radial-gradient(circle at top, rgba(253, 224, 71, 0.08) 0%, rgba(17, 17, 19, 1) 75%);
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 100px 0;
+}
+
+/* Vinyl Player Mockup */
+.vinyl-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto;
+}
+.vinyl-record {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #222 25%, #050505 50%, #222 70%, #000 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 10px rgba(255,255,255,0.2);
+    position: relative;
+    animation: spin 6s linear infinite;
+    animation-play-state: paused;
+}
+.vinyl-record.playing {
+    animation-play-state: running;
+}
+.vinyl-label {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 90px; height: 90px;
+    background: var(--jazz-primary);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 3px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #000;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+.vinyl-center-hole {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 12px; height: 12px;
+    background: var(--jazz-bg);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid #000;
+}
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Gig Lineup Table */
+.lineup-table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    width: 100%;
+}
+.lineup-row {
+    background: var(--jazz-panel);
+    border: 1px solid var(--jazz-border);
+    transition: all 0.3s ease;
+}
+.lineup-row:hover {
+    border-color: var(--jazz-primary);
+    transform: translateX(5px);
+}
+.lineup-cell {
+    padding: 1.2rem;
+    border-top: 1px solid var(--jazz-border);
+    border-bottom: 1px solid var(--jazz-border);
+}
+.lineup-cell:first-child {
+    border-left: 1px solid var(--jazz-border);
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+.lineup-cell:last-child {
+    border-right: 1px solid var(--jazz-border);
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* Velvet Retro Card */
+.jazz-card {
+    background: var(--jazz-panel);
+    border: 1px solid var(--jazz-border);
+    padding: 2.5rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+.jazz-card:hover {
+    border-color: var(--jazz-primary);
+    box-shadow: 0 10px 25px rgba(197, 160, 89, 0.08);
+}
+
+/* Premium Buttons */
+.jazz-btn {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 1rem 2.5rem;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+.jazz-btn-gold {
+    background: var(--jazz-primary);
+    color: #000;
+    border: 1px solid var(--jazz-primary);
+}
+.jazz-btn-gold:hover {
+    background: transparent;
+    color: var(--jazz-primary);
+}
+.jazz-btn-outline {
+    background: transparent;
+    color: var(--jazz-primary);
+    border: 1px solid var(--jazz-border-light);
+}
+.jazz-btn-outline:hover {
+    border-color: var(--jazz-primary);
+    background: rgba(197, 160, 89, 0.05);
+}
+
+/* Forms */
+.jazz-input {
+    background: #15151a !important;
+    border: 1px solid var(--jazz-border) !important;
+    color: #ffffff !important;
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+}
+.jazz-input:focus {
+    background: #1d1d24 !important;
+    border-color: var(--jazz-primary) !important;
+    box-shadow: none;
+    outline: none;
+}
+.jazz-input option {
+    background-color: #15151a !important;
+    color: #ffffff !important;
+}
+.form-label {
+    color: #ffffff !important;
+}
+::placeholder {
+    color: #66666e !important;
+}
+
+/* Accordion */
+.jazz-faq-question {
+    cursor: pointer;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--jazz-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-family: var(--font-display);
+}
+.jazz-faq-answer {
+    padding: 1rem 0;
+    color: var(--jazz-text-muted);
+    border-bottom: 1px solid var(--jazz-border);
+    display: none;
+}
+
+/* Breadcrumb */
+.jazz-breadcrumb {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--jazz-text-muted);
+    margin-bottom: 2rem;
+}
+.jazz-breadcrumb a {
+    color: var(--jazz-text-muted);
+    text-decoration: none;
+}
+.jazz-breadcrumb a:hover {
+    color: var(--jazz-primary);
+}

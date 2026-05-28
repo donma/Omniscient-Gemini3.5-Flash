@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學員佳績 | 啟航語文學院 Vanguard Language Academy</title>
+  <meta name="description" content="瀏覽啟航語文學院的優異學員高分佳績榜，包括多益金色證照、雅思考試高分錄取海外名校，以及學員真實見證。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Portfolio layout */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 10px 24px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-tab.active, .filter-tab:hover {
+      border-color: var(--primary-color);
+      background-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .portfolio-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: var(--transition);
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-badge-wrap {
+      height: 160px;
+      background: linear-gradient(135deg, #0d6efd 0%, #ffca28 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: var(--font-display);
+      position: relative;
+    }
+
+    .score-badge-val {
+      font-size: 42px;
+      font-weight: 800;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .score-badge-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    .portfolio-info {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .portfolio-student {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .portfolio-program {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-bottom: 12px;
+    }
+
+    .portfolio-story {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .portfolio-school-tag {
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 992px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">VANGUARD</span>
+          <span class="logo-sub">啟航語文學院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">核心課程</a></li>
+        <li><a href="portfolio.html" class="active">學員佳績</a></li>
+        <li><a href="process.html">學習路徑</a></li>
+        <li><a href="reviews.html">好評見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">免費預約試聽</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">STUDENT HALL OF FAME</span>
+      <h1 class="hero-title">啟航學員高分<span>榮譽榜</span></h1>
+      <p class="hero-description">看見學員如何透過專業中外師雙管齊下輔導，取得理想金色證照，成功敲開國際名校與百強外商大門。</p>
+    </div>
+  </section>
+
+  <!-- Portfolio Grid -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="filter-tabs">
+        <span class="filter-tab active">全部佳績</span>
+        <span class="filter-tab">雅思 (IELTS)</span>
+        <span class="filter-tab">多益 (TOEIC)</span>
+        <span class="filter-tab">商務口說</span>
+        <span class="filter-tab">兒童英語</span>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- Student 1 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">IELTS 7.5</span>
+            <span class="score-badge-label">雅思衝刺保分班</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">陳映彤 (Sunny Chen)</h3>
+            <span class="portfolio-program">雅思 8 週高分衝刺班</span>
+            <p class="portfolio-story">「David 老師的一對一口說仿真特訓，徹底改掉了我台灣腔的中式思維！每週的寫作批改更讓我寫出高分的學術銜接文法句型，只用8週就拿到出國門檻分數！」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-building-columns"></i> 錄取：英國倫敦大學學院 (UCL)
+            </div>
+          </div>
+        </div>
+
+        <!-- Student 2 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">TOEIC 945</span>
+            <span class="score-badge-label">多益金色證照班</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">李偉誠 (Alvin Lee)</h3>
+            <span class="portfolio-program">多益金色證照特訓班</span>
+            <p class="portfolio-story">「Helens 老師整理的文法錯誤筆記簡直是神物！以前做題總是時間不夠，老師教的閱讀速讀定位法，讓我寫完多益考卷時還有整整10分鐘可以檢查！」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-building-columns"></i> 成功應聘：外商微軟產品經理
+            </div>
+          </div>
+        </div>
+
+        <!-- Student 3 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">IELTS 8.0</span>
+            <span class="score-badge-label">雅思出國精修班</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">張雅筑 (Peggy Chang)</h3>
+            <span class="portfolio-program">一對一雅思特訓方案</span>
+            <p class="portfolio-story">「非常感謝啟航的雙師制，除了有前官方考官 David 對我的聽說發音吹毛求疵，課後中師助教更是隨傳隨解答，連半夜發問文法盲點都能得到超細心回覆！」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-building-columns"></i> 錄取：澳洲墨爾本大學
+            </div>
+          </div>
+        </div>
+
+        <!-- Student 4 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">Oral C1</span>
+            <span class="score-badge-label">職場商務口說班</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">林國強 (George Lin)</h3>
+            <span class="portfolio-program">成人商務英語會話方案</span>
+            <p class="portfolio-story">「身為高階主管，要在跨國會議上流暢進行商業談判是我的剛性需求。在啟航全外師小班的沙龍談判演練中，我終於掌握了流暢優雅的商業簡報發言節奏。」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-building-columns"></i> 晉升：美商半導體亞太區總監
+            </div>
+          </div>
+        </div>
+
+        <!-- Student 5 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">Speech 1st</span>
+            <span class="score-badge-label">兒童美語啟蒙班</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">王語涵 (Emma Wang)</h3>
+            <span class="portfolio-program">啟蒙兒童互動美語方案</span>
+            <p class="portfolio-story">「涵涵在啟航上了半年，現在不僅回家會主動用自然拼讀法大聲讀出英文繪本，更在台北市國小英語朗讀比賽中拿到第一名佳績！啟蒙環境真的很棒！」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-building-columns"></i> 榮獲：台北市國小組英語演講冠軍
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">VANGUARD</div>
+          <div class="logo-sub">啟航語文學院</div>
+          <p>明亮活力黃藍色彩對比、透明化學費方案，專注於提供真正高成效的兒童美語、出國留學檢定與成人商務英語培訓。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌故事</a></li>
+            <li><a href="services.html">核心課程</a></li>
+            <li><a href="portfolio.html">學員佳績</a></li>
+            <li><a href="process.html">學習路徑</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>學員服務</h3>
+          <ul>
+            <li><a href="reviews.html">好評見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約試聽</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大安旗艦分校</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 88 號 2 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> info@vanguard-language.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vanguard Language Academy. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">啟航課程顧問小助手</div>
+        <div class="chat-header-subtitle">在線即時回覆學費方案與試聽時段</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到啟航語文學院！我是您的線上課程顧問。想了解關於「學費方案對照」、「線上程度分班自測」還是「免費試聽體驗時段」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

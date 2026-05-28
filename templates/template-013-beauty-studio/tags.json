@@ -1,0 +1,25 @@
+{
+  "id": "template-013",
+  "name": "Beauty Studio",
+  "industryCategory": "美妝美業",
+  "industry": ["美容院", "醫美診所", "美睫美甲"],
+  "colors": ["淺色底", "奶茶色", "柔和粉"],
+  "backgroundMode": "light",
+  "features": [
+    "左右分割 Hero",
+    "療程卡片展示",
+    "前後對比照片",
+    "管家預約表單",
+    "FAQ 手風琴",
+    "強 SEO",
+    "LocalBusiness Schema",
+    "圖片豐富"
+  ],
+  "layout": ["左右分割 Split Layout", "美業形象站"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

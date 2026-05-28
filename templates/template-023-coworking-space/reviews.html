@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會員好評 | 聚光空間 Focus Space</title>
+  <meta name="description" content="閱讀入駐聚光空間的新創創始人、獨立開發者與自由職人的真實使用評價。從超高速網路、會議室預約到活躍的創客社群氛圍。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Reviews Style */
+    .reviews-summary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 60px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .rating-big {
+      text-align: center;
+      border-right: 1.5px solid var(--border-color);
+      padding-right: 40px;
+    }
+    
+    .rating-num {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1;
+    }
+    
+    .stars-large {
+      color: var(--accent-color);
+      font-size: 22px;
+      margin: 15px 0 8px;
+    }
+    
+    .rating-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 13px;
+    }
+    
+    .bar-outer {
+      flex: 1;
+      height: 8px;
+      background-color: var(--bg-darker);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .bar-inner {
+      height: 100%;
+      background-color: var(--primary-color);
+      border-radius: 4px;
+    }
+    
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+    
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+    
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 18px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .user-meta h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    
+    .stars-small {
+      color: var(--accent-color);
+      font-size: 12px;
+    }
+    
+    .review-date {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      opacity: 0.8;
+    }
+    
+    .review-content {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .review-badge {
+      display: inline-block;
+      background-color: rgba(0, 128, 128, 0.08);
+      color: var(--primary-color);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-top: 15px;
+      border: 1px solid var(--border-color);
+    }
+
+    .form-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      max-width: 700px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .form-control {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1);
+    }
+    
+    .rating-select {
+      display: flex;
+      gap: 10px;
+      font-size: 24px;
+      color: var(--border-color);
+      cursor: pointer;
+      margin: 8px 0;
+    }
+    
+    .rating-select i.active {
+      color: var(--accent-color);
+    }
+
+    @media (max-width: 768px) {
+      .reviews-summary {
+        grid-template-columns: 1fr;
+      }
+      .rating-big {
+        border-right: none;
+        border-bottom: 1.5px solid var(--border-color);
+        padding-right: 0;
+        padding-bottom: 30px;
+      }
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">FOCUS SPACE</span>
+          <span class="logo-sub">聚光空間</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html">共享座位</a></li>
+        <li><a href="service-detail.html">會議室</a></li>
+        <li><a href="portfolio.html">空間實景</a></li>
+        <li><a href="process.html">入駐旅程</a></li>
+        <li><a href="reviews.html" class="active">會員好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">一日體驗</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">MEMBERS FEEDBACK</span>
+      <h1 class="hero-title">聽聽入駐創客的<span>真實辦公反饋</span></h1>
+      <p class="hero-description">高效的軟硬體、超高速網路以及活耀的社群對接，聽聽大家在這裡獲得的公司成長故事。</p>
+    </div>
+  </section>
+
+  <!-- Main reviews section -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <!-- Summary metrics -->
+      <div class="reviews-summary">
+        <div class="rating-big">
+          <div class="rating-num">4.9</div>
+          <div class="stars-large">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p style="font-size: 14px; color: var(--text-secondary);">基於 200+ 位入駐會員評價</p>
+        </div>
+        <div class="rating-bars">
+          <div class="rating-bar-row">
+            <span style="width: 50px;">5 顆星</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 93%;"></div></div>
+            <span style="width: 40px; text-align: right;">93%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span style="width: 50px;">4 顆星</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 5%;"></div></div>
+            <span style="width: 40px; text-align: right;">5%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span style="width: 50px;">3 顆星</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 2%;"></div></div>
+            <span style="width: 40px; text-align: right;">2%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedbacks Wall -->
+      <div class="reviews-grid" id="reviews-container">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-laptop-code"></i></div>
+            <div class="user-meta">
+              <h3>林大衛 (SaaS團隊聯合創始人)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-05-20</div>
+          <div class="review-content">
+            「我們團隊在聚光空間租借了4人微型獨立辦公室，體驗超乎想像！網路速度非常快，最重要的是每週的創客沙龍讓我們直接對接上了兩家早期天使創投，極大地加速了我們的融資步伐。這裡的咖啡也非常美味！」
+          </div>
+          <span class="review-badge">方案：微型獨立辦公室</span>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-user-ninja"></i></div>
+            <div class="user-meta">
+              <h3>陳小姐 (自由插畫設計師)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-05-14</div>
+          <div class="review-content">
+            「做為一個自由工作者，最怕的就是孤獨和自律危機。入駐聚光的靈活共享桌方案一個月了，這裡的工作氣氛極好，看著周圍的極客都在拼搏，自己也效率翻倍。隔音電話亭設計超讚，接聽商務電話非常方便隱私。」
+          </div>
+          <span class="review-badge">方案：靈活共享桌月租</span>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-code"></i></div>
+            <div class="user-meta">
+              <h3>黃先生 (獨立全端工程師)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-04-28</div>
+          <div class="review-content">
+            「極力推薦固定桌方案，桌椅用的是進口人體工學椅，坐一整天敲代碼腰也不酸。商業登記地址服務幫我省去了額外租用空殼公司的開銷。市政府捷運站下車走幾步就到了，交通位置無可挑剔。」
+          </div>
+          <span class="review-badge">方案：專屬固定桌月租</span>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="user-meta">
+              <h3>廖小姐 (數位行銷自由職人)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-04-10</div>
+          <div class="review-content">
+            「會議室的投屏系統非常好用，無線投屏不延遲，Room B 的 Jabra 全向降噪麥克風在我們與跨國客戶進行提案簡報時幫了大忙。下樓就是商圈百貨，帶客戶喝杯茶也非常方便。」
+          </div>
+          <span class="review-badge">方案：商務會議室預約</span>
+        </div>
+      </div>
+
+      <!-- Add Review Form -->
+      <div class="form-wrap">
+        <h2 style="font-size: 22px; text-align: center; margin-bottom: 30px;">撰寫您的<span>體驗好評</span></h2>
+        <form id="feedback-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="review-name">姓名 / 暱稱</label>
+              <input type="text" id="review-name" class="form-control" placeholder="例：創客林先生" required>
+            </div>
+            <div class="form-group">
+              <label for="review-type">辦公方案</label>
+              <select id="review-type" class="form-control" style="appearance: none;">
+                <option value="一日自由桌體驗券">一日自由桌體驗券</option>
+                <option value="靈活共享桌月租">靈活共享桌月租</option>
+                <option value="專屬固定桌月租">專屬固定桌月租</option>
+                <option value="微型獨立辦公室">微型獨立辦公室</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label>社群滿意度評分</label>
+            <div class="rating-select" id="rating-stars">
+              <i class="fa-solid fa-star active" data-rating="1"></i>
+              <i class="fa-solid fa-star active" data-rating="2"></i>
+              <i class="fa-solid fa-star active" data-rating="3"></i>
+              <i class="fa-solid fa-star active" data-rating="4"></i>
+              <i class="fa-solid fa-star active" data-rating="5"></i>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label for="review-msg">您的入駐心得與反饋</label>
+            <textarea id="review-msg" class="form-control" rows="5" placeholder="分享您在聚光空間的工作體驗，比如網路、會議室、或者與社群管家的互動..." required></textarea>
+          </div>
+
+          <div style="text-align: center;">
+            <button type="submit" class="btn btn-primary" style="width: 200px;">送出好評回饋</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FOCUS SPACE</div>
+          <div class="logo-sub">聚光空間</div>
+          <p>座落於台北信義區核心，專為高效創作者、新創團隊與自由職人設計的高彈性現代共享辦公空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">共享座位</a></li>
+            <li><a href="service-detail.html">會議室</a></li>
+            <li><a href="portfolio.html">空間實景</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">會員好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>空間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市信義區基隆路一段 100 號 4 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2766-3300</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@focusspace.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Focus Space. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">社群管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與一日座位預約服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到聚光空間！我是您的線上社群管家。今天想了解關於「共享座位月租方案」、「一日體驗預約」、「會議室包場收費」還是「空間地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Rating selection logic
+    const stars = document.querySelectorAll('#rating-stars i');
+    let selectedRating = 5;
+
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        const rating = parseInt(star.getAttribute('data-rating'));
+        selectedRating = rating;
+        stars.forEach(s => {
+          if (parseInt(s.getAttribute('data-rating')) <= rating) {
+            s.classList.add('active');
+          } else {
+            s.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // Form submit simulation
+    const feedbackForm = document.getElementById('feedback-form');
+    const reviewsContainer = document.getElementById('reviews-container');
+
+    feedbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('review-name').value.trim();
+      const type = document.getElementById('review-type').value;
+      const msg = document.getElementById('review-msg').value.trim();
+      
+      if (!name || !msg) return;
+
+      const card = document.createElement('div');
+      card.classList.add('review-card');
+      
+      let starHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= selectedRating) {
+          starHtml += '<i class="fa-solid fa-star"></i> ';
+        } else {
+          starHtml += '<i class="fa-regular fa-star" style="color: var(--border-color);"></i> ';
+        }
+      }
+
+      const today = new Date().toISOString().split('T')[0];
+
+      card.innerHTML = `
+        <div class="review-header">
+          <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="user-meta">
+            <h3>${name}</h3>
+            <div class="stars-small" style="color: var(--accent-color);">
+              ${starHtml}
+            </div>
+          </div>
+        </div>
+        <div class="review-date">${today}</div>
+        <div class="review-content">
+          「${msg}」
+        </div>
+        <span class="review-badge">方案：${type}</span>
+      `;
+
+      reviewsContainer.insertBefore(card, reviewsContainer.firstChild);
+
+      // Reset
+      feedbackForm.reset();
+      selectedRating = 5;
+      stars.forEach(s => s.classList.add('active'));
+
+      if (window.showToast) {
+        window.showToast('提交好評成功！謝謝您的真實分享。');
+      }
+    });
+  </script>
+</body>
+</html>

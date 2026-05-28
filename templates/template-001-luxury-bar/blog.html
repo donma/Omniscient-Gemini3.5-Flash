@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微醺沙龍專欄 | LUXURY BAR - 品酒知識與調酒文化</title>
+    <meta name="description" content="閱讀 LUXURY BAR 的品酩專欄。我們與您分享經典調酒典故、單一麥芽威士忌年份知識及都市優雅夜生活的生活美學。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="bar-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="bar-logo">LUXURY BAR</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 bar-nav-menu">
+                <a href="index.html" class="bar-nav-link">首頁</a>
+                <a href="about.html" class="bar-nav-link">品牌故事</a>
+                <a href="services.html" class="bar-nav-link">服務項目</a>
+                <a href="portfolio.html" class="bar-nav-link">經典調酒</a>
+                <a href="reviews.html" class="bar-nav-link">顧客評價</a>
+                <a href="faq.html" class="bar-nav-link">預約須知</a>
+                <a href="booking.html" class="bar-nav-link">席位預約</a>
+                <a href="process.html" class="bar-nav-link">包場流程</a>
+                <a href="blog.html" class="bar-nav-link active">品酒專欄</a>
+                <a href="contact.html" class="bar-nav-link">聯絡我們</a>
+            </nav>
+            <button class="hamburger-toggle" id="bar-hamburger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-overlay" id="bar-mobile-overlay"></div>
+    <div class="mobile-nav-drawer" id="bar-mobile-drawer">
+        <button class="drawer-close-btn" id="bar-drawer-close">&times;</button>
+        <a href="index.html" class="bar-nav-link">首頁</a>
+        <a href="about.html" class="bar-nav-link">品牌故事</a>
+        <a href="services.html" class="bar-nav-link">服務項目</a>
+        <a href="portfolio.html" class="bar-nav-link">經典調酒</a>
+        <a href="reviews.html" class="bar-nav-link">顧客評價</a>
+        <a href="faq.html" class="bar-nav-link">預約須知</a>
+        <a href="booking.html" class="bar-nav-link">席位預約</a>
+        <a href="process.html" class="bar-nav-link">包場流程</a>
+        <a href="blog.html" class="bar-nav-link active">品酒專欄</a>
+        <a href="contact.html" class="bar-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 80px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-200 border-bottom" style="border-color: var(--border-gold) !important;">
+            <div class="container py-4">
+                <span class="text-serif font-serif italic" style="color: var(--gold-primary); font-size: 1.1rem;">Mixology Blog</span>
+                <h1 class="mt-2 text-gold">深夜微醺沙龍</h1>
+            </div>
+        </section>
+
+        <!-- Articles Grid -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Article 1 -->
+                    <div class="col-md-6">
+                        <div class="menu-card d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="img-hover-scale mb-4 border" style="border-color: var(--border-gold) !important;">
+                                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600" alt="Martini Story" class="img-fluid w-100">
+                                </div>
+                                <span class="text-serif italic font-serif text-muted small">2026-05-15 | 調酒文化</span>
+                                <h3 class="text-gold h4 my-2">解析經典 Martini：雞尾酒之王的典故與調配秘訣</h3>
+                                <p class="text-muted small">
+                                    Martini 象徵著絕對的乾練與優雅。本文由 Vincent 親自為您剖析如何掌控琴酒與乾苦艾酒的黃金比例。
+                                </p>
+                            </div>
+                            <a href="blog-detail.html" class="btn-outline-gold w-100 mt-4 text-center">閱讀全文</a>
+                        </div>
+                    </div>
+
+                    <!-- Article 2 -->
+                    <div class="col-md-6">
+                        <div class="menu-card d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="img-hover-scale mb-4 border" style="border-color: var(--border-gold) !important;">
+                                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600" alt="Whisky Aging" class="img-fluid w-100">
+                                </div>
+                                <span class="text-serif italic font-serif text-muted small">2026-05-02 | 烈酒知識</span>
+                                <h3 class="text-gold h4 my-2">橡木桶的靈魂：單一麥芽威士忌年份與風味的奧秘</h3>
+                                <p class="text-muted small">
+                                    波本桶與雪莉桶如何賦予威士忌截然不同的性格？探索從麥芽糖甜到煙燻乾果風味背後的陳年科學。
+                                </p>
+                            </div>
+                            <a href="blog-detail.html" class="btn-outline-gold w-100 mt-4 text-center">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bar-footer">
+        <div class="container text-center text-md-start">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="footer-logo">LUXURY BAR</div>
+                    <p class="text-muted">隱匿於霓虹背後的精緻殿堂。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-gold mb-4">營業資訊</h5>
+                    <p class="text-muted mb-2">週二至週日 19:00 - 02:00</p>
+                    <p class="text-muted">預約專線：02-2777-8888</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-gold mb-4">追蹤我們</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-4">
+                        <a href="#" class="text-gold opacity-75"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-5">
+            <p class="text-center text-muted small mt-4">&copy; 2026 LUXURY BAR. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

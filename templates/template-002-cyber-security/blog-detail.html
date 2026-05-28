@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVE-2026-99120 漏洞深度分析 | CYBER SHIELD</title>
+    <meta name="description" content="深度技術分析 CVE-2026-99120 雲端身分識別權限漏洞，並提供即時修補與偵測腳本。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="cyber-navbar navbar navbar-expand-lg py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="cyber-logo">CYBER_SHIELD</a>
+            
+            <nav class="d-none d-lg-flex gap-1">
+                <a href="index.html" class="cyber-nav-link">主控台</a>
+                <a href="about.html" class="cyber-nav-link">防禦中心</a>
+                <a href="services.html" class="cyber-nav-link">安全服務</a>
+                <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+                <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+                <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+                <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+                <a href="process.html" class="cyber-nav-link">導入流程</a>
+                <a href="blog.html" class="cyber-nav-link active">威脅情報</a>
+                <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+            </nav>
+
+            <button class="hamburger-toggle" id="cyber-burger-btn"><i class="bi bi-cpu"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="cyber-overlay" id="cyber-overlay"></div>
+    <div class="cyber-drawer" id="cyber-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="cyber-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="cyber-nav-link">主控台</a>
+        <a href="about.html" class="cyber-nav-link">防禦中心</a>
+        <a href="services.html" class="cyber-nav-link">安全服務</a>
+        <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+        <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+        <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+        <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+        <a href="process.html" class="cyber-nav-link">導入流程</a>
+        <a href="blog.html" class="cyber-nav-link active">威脅情報</a>
+        <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+    </div>
+
+    <!-- Main -->
+    <main class="py-5">
+        <div class="container" style="max-width: 900px;">
+            <nav class="cyber-breadcrumb">
+                <a href="index.html">控制台</a> &gt; <a href="blog.html">威脅情報專欄</a> &gt; <span>CVE-2026-99120 漏洞分析</span>
+            </nav>
+
+            <article>
+                <header class="mb-4">
+                    <span class="badge bg-danger mb-2 font-mono">CRITICAL VULNERABILITY</span>
+                    <h1 class="text-white fw-bold display-6" style="font-family: var(--font-mono);">CVE-2026-99120: 雲端身分識別 IAM 權限提升漏洞深度分析</h1>
+                    <div class="text-muted small mt-2">
+                        發布日期: 2026-05-20 | 作者: CYBER SHIELD 漏洞威脅防禦研究室
+                    </div>
+                </header>
+
+                <div class="text-muted mb-4 fs-5" style="line-height: 1.8;">
+                    <p>
+                        在 2026 年 5 月中旬，研究人員發現了一個影響多種主流雲端託管身分驗證伺服器的權限提升高危漏洞。攻擊者若擁有基本的唯讀權限，便能利用特定 HTTP 封包標頭的參數解析缺陷，繞過 API Gateway 的權限檢查機制，從而獲得叢集管理員（Cluster Admin）層級的權限。
+                    </p>
+                    
+                    <h3 class="text-white mt-4 mb-3" style="font-family: var(--font-mono);">// 漏洞根源分析</h3>
+                    <p>
+                        漏洞源於身分驗證中介軟體在比對 JWT 憑證時，對 `X-Forwarded-User` 標頭缺乏足夠的靜態檢查與重寫保護。當惡意使用者傳送特製的巢狀 JSON 物件時，後端驗證邏輯會產生屬性覆寫，最終導致授權主體被提升為 System 管理員。
+                    </p>
+
+                    <!-- Technical Script/Code Box -->
+                    <div class="cyber-terminal my-4">
+                        <div class="small text-muted mb-2">// 預防性 IAM Policy 排查規則 (JSON)</div>
+                        <pre class="text-success mb-0" style="font-size: 0.85rem;">
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Deny",
+      "Action": [
+        "iam:PassRole",
+        "sts:AssumeRole"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringLike": {
+          "aws:RequestTag/Principal": "*System*"
+        }
+      }
+    }
+  ]
+}</pre>
+                    </div>
+
+                    <h3 class="text-white mt-4 mb-3" style="font-family: var(--font-mono);">// 防禦與應變建議</h3>
+                    <ol>
+                        <li><strong>立即更新 API Gateway</strong>：請確認您的 Kong 或 Nginx Gateway 已升級至最新的修補版本。</li>
+                        <li><strong>落實 X-Forwarded 標頭重寫</strong>：確保反向代理伺服器在轉發請求至內部服務時，一律拋棄並覆蓋客戶端發送的 `X-Forwarded-User` 欄位。</li>
+                        <li><strong>啟用 EDR 行為監控</strong>：我們已將此攻擊行為特徵上線至 CYBER SHIELD MDR 防禦探針，訂閱戶端主機已具備自動攔截能力。</li>
+                    </ol>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #02040a; border-top: 2px solid var(--cyber-primary);">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="cyber-logo fs-4">CYBER_SHIELD</a>
+                    <p class="text-muted mt-2 small">我們深知安全是一切價值的基石。守護企業資產、防禦境外威脅，是我們不變的使命。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white" style="font-family: var(--font-mono);">SECURITY REPORT</h5>
+                    <p class="text-muted small">緊急漏洞阻堵 (Incident) 24/7 熱線：<br><span style="color: var(--cyber-danger);">0800-999-666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 CYBER SHIELD. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "id": "template-016",
+  "name": "花樣約定婚禮花藝",
+  "category": "creative-design",
+  "industry": "flower-wedding",
+  "theme": "champagne-blush-ivory",
+  "colorScheme": {
+    "primary": "#c5a880",
+    "secondary": "#e8dacf",
+    "accent": "#d49b99",
+    "background": "#fffbf7",
+    "text": "#4a3e3d"
+  },
+  "fonts": {
+    "body": "Noto Sans TC",
+    "display": "Cinzel"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "theme-showcase-gallery",
+    "pricing-calculator",
+    "appointment-booking",
+    "testimonials-slider",
+    "faq-accordion"
+  ],
+  "targetAudience": "engaged-couples-and-wedding-planners",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

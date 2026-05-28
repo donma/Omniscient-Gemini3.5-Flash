@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聯絡我們 | 聚光空間 Focus Space</title>
+  <meta name="description" content="聯絡聚光空間。獲取信義區基地詳細大眾交通捷運指引、客服諮詢專線，或提交商業登記地址、辦公空間包場等商務合作合作諮詢。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Contact styling */
+    .contact-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      margin-bottom: 60px;
+    }
+    
+    .contact-details-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .contact-info-item {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      align-items: flex-start;
+    }
+    
+    .contact-info-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 20px;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+    
+    .contact-info-text h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    
+    .contact-info-text p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    .contact-form-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .form-group-booking {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group-booking label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .form-control-booking {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+    
+    .form-control-booking:focus {
+      border-color: var(--primary-color);
+    }
+    
+    /* Interactive Map Block styling */
+    .map-canvas-container {
+      background: linear-gradient(135deg, #e5ecd8 0%, #a1c6c6 100%);
+      border: 3px solid #ffffff;
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--border-radius);
+      height: 400px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .map-marker-pin {
+      position: absolute;
+      text-align: center;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    .map-marker-pin i {
+      font-size: 48px;
+      color: var(--accent-color);
+      text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .map-info-popup {
+      position: absolute;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 15px 20px;
+      width: 260px;
+      box-shadow: var(--shadow-md);
+      bottom: 240px;
+      text-align: center;
+    }
+    
+    .map-info-popup h4 {
+      font-size: 15px;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+    
+    .map-info-popup p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    .map-metro-badge {
+      display: inline-block;
+      background-color: #00796b;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 992px) {
+      .contact-split-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">FOCUS SPACE</span>
+          <span class="logo-sub">聚光空間</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html">共享座位</a></li>
+        <li><a href="service-detail.html">會議室</a></li>
+        <li><a href="portfolio.html">空間實景</a></li>
+        <li><a href="process.html">入駐旅程</a></li>
+        <li><a href="reviews.html">會員好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html" class="active">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">一日體驗</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">CONTACT US</span>
+      <h1 class="hero-title">與我們分享您的<span>辦公與合作想法</span></h1>
+      <p class="hero-description">不論是公司登記商業登記諮詢、空間包場租借，還是跨界新創合作提案，我們隨時準備與您連結。</p>
+    </div>
+  </section>
+
+  <!-- Contact Grid Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="contact-split-grid">
+        
+        <!-- Info Column -->
+        <div class="contact-details-box">
+          <h2 style="font-size: 22px; margin-bottom: 35px; color: var(--primary-color);">基地聯絡資訊</h2>
+          
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-info-text">
+              <h3>空間地址</h3>
+              <p>台北市信義區基隆路一段 100 號 4 樓</p>
+              <span class="map-metro-badge"><i class="fa-solid fa-train"></i> 捷運市政府站 2 出口步行 5 分鐘</span>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="contact-info-text">
+              <h3>前台服務時間</h3>
+              <p>週一至週日 09:00 - 18:00</p>
+              <p style="font-size: 12px; color: var(--primary-color); font-weight: 700; margin-top: 4px;">💡 月租會員進出為 24/7 全天候開放</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-info-text">
+              <h3>服務諮詢熱線</h3>
+              <p>02-2766-3300</p>
+              <p>商務工商登記專線：0988-777-666</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item" style="margin-bottom: 0;">
+            <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-info-text">
+              <h3>電子郵件</h3>
+              <p>info@focusspace.com</p>
+              <p>partnership@focusspace.com (商務合作)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="contact-form-box">
+          <h2 style="font-size: 22px; margin-bottom: 30px; text-align: center;">填寫您的<span>商務諮詢表單</span></h2>
+          <form id="contact-form" onsubmit="handleContactSubmit(event)">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;" class="row-booking">
+              <div class="form-group-booking">
+                <label for="c-name">您的姓名</label>
+                <input type="text" id="c-name" class="form-control-booking" placeholder="請輸入姓名" required>
+              </div>
+              <div class="form-group-booking">
+                <label for="c-phone">聯絡電話</label>
+                <input type="tel" id="c-phone" class="form-control-booking" placeholder="例：0912345678" required>
+              </div>
+            </div>
+
+            <div class="form-group-booking">
+              <label for="c-email">電子信箱</label>
+              <input type="email" id="c-email" class="form-control-booking" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="form-group-booking">
+              <label for="c-subject">諮詢類別</label>
+              <select id="c-subject" class="form-control-booking" style="appearance: none;" required>
+                <option value="工商登記地址加購">工商地址登記加購諮詢</option>
+                <option value="團隊辦公室包租諮詢">3-8人團隊辦公室包租需求</option>
+                <option value="會議室包場與社群合作">會議室/大廳包場與社群活動合作</option>
+                <option value="其他一般建議反饋">其他一般建議或反饋</option>
+              </select>
+            </div>
+
+            <div class="form-group-booking" style="margin-bottom: 25px;">
+              <label for="c-msg">詳細說明</label>
+              <textarea id="c-msg" class="form-control-booking" rows="4" placeholder="請詳細描述您的團隊需求，社群管家會即時給您回覆..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;" id="c-submit">發送諮詢表單</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Map section -->
+      <div class="page-intro" style="margin-top: 80px; margin-bottom: 40px;">
+        <h2>交通地圖<span>與市政府站指南</span></h2>
+        <p>空間座落於基隆路與忠孝東路交叉口附近，交通網絡極為發達，商圈下樓即達。</p>
+      </div>
+
+      <div class="map-canvas-container">
+        <div class="map-info-popup">
+          <h4>⚡ 聚光空間 Focus Space</h4>
+          <p>台北市信義區基隆路一段 100 號 4 樓</p>
+          <span class="map-metro-badge"><i class="fa-solid fa-train"></i> 市政府站 2 出口步行 5 分鐘</span>
+        </div>
+        <div class="map-marker-pin" style="bottom: 180px; left: calc(50% - 24px);" onclick="window.showToast('您點擊了聚光空間信義基地！鄰近松菸與市政府商圈。')">
+          <i class="fa-solid fa-location-pin"></i>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FOCUS SPACE</div>
+          <div class="logo-sub">聚光空間</div>
+          <p>座落於台北信義區核心，專為高效創作者、新創團隊與自由職人設計的高彈性現代共享辦公空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">共享座位</a></li>
+            <li><a href="service-detail.html">會議室</a></li>
+            <li><a href="portfolio.html">空間實景</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">會員好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>空間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市信義區基隆路一段 100 號 4 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2766-3300</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@focusspace.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Focus Space. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">社群管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與一日座位預約服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到聚光空間！我是您的線上社群管家。今天想了解關於「共享座位月租方案」、「一日體驗預約」、「會議室包場收費」還是「空間地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      
+      const submitBtn = document.getElementById('c-submit');
+      const originalText = submitBtn.textContent;
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = '發送表單中...';
+      
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        
+        // Show Toast
+        if (window.showToast) {
+          window.showToast('發送成功！您的諮詢表單已送達聚光客服信箱。');
+        }
+        
+        // Reset Form
+        document.getElementById('contact-form').reset();
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

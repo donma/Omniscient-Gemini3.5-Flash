@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>遊客好評 | 草地生活節 Grassland Life Festival</title>
+  <meta name="description" content="查看往屆草地生活節遊客的真實心得分享！分享您在文創市集的尋寶體驗、植物手作染的驚喜瞬間及星光音樂會的心靈悸動。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+    
+    .rating-stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 110px;
+    }
+    
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    
+    .stat-stars {
+      color: var(--accent-color);
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    
+    .stat-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+    
+    /* Review Form */
+    .review-form h3 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .form-control {
+      width: 100%;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition);
+      color: var(--text-primary);
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary-color);
+      background-color: #ffffff;
+    }
+    
+    .rating-select {
+      display: flex;
+      gap: 10px;
+      font-size: 24px;
+      color: var(--border-color);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    
+    .rating-star-btn {
+      transition: var(--transition);
+    }
+    
+    .rating-star-btn.active,
+    .rating-star-btn:hover {
+      color: var(--accent-color);
+    }
+    
+    /* Review List */
+    .reviews-list-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .review-card:hover {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .reviewer-avatar-placeholder {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary-color);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+    
+    .reviewer-tag {
+      font-size: 11px;
+      background-color: rgba(56, 142, 60, 0.1);
+      color: var(--secondary-color);
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 8px;
+      font-weight: 700;
+    }
+    
+    .review-stars {
+      color: var(--accent-color);
+      font-size: 13px;
+    }
+    
+    .review-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .review-date {
+      font-size: 11px;
+      color: #9c8e85;
+      margin-top: 15px;
+      text-align: right;
+    }
+
+    @media (max-width: 992px) {
+      .reviews-layout {
+        grid-template-columns: 1fr;
+      }
+      .rating-stat-card {
+        position: relative;
+        top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Mobile Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GRASSLAND FESTIVAL</span>
+          <span class="logo-sub">草地生活節</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="service-detail.html">手作細節</a></li>
+        <li><a href="portfolio.html">市集圖鑑</a></li>
+        <li><a href="process.html">籌備幕後</a></li>
+        <li><a href="reviews.html" class="active">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: var(--text-primary); padding: 8px 20px; font-size: 13px; display: inline-block;">立即報名</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- subpage banner -->
+  <section class="subpage-banner" style="background: radial-gradient(circle at 10% 20%, rgba(56, 142, 60, 0.1) 0%, rgba(230, 74, 25, 0.05) 90%); padding: 80px 0; border-bottom: 1px solid var(--border-color); text-align: center;">
+    <div class="container">
+      <h1>遊客好評，<span>聆聽你的聲音</span></h1>
+      <p>感謝每一位在草地上留下歡笑與感動的市民，您的每一份反饋都是我們堅持的動力。</p>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="reviews-layout">
+        
+        <!-- Sidebar: Rating Statistics & Submit Form -->
+        <div>
+          <div class="rating-stat-card">
+            <div class="stat-number">4.9</div>
+            <div class="stat-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="stat-text">基於 240+ 位真實遊客的反饋推薦</div>
+            
+            <div class="review-form" style="border-top: 1px solid var(--border-color); padding-top: 30px; margin-top: 10px;">
+              <h3>分享您的草地印記</h3>
+              <form id="feedback-form" onsubmit="handleReviewSubmit(event)">
+                <div class="form-group">
+                  <label>您的稱呼</label>
+                  <input type="text" class="form-control" id="rev-name" placeholder="例如：林小姐" required>
+                </div>
+                
+                <div class="form-group">
+                  <label>評分星星</label>
+                  <div class="rating-select" id="rating-stars">
+                    <span class="rating-star-btn" data-value="1">★</span>
+                    <span class="rating-star-btn" data-value="2">★</span>
+                    <span class="rating-star-btn" data-value="3">★</span>
+                    <span class="rating-star-btn" data-value="4">★</span>
+                    <span class="rating-star-btn active" data-value="5">★</span>
+                  </div>
+                  <input type="hidden" id="rev-rating" value="5">
+                </div>
+                
+                <div class="form-group">
+                  <label>體驗類別</label>
+                  <select class="form-control" id="rev-tag">
+                    <option value="植物手作染">植物手作染</option>
+                    <option value="特色文創市集">特色文創市集</option>
+                    <option value="星光音樂會">星光音樂會</option>
+                    <option value="生態親子遊">生態親子遊</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label>心得內容</label>
+                  <textarea class="form-control" id="rev-comment" rows="4" placeholder="寫下您的手作驚喜、美食心得或聽歌感觸吧..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 13px;">提交評論</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Main: Reviews List -->
+        <div class="reviews-list-wrap" id="reviews-container">
+          <!-- Review 1 -->
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <div class="reviewer-avatar-placeholder" style="background-color: rgba(230, 74, 25, 0.1); color: var(--primary-color);">陳</div>
+                <div>
+                  <span class="reviewer-name">陳育瑄</span>
+                  <span class="reviewer-tag">植物手作染</span>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+            <div class="review-body">
+              今年報名參加了野生大青藍染工作坊，真的被大自然神奇的氧化過程震撼到了！剛從染缸拿出來的時候是綠黃色的，沒想到在空氣中拍打擴展後慢慢變成了極為美麗的深海蔚藍色。張老師講解得極其仔細，布料做工很棒，明年一定還要帶爸媽來體驗！
+            </div>
+            <div class="review-date">體驗日期：2025年6月20日</div>
+          </div>
+          
+          <!-- Review 2 -->
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <div class="reviewer-avatar-placeholder" style="background-color: rgba(56, 142, 60, 0.1); color: var(--secondary-color);">林</div>
+                <div>
+                  <span class="reviewer-name">林美秀</span>
+                  <span class="reviewer-tag">特色文創市集</span>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+            </div>
+            <div class="review-body">
+              市集佈置的真的超級有質感，沒有任何大片的商業招牌，全都是原木、麻布跟草皮的自然色調。自己買了貓空茶農的鐵觀音冷泡茶，還有原住民的柴燒小米麻糬，在草地上野餐，感覺一個星期的工作疲憊全都被治癒了。特別支持減塑餐具清洗站的理念！
+            </div>
+            <div class="review-date">體驗日期：2025年6月21日</div>
+          </div>
+          
+          <!-- Review 3 -->
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <div class="reviewer-avatar-placeholder" style="background-color: rgba(255, 160, 0, 0.1); color: var(--accent-color);">王</div>
+                <div>
+                  <span class="reviewer-name">王志杰</span>
+                  <span class="reviewer-tag">星光音樂會</span>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+            <div class="review-body">
+              吹著夏夜晚風，聽巴奈跟吉他手在主舞台不插電自彈自唱，那聲音真的有種穿透靈魂的穿透感。大會沒有刺眼的大光射燈，只有微弱溫暖的黃光串燈，抬頭還能看見星星。希望這種低碳環保的純淨音樂會能每年辦下去！
+            </div>
+            <div class="review-date">體驗日期：2025年6月20日</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GRASSLAND FESTIVAL</div>
+          <div class="logo-sub">草地生活節</div>
+          <p>大安森林公園年度大型社區文創節慶。匯聚在地市集、民俗手作、草地音樂會，致力於傳承在地文化與社區融合。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">市集圖鑑</a></li>
+            <li><a href="process.html">籌備幕後</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員與招商</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大會資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安森林公園中央大草坪</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2735-8899</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@grasslandfestival.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Grassland Life Festival. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">節慶小助手</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與手作課程預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到草地生活節！我是您的線上節慶小助手。今天想了解關於「手作工作坊預約」、「市集攤商招募申請」、「音樂會時程表」還是「大會地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Star rating interactive select logic
+    document.addEventListener('DOMContentLoaded', function() {
+      const stars = document.querySelectorAll('.rating-star-btn');
+      const hiddenInput = document.getElementById('rev-rating');
+      
+      stars.forEach(star => {
+        star.addEventListener('click', function() {
+          const val = this.getAttribute('data-value');
+          hiddenInput.value = val;
+          
+          stars.forEach(s => {
+            if (parseInt(s.getAttribute('data-value')) <= parseInt(val)) {
+              s.classList.add('active');
+            } else {
+              s.classList.remove('active');
+            }
+          });
+        });
+      });
+    });
+
+    // Review submit simulation
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('rev-name').value.trim();
+      const rating = parseInt(document.getElementById('rev-rating').value);
+      const tag = document.getElementById('rev-tag').value;
+      const comment = document.getElementById('rev-comment').value.trim();
+      
+      if (!name || !comment) return;
+      
+      // Create new review element
+      const container = document.getElementById('reviews-container');
+      const card = document.createElement('div');
+      card.classList.add('review-card');
+      card.style.animation = 'slideUp 0.4s ease forwards';
+      
+      let starHtml = '';
+      for (let i = 0; i < 5; i++) {
+        if (i < rating) {
+          starHtml += '<i class="fa-solid fa-star"></i> ';
+        } else {
+          starHtml += '<i class="fa-regular fa-star"></i> ';
+        }
+      }
+      
+      const colorTag = tag === '植物手作染' ? 'primary' : tag === '星光音樂會' ? 'accent' : 'secondary';
+      const initialChar = name.charAt(0);
+      
+      card.innerHTML = `
+        <div class="review-header">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar-placeholder" style="background-color: var(--bg-darker); color: var(--text-primary);">${initialChar}</div>
+            <div>
+              <span class="reviewer-name">${name}</span>
+              <span class="reviewer-tag">${tag}</span>
+            </div>
+          </div>
+          <div class="review-stars">${starHtml}</div>
+        </div>
+        <div class="review-body">${comment}</div>
+        <div class="review-date">體驗日期：剛剛</div>
+      `;
+      
+      // Prepend to list
+      container.insertBefore(card, container.firstChild);
+      
+      // Reset form
+      document.getElementById('rev-name').value = '';
+      document.getElementById('rev-comment').value = '';
+      
+      // Toast notification helper in main.js
+      if (window.showToast) {
+        window.showToast('提交成功！感謝您的寶貴反饋。');
+      }
+    }
+  </script>
+</body>
+</html>

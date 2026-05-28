@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>品牌傳奇與極致工藝 | APEX MOTORS</title>
+    <meta name="description" content="深入探索 APEX MOTORS 的賽道基因、碳纖維單體座艙技術以及我們對極限物理速度與空氣力學的不懈追求。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="car-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="car-logo">APEX<span>.</span>MOTORS</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="car-nav-link">首頁</a>
+                <a href="about.html" class="car-nav-link active">品牌傳奇</a>
+                <a href="services.html" class="car-nav-link">車款目錄</a>
+                <a href="portfolio.html" class="car-nav-link">尊榮相簿</a>
+                <a href="reviews.html" class="car-nav-link">車主體驗</a>
+                <a href="faq.html" class="car-nav-link">常見問題</a>
+                <a href="booking.html" class="car-nav-link">預約試駕</a>
+                <a href="process.html" class="car-nav-link">購車流程</a>
+                <a href="blog.html" class="car-nav-link">品牌動態</a>
+                <a href="contact.html" class="car-nav-link">聯絡展間</a>
+            </nav>
+
+            <button class="car-hamburger d-lg-none" id="car-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="car-overlay" id="car-overlay"></div>
+    <div class="car-drawer" id="car-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="car-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="car-nav-link">首頁</a>
+        <a href="about.html" class="car-nav-link active">品牌傳奇</a>
+        <a href="services.html" class="car-nav-link">車款目錄</a>
+        <a href="portfolio.html" class="car-nav-link">尊榮相簿</a>
+        <a href="reviews.html" class="car-nav-link">車主體驗</a>
+        <a href="faq.html" class="car-nav-link">常見問題</a>
+        <a href="booking.html" class="car-nav-link">預約試駕</a>
+        <a href="process.html" class="car-nav-link">購車流程</a>
+        <a href="blog.html" class="car-nav-link">品牌動態</a>
+        <a href="contact.html" class="car-nav-link">聯絡展間</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="car-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>品牌傳奇</span>
+            </nav>
+
+            <div class="row g-5 align-items-center mb-5">
+                <div class="col-lg-6">
+                    <span class="text-danger small font-display">// Monocoque Lightweight Architecture</span>
+                    <h1 class="font-display text-white mb-4">賽道孕育的<br><span class="text-danger">輕量化碳纖維靈魂</span></h1>
+                    <p class="text-muted" style="line-height: 1.8;">
+                        APEX MOTORS 誕生於紐柏林賽道的狂熱與風洞實驗室的精密數值之中。我們始終相信，追求速度的本質並非盲目增加馬力，而是與質量和空氣力學進行極致的對話。
+                    </p>
+                    <p class="text-muted" style="line-height: 1.8;">
+                        我們旗下車款全面導入航太級碳纖維單體座艙（Carbon Fiber Monocoque Chassis），在提供近乎無懈可擊的扭轉剛性與防護力的同時，將車重極度壓縮。搭配主動式擾流翼與平整化底盤，在高達 300 km/h 的速度下能產生驚人的下壓力，使車輛如磁石般緊貼路面。
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-2 border border-secondary" style="background: #000;">
+                        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800" alt="跑車碳纖維車尾細節" class="img-fluid w-100 rounded">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Engineering Highlights -->
+            <div class="row g-4 mt-5">
+                <div class="col-md-4">
+                    <div class="p-4 border border-secondary" style="background: var(--car-panel); border-radius: 8px;">
+                        <h3 class="font-display text-danger h5 mb-3">01 // 輕量化單體座艙</h3>
+                        <p class="text-muted small mb-0">全碳纖維一體成型底盤，極致剛性與航太級減重，賦予車輛彎道物理极限。</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border border-secondary" style="background: var(--car-panel); border-radius: 8px;">
+                        <h3 class="font-display text-danger h5 mb-3">02 // 智能主動風阻</h3>
+                        <p class="text-muted small mb-0">主動式前進氣壩與尾翼，隨車速動態調節攻角，實現風阻係數 0.23 Cd 完美神話。</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border border-secondary" style="background: var(--car-panel); border-radius: 8px;">
+                        <h3 class="font-display text-danger h5 mb-3">03 // 新世代動力系統</h3>
+                        <p class="text-muted small mb-0">不論是高轉速 V8 雙渦輪增壓引擎，或是三馬達矢量分配純電系統，皆具備頂尖熱效率。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050507; border-top: 1px solid var(--car-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="car-logo fs-4">APEX<span>.</span>MOTORS</a>
+                    <p class="text-muted small mt-2">提供頂級超跑、性能房車與未來純電智能座駕之引進與客製選配服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">GLOBAL HEADQUARTERS</h5>
+                    <p class="text-muted small">尊榮賞車熱線：<br><span class="text-white">02-2550-8888</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 APEX MOTORS. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

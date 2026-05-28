@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>香氛精油、溫泉與靜思禪修專欄 | THE SILENT WATER</title>
+    <meta name="description" content="瀏覽 THE SILENT WATER 靜心專欄。探索芳香療法配方、碳酸溫泉健康益處與深夜呼吸靜心指引。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="spa-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="spa-logo">SILENT<span>.</span>WATER</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="spa-nav-link">首頁</a>
+                <a href="about.html" class="spa-nav-link">五感哲學</a>
+                <a href="services.html" class="spa-nav-link">療程目錄</a>
+                <a href="portfolio.html" class="spa-nav-link">會館相簿</a>
+                <a href="reviews.html" class="spa-nav-link">來賓反饋</a>
+                <a href="faq.html" class="spa-nav-link">常見問題</a>
+                <a href="booking.html" class="spa-nav-link">預約療程</a>
+                <a href="process.html" class="spa-nav-link">療癒流程</a>
+                <a href="blog.html" class="spa-nav-link active">靜心專欄</a>
+                <a href="contact.html" class="spa-nav-link">聯絡會館</a>
+            </nav>
+
+            <button class="spa-hamburger d-lg-none" id="spa-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="spa-overlay" id="spa-overlay"></div>
+    <div class="spa-drawer" id="spa-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="spa-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="spa-nav-link">首頁</a>
+        <a href="about.html" class="spa-nav-link">五感哲學</a>
+        <a href="services.html" class="spa-nav-link">療程目錄</a>
+        <a href="portfolio.html" class="spa-nav-link">會館相簿</a>
+        <a href="reviews.html" class="spa-nav-link">來賓反饋</a>
+        <a href="faq.html" class="spa-nav-link">常見問題</a>
+        <a href="booking.html" class="spa-nav-link">預約療程</a>
+        <a href="process.html" class="spa-nav-link">療癒流程</a>
+        <a href="blog.html" class="spa-nav-link active">靜心專欄</a>
+        <a href="contact.html" class="spa-nav-link">聯絡會館</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="spa-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>靜心專欄</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--spa-primary);">// Botanical & Mental Wellness</span>
+                <h1 class="font-serif text-white mt-2 mb-3">靜水慢誌</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">在氤氳泉水與悠長香氣中，與您分享大自然的花草經絡密碼、靜心指引與自律神經調和術。</p>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="row g-4 justify-content-center">
+                <!-- Post 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="spa-box h-100 d-flex flex-column justify-content-between p-3" style="background: var(--spa-panel);">
+                        <div>
+                            <div class="mb-3 border border-secondary" style="overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=500" alt="溫泉" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="small font-display" style="color: var(--spa-primary);">2026.05.20 // Thermal Spa</span>
+                            <h3 class="font-serif text-white h5 my-2">深夜溫泉對自律神經與深層睡眠的物理調教</h3>
+                            <p class="text-muted small">為什麼 39°C 的微碳酸泉水是調校副交感神經的最佳介質？科學研究指出溫泉微氣泡對毛細血管收縮的改善...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="spa-btn spa-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="spa-box h-100 d-flex flex-column justify-content-between p-3" style="background: var(--spa-panel);">
+                        <div>
+                            <div class="mb-3 border border-secondary" style="overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=500" alt="精油" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="small font-display" style="color: var(--spa-primary);">2026.05.02 // Aromatherapy</span>
+                            <h3 class="font-serif text-white h5 my-2">從種子到靈魂：岩蘭草與檀香的泥土靜心能量</h3>
+                            <p class="text-muted small">尋找大腦的煞車皮。深褐色黏稠的岩蘭草精油，是如何透過厚實的泥土氣息，在一瞬間安撫狂亂起伏的心靈...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="spa-btn spa-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="spa-box h-100 d-flex flex-column justify-content-between p-3" style="background: var(--spa-panel);">
+                        <div>
+                            <div class="mb-3 border border-secondary" style="overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500" alt="頌缽" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="small font-display" style="color: var(--spa-primary);">2026.04.15 // Sound Resonance</span>
+                            <h3 class="font-serif text-white h5 my-2">頌缽敲擊的微物理：聲音共振是如何鬆開肌肉的</h3>
+                            <p class="text-muted small">頌缽敲擊時發出的泛音，能在人體 70% 的水分子中產生微細的震盪，這對於肌肉筋膜層的物理放鬆功效是...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="spa-btn spa-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050405; border-top: 1px solid var(--spa-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="spa-logo fs-4">SILENT<span>.</span>WATER</a>
+                    <p class="text-muted small mt-2">深夜奢華溫泉湯屋與大自然芳療會館，守護您深夜的靈魂寄託。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">THERMAL RESERVATION</h5>
+                    <p class="text-muted small">深夜療癒登記專線：<br><span class="text-white">03-988-1111</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 THE SILENT WATER. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

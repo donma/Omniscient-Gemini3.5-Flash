@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>購車與售後服務常見問題 | APEX MOTORS</title>
+    <meta name="description" content="了解 APEX MOTORS 訂車流程、試駕資格限制、客製選配套件保固年限與純電電池維護政策。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="car-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="car-logo">APEX<span>.</span>MOTORS</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="car-nav-link">首頁</a>
+                <a href="about.html" class="car-nav-link">品牌傳奇</a>
+                <a href="services.html" class="car-nav-link">車款目錄</a>
+                <a href="portfolio.html" class="car-nav-link">尊榮相簿</a>
+                <a href="reviews.html" class="car-nav-link">車主體驗</a>
+                <a href="faq.html" class="car-nav-link active">常見問題</a>
+                <a href="booking.html" class="car-nav-link">預約試駕</a>
+                <a href="process.html" class="car-nav-link">購車流程</a>
+                <a href="blog.html" class="car-nav-link">品牌動態</a>
+                <a href="contact.html" class="car-nav-link">聯絡展間</a>
+            </nav>
+
+            <button class="car-hamburger d-lg-none" id="car-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="car-overlay" id="car-overlay"></div>
+    <div class="car-drawer" id="car-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="car-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="car-nav-link">首頁</a>
+        <a href="about.html" class="car-nav-link">品牌傳奇</a>
+        <a href="services.html" class="car-nav-link">車款目錄</a>
+        <a href="portfolio.html" class="car-nav-link">尊榮相簿</a>
+        <a href="reviews.html" class="car-nav-link">車主體驗</a>
+        <a href="faq.html" class="car-nav-link active">常見問題</a>
+        <a href="booking.html" class="car-nav-link">預約試駕</a>
+        <a href="process.html" class="car-nav-link">購車流程</a>
+        <a href="blog.html" class="car-nav-link">品牌動態</a>
+        <a href="contact.html" class="car-nav-link">聯絡展間</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container" style="max-width: 800px;">
+            <nav class="car-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>常見問題</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <h1 class="font-display text-white mb-3">購車與售後指南 FAQ</h1>
+                <p class="text-muted small">敬請閱讀以下常見問答。如有其他客製化訂製需求，歡迎聯絡我們的尊榮專員。</p>
+            </div>
+
+            <!-- Accordion -->
+            <div class="d-flex flex-column">
+                <div>
+                    <div class="car-faq-q text-white">
+                        <span>Q1. 預約現場賽道試駕有何資格限制？</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                    <div class="car-faq-a">
+                        <p class="mb-0">
+                            為保障駕駛安全，預約 APEX V8 Track 或 EV Hyperdrive 試駕之來賓，**須持有中華民國有效自小客車駕駛執照滿 3 年以上**。試駕現場將由專業賽車教練進行隨車安全指導。
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="car-faq-q text-white">
+                        <span>Q2. 客製化選配車款的訂車金與交車期是多少？</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                    <div class="car-faq-a">
+                        <p class="mb-0">
+                            專屬訂製車款之訂金為車輛總售價的 30%。由於每輛車皆在歐洲總部手工組裝調校並空運進口，從配置確認、生產完成至報關交車，一般交車期約需 6 至 9 個月。
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="car-faq-q text-white">
+                        <span>Q3. APEX EV 純電車款的電池保固條款為何？</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                    <div class="car-faq-a">
+                        <p class="mb-0">
+                            我們針對純電車款提供 8 年或 160,000 公里 (以先到者為準) 的高壓電池原廠保固。保固期間內若電池健康度衰退至 70% 以下，我們將免費提供原廠電池模組更換與優化。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050507; border-top: 1px solid var(--car-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="car-logo fs-4">APEX<span>.</span>MOTORS</a>
+                    <p class="text-muted small mt-2">提供頂級超跑、性能房車與未來純電智能座駕之引進與客製選配服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">GLOBAL HEADQUARTERS</h5>
+                    <p class="text-muted small">尊榮賞車熱線：<br><span class="text-white">02-2550-8888</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 APEX MOTORS. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

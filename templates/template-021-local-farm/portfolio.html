@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四季圖鑑 | 禾光農場 Golden Ray Farm</title>
+  <meta name="description" content="瀏覽禾光農場四季作物圖鑑，包含春季番茄、夏季香瓜、秋季稻米及冬季根莖類。吃當季，過健康低碳的生活。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Portfolio Styling */
+    .filter-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 10px 24px;
+      font-weight: 700;
+      border-radius: 20px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+    
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    
+    .portfolio-card {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .portfolio-img-wrap {
+      height: 250px;
+      background: linear-gradient(135deg, #e5ecd8 0%, #dbe5dd 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--primary-color);
+    }
+    
+    .portfolio-img-wrap i {
+      font-size: 64px;
+      margin-bottom: 12px;
+    }
+    
+    .portfolio-img-wrap span {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      opacity: 0.8;
+    }
+    
+    .portfolio-season-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--accent-color);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .portfolio-info {
+      padding: 25px;
+    }
+    
+    .portfolio-info h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+    
+    .portfolio-info p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+    
+    .portfolio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 15px;
+      font-size: 12px;
+      color: var(--secondary-color);
+      font-weight: 700;
+    }
+
+    @media (max-width: 992px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GOLDEN RAY</span>
+          <span class="logo-sub">禾光農場</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="portfolio.html" class="active">四季圖鑑</a></li>
+        <li><a href="process.html">配送故事</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">線上預約</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">SEASONAL HARVEST</span>
+      <h1 class="hero-title">順應天時的<span>大地作物圖鑑</span></h1>
+      <p class="hero-description">不催熟、不使用化學肥料，我們將四季在大安臥龍街培育出的精選有機蔬果，誠實記錄於此。</p>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="section-padding">
+    <div class="container">
+      <!-- Filter Controls -->
+      <div class="filter-wrap">
+        <button class="filter-btn active" data-filter="all">全部作物</button>
+        <button class="filter-btn" data-filter="spring">春季作物</button>
+        <button class="filter-btn" data-filter="summer">夏季作物</button>
+        <button class="filter-btn" data-filter="autumn">秋季作物</button>
+        <button class="filter-btn" data-filter="winter">冬季作物</button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="portfolio-grid" id="portfolio-grid">
+        <!-- Item 1 -->
+        <div class="portfolio-card" data-season="spring">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-apple-whole" style="color: #e53935;"></i>
+            <span>桃太郎蕃茄</span>
+            <div class="portfolio-season-badge">春季限定</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>有機桃太郎蕃茄</h3>
+            <p>沙質粘性土壤培育，富含茄紅素。果肉細緻多汁，甜酸比例適中，非常適合生食與製作有機沙拉。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-seedling"></i> 草生栽培法</span>
+              <span>3月 - 5月</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="portfolio-card" data-season="summer">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-stroopwafel" style="color: #fb8c00;"></i>
+            <span>網紋洋香瓜</span>
+            <div class="portfolio-season-badge">夏季限定</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>無毒網紋洋香瓜</h3>
+            <p>一株僅保留單一瓜果以集中養分，溫室精心滴灌控制水分。果肉呈淡綠色，乳香清甜撲鼻，甜度可達 15 度以上。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-temperature-arrow-up"></i> 溫室立體直立耕作</span>
+              <span>6月 - 8月</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="portfolio-card" data-season="autumn">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-wheat-awn" style="color: #fdd835;"></i>
+            <span>秈稻糙米</span>
+            <div class="portfolio-season-badge">秋季限定</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>大屯山水有機糙米</h3>
+            <p>灌溉水源來自大屯山天然山泉，秋季人工收割。保留完整胚芽與米糠層，富含膳食纖維，嚼起來帶有飽滿堅果香。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-droplet"></i> 山泉水灌溉</span>
+              <span>9月 - 11月</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="portfolio-card" data-season="winter">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-carrot" style="color: #f4511e;"></i>
+            <span>鮮甜有機胡蘿蔔</span>
+            <div class="portfolio-season-badge">冬季限定</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>黃金有機胡蘿蔔</h3>
+            <p>在冬季低溫下自然累積糖分，口感極為爽脆清甜，完全沒有一般市售胡蘿蔔常見的草腥味，是打精力湯的首選。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-hand-holding-hand"></i> 每日清晨帶露採收</span>
+              <span>12月 - 2月</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="portfolio-card" data-season="spring">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-cubes" style="color: #3949ab;"></i>
+            <span>櫻桃蘿蔔</span>
+            <div class="portfolio-season-badge">春季限定</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>無毒粉嫩櫻桃蘿蔔</h3>
+            <p>生長期短、色澤鮮豔。果肉爽脆，微帶辛辣，富含維生素 C，是春季食農教育親子最愛的速成收穫體驗作物。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-child"></i> 親子採摘首選</span>
+              <span>3月 - 4月</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="portfolio-card" data-season="summer">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-leaf" style="color: #43a047;"></i>
+            <span>秋葵</span>
+            <div class="portfolio-season-badge">夏季限定</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>星形有機秋葵</h3>
+            <p>高溫多濕的台北夏季正合秋葵生長。採收長度嚴格控制在 8-10 公分黃金期，纖維極其細嫩，富含果膠黏液。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-heart-pulse"></i> 護胃有機生鮮</span>
+              <span>7月 - 9月</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GOLDEN RAY</div>
+          <div class="logo-sub">禾光農場</div>
+          <p>以質樸大地色調與長卷軸土地故事為基礎，倡導「地產地消、自然農法」，為台北家庭提供最安心新鮮的有機生鮮配送與親子食農教育。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">四季圖鑑</a></li>
+            <li><a href="process.html">配送故事</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>農場資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區臥龍街 188 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2732-5566</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@goldenrayfarm.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Ray Farm. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">田園小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與蔬菜箱訂閱說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到禾光農場！我是您的線上田園小管家。今天想了解關於「旬味有機蔬菜箱定價」、「本季草莓番茄採摘」還是「週末親子手作DIY體驗時間」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Simple filter logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+    
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.getAttribute('data-filter');
+        
+        portfolioCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-season') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

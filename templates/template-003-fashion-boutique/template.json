@@ -1,0 +1,21 @@
+{
+  "id": "template-003",
+  "name": "Fashion Boutique - 高奢精品與 Lookbook 時尚畫冊",
+  "slug": "fashion-boutique",
+  "description": "極簡黑白灰美學，大圖留白與不對稱設計師 Lookbook 網格。適用於高階時尚品牌、原創服飾、珠寶首飾及設計師工作室。",
+  "category": "創意設計",
+  "tags": ["時尚", "Lookbook", "精品", "極簡", "不對稱排版"],
+  "backgroundMode": "dark",
+  "layoutType": "Lookbook Gallery 型",
+  "themeColor": "#ffffff",
+  "features": [
+    "不對稱作品畫冊砌磚流 (Asymmetric Masonry)",
+    "大面積高級留白視覺比例",
+    "置中 Logo 極簡導航列",
+    "線上時尚發表預約系統"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有機番茄與草莓採摘一日農夫 | 體驗項目 | 禾光農場 Golden Ray Farm</title>
+  <meta name="description" content="禾光農場有機果物採摘行程大綱。了解草生農耕教育、採果計費方式、無毒環境安全守則與線上時段預約。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Service Detail layout */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 2.5fr 1.5fr;
+      gap: 50px;
+    }
+
+    .detail-content-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .detail-section {
+      margin-bottom: 40px;
+    }
+
+    .detail-section h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .syllabus-list {
+      list-style: none;
+    }
+
+    .syllabus-item {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      transition: var(--transition);
+    }
+
+    .syllabus-item:hover {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .syllabus-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .syllabus-badge {
+      background-color: var(--primary-color);
+      color: white;
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    /* Sidebar quick apply card */
+    .sidebar-apply-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--primary-color);
+      border-radius: var(--border-radius);
+      padding: 35px 25px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 110px;
+    }
+
+    .sidebar-apply-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .sidebar-apply-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      background-color: #ffffff;
+    }
+
+    @media (max-width: 992px) {
+      .detail-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-apply-card {
+        position: relative;
+        top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GOLDEN RAY</span>
+          <span class="logo-sub">禾光農場</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="portfolio.html">四季圖鑑</a></li>
+        <li><a href="process.html">配送故事</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">線上預約</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">EXPERIENCE DETAIL</span>
+      <h1 class="hero-title">有機番茄與草莓採摘一日農夫</h1>
+      <p class="hero-description">進入大安防蟲網室，聆聽導覽員解說生物共生科學，親手摘取飽滿無毒的桃太郎番茄與草莓。</p>
+    </div>
+  </section>
+
+  <!-- Detail Content Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="detail-layout">
+        
+        <!-- Left Column: Syllabus -->
+        <div>
+          <div class="detail-content-panel">
+            <div class="detail-section">
+              <h2>體驗項目特色與亮點</h2>
+              <p style="margin-bottom: 15px;">本體驗專為想帶孩子親近土地、認識食物來源的家長設計。我們打破傳統果園強打大量採摘的商業模式，注重<strong>食農教育</strong>。由專業解說員帶領，親自觸摸泥土、尋找天敵昆蟲，並教導孩子如何觀察果實成熟度，大膽在無農藥殘留的網室中大口品嚐。</p>
+              <ul style="padding-left: 20px; margin-bottom: 15px;">
+                <li><strong>草生農法現場解密</strong>：帶孩子觀察地表野草如何協助保水，並認識瓢蟲是如何協助農夫對抗蚜蟲。</li>
+                <li><strong>成熟度視覺檢測</strong>：透過對比色卡，親自動手剪下熟成度剛好的桃太郎番茄。</li>
+                <li><strong>產地直達秤重計費</strong>：每人入場費 NT$ 150 可全額折抵現場採果的秤重消費，帶走最新鮮的健康伴手禮。</li>
+              </ul>
+            </div>
+
+            <div class="detail-section">
+              <h2>採摘活動日程與內容</h2>
+              <ul class="syllabus-list">
+                <li class="syllabus-item">
+                  <div class="syllabus-title">
+                    <span>1. 食農生態前導解說 (30 分鐘)</span>
+                    <span class="syllabus-badge">生態導覽</span>
+                  </div>
+                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">由導覽員阿誠伯帶隊，認識農場使用的落葉堆肥，觸摸鬆軟的有機腐殖土，解密天敵瓢蟲與卡里西防病網室的作用。</p>
+                </li>
+
+                <li class="syllabus-item">
+                  <div class="syllabus-title">
+                    <span>2. 無毒網室採果實踐 (45 分鐘)</span>
+                    <span class="syllabus-badge">動手採摘</span>
+                  </div>
+                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">發放特製小剪刀與透氣木籃，進入桃太郎番茄與草莓專區。親自動手挑選、剪下果實，體驗泥土與果香環繞的收穫樂趣。</p>
+                </li>
+
+                <li class="syllabus-item">
+                  <div class="syllabus-title">
+                    <span>3. 秤重包裝與水果冰沙品嚐 (30 分鐘)</span>
+                    <span class="syllabus-badge">成果包裝</span>
+                  </div>
+                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">將採摘的成果送至小農包裝台。我們提供可重複利用的紙卡盒包裝。隨後贈送每位學員一杯農場自製的有機番茄蜜香冰沙，消暑解渴。</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="detail-section" style="margin-bottom: 0;">
+              <h2>行前準備須知</h2>
+              <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.7;">- 本行程建議穿著好走的休閒運動鞋或雨鞋，避免著拖鞋或涼鞋。<br>- 戶外田野難免有蚊蟲，請自備長袖衣物防蚊，或使用溫和天然防蚊液。<br>- 本採摘園區完全禁止攜帶寵物進入防蟲網室，以防碰撞踩踏作物與土壤微生態。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sidebar -->
+        <aside>
+          <div class="sidebar-apply-card">
+            <h3>預約採摘時段</h3>
+            <p>填寫以下預約表單，我們將在 24 小時內有農場專員與您確認入園時段與人數。</p>
+            
+            <form onsubmit="event.preventDefault(); alert('預約成功！禾光農場小導覽員將於 24 小時內聯繫您確認入園人數與詳細時段。'); this.reset();">
+              <div class="form-group">
+                <label class="form-label" for="apply-name">聯絡人姓名 *</label>
+                <input type="text" id="apply-name" class="form-control" placeholder="請輸入您的姓名" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apply-phone">聯絡電話 *</label>
+                <input type="tel" id="apply-phone" class="form-control" placeholder="0912-345-678" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apply-email">Email 信箱 *</label>
+                <input type="email" id="apply-email" class="form-control" placeholder="example@email.com" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apply-num">預約入園總人數 *</label>
+                <select id="apply-num" class="form-control" required>
+                  <option value="1">1 人體驗</option>
+                  <option value="2">2 人同行</option>
+                  <option value="3">3-4 人家庭</option>
+                  <option value="5">5人以上團體</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-accent" style="width: 100%; color: white; margin-top: 10px;">送出預約申請</button>
+            </form>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GOLDEN RAY</div>
+          <div class="logo-sub">禾光農場</div>
+          <p>以質樸大地色調與長卷軸土地故事為基礎，倡導「地產地消、自然農法」，為台北家庭提供最安心新鮮的有機生鮮配送與親子食農教育。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">四季圖鑑</a></li>
+            <li><a href="process.html">配送故事</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>農場資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區臥龍街 188 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2732-5566</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@goldenrayfarm.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Ray Farm. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">田園小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與蔬菜箱訂閱說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到禾光農場！我是您的線上田園小管家。今天想了解關於「旬味有機蔬菜箱定價」、「本季草莓番茄採摘」還是「週末親子手作DIY體驗時間」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康知識專欄 | 溫馨家庭診所</title>
+    <meta name="description" content="溫馨家庭診所醫師撰寫的健康知識專欄：慢性病管理、預防保健、兒童健康、婦女醫學及季節性疾病衛教資訊。">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <header class="clinic-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="clinic-logo"><i class="bi bi-heart-pulse-fill me-2" style="color:var(--clinic-secondary);"></i>溫馨<span>家庭診所</span></a>
+            <nav class="d-none d-lg-flex align-items-center gap-1">
+                <a href="index.html" class="clinic-nav-link">首頁</a>
+                <a href="about.html" class="clinic-nav-link">關於診所</a>
+                <a href="services.html" class="clinic-nav-link">門診項目</a>
+                <a href="portfolio.html" class="clinic-nav-link">醫師團隊</a>
+                <a href="reviews.html" class="clinic-nav-link">病患回饋</a>
+                <a href="faq.html" class="clinic-nav-link">常見問題</a>
+                <a href="booking.html" class="clinic-nav-link">線上掛號</a>
+                <a href="process.html" class="clinic-nav-link">看診流程</a>
+                <a href="blog.html" class="clinic-nav-link active">健康知識</a>
+                <a href="contact.html" class="clinic-nav-link">聯絡我們</a>
+                <a href="booking.html" class="clinic-btn clinic-btn-accent ms-3" style="padding:0.5rem 1.2rem; font-size:0.8rem;">立即掛號</a>
+            </nav>
+            <button class="clinic-hamburger d-lg-none" id="clinic-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+    <div class="clinic-overlay" id="clinic-overlay"></div>
+    <div class="clinic-drawer" id="clinic-drawer">
+        <button class="btn-close ms-auto mb-2" id="clinic-drawer-close"></button>
+        <a href="index.html" class="clinic-nav-link">首頁</a>
+        <a href="about.html" class="clinic-nav-link">關於診所</a>
+        <a href="services.html" class="clinic-nav-link">門診項目</a>
+        <a href="portfolio.html" class="clinic-nav-link">醫師團隊</a>
+        <a href="reviews.html" class="clinic-nav-link">病患回饋</a>
+        <a href="faq.html" class="clinic-nav-link">常見問題</a>
+        <a href="booking.html" class="clinic-nav-link">線上掛號</a>
+        <a href="process.html" class="clinic-nav-link">看診流程</a>
+        <a href="blog.html" class="clinic-nav-link active">健康知識</a>
+        <a href="contact.html" class="clinic-nav-link">聯絡我們</a>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section class="clinic-bg-light py-5" style="border-bottom:2px solid var(--clinic-border); min-height:36vh; display:flex; align-items:center;">
+            <div class="container">
+                <div class="clinic-breadcrumb"><a href="index.html">首頁</a> / 健康知識</div>
+                <span class="clinic-label">// Doctor's Health Library</span>
+                <h1 class="clinic-serif fw-bold" style="font-size:2.4rem; color:var(--clinic-text);">健康知識專欄</h1>
+                <p style="color:var(--clinic-text-muted); max-width:560px; margin-top:0.75rem;">由溫馨診所醫師親筆撰寫，用最易懂的語言讓您掌握照顧自己與家人健康的知識。</p>
+            </div>
+        </section>
+
+        <!-- Featured Article -->
+        <section class="py-5" style="background:#fff;">
+            <div class="container">
+                <span class="clinic-label mb-4 d-block">// 本月精選 Featured Article</span>
+                <div class="clinic-card mb-5">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-5">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700" alt="Doctor explaining blood pressure management" class="img-fluid rounded-4" style="max-height:300px; object-fit:cover; width:100%; border:1px solid var(--clinic-border);">
+                        </div>
+                        <div class="col-lg-7">
+                            <span class="badge mb-2" style="background:var(--clinic-hero-bg); color:var(--clinic-primary); font-weight:700; border:1px solid var(--clinic-border);">慢性病管理</span>
+                            <h2 class="clinic-serif fw-bold mb-2" style="font-size:1.5rem; color:var(--clinic-text);">高血壓患者的五個日常管理關鍵</h2>
+                            <p style="color:var(--clinic-text-muted); font-size:0.88rem; margin-bottom:0.5rem;">陳文正醫師 ／ 2026年4月15日 ／ 閱讀約 5 分鐘</p>
+                            <p style="color:var(--clinic-text-muted); line-height:1.7; margin-bottom:1rem;">高血壓被稱為「沉默殺手」，因為它通常沒有症狀卻會默默損害心臟、腎臟與血管。透過生活型態調整，許多患者可以在藥物輔助下將血壓有效控制在安全範圍。本文介紹五個最重要的日常管理要點……</p>
+                            <a href="blog-detail.html" class="clinic-btn clinic-btn-primary">閱讀完整文章</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article Grid -->
+                <span class="clinic-label mb-4 d-block">// 最新文章 Latest Posts</span>
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="clinic-card h-100">
+                            <img src="https://images.unsplash.com/photo-1559000357-f6b52ddfbe37?w=500" alt="Child vaccination pediatric health" class="img-fluid rounded-3 mb-3" style="height:170px; object-fit:cover; width:100%; border:1px solid var(--clinic-border);">
+                            <span class="badge mb-2" style="background:var(--clinic-hero-bg); color:var(--clinic-secondary); font-weight:700; border:1px solid var(--clinic-border);">兒童健康</span>
+                            <h3 class="clinic-serif fw-bold mb-2" style="font-size:1.05rem; color:var(--clinic-text);">2026 年兒童預防接種時程全攻略</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">從出生到六歲，孩子需要接種哪些疫苗？哪些是公費、哪些需要自費？林醫師整理完整清單……</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color:var(--clinic-text-muted); font-size:0.78rem;">林美華醫師 ／ 2026.04.01</span>
+                                <a href="blog-detail.html" style="color:var(--clinic-primary); font-weight:700; font-size:0.82rem;">閱讀 →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="clinic-card h-100">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500" alt="Women's health menopause care" class="img-fluid rounded-3 mb-3" style="height:170px; object-fit:cover; width:100%; border:1px solid var(--clinic-border);">
+                            <span class="badge mb-2" style="background:var(--clinic-hero-bg); color:var(--clinic-accent); font-weight:700; border:1px solid var(--clinic-border);">婦女醫學</span>
+                            <h3 class="clinic-serif fw-bold mb-2" style="font-size:1.05rem; color:var(--clinic-text);">更年期不只是熱潮紅：妳需要知道的六件事</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">更年期伴隨的情緒波動、骨質流失、睡眠障礙……王醫師以病患最常問的問題出發，給妳最實用的答案……</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color:var(--clinic-text-muted); font-size:0.78rem;">王淑貞醫師 ／ 2026.03.20</span>
+                                <a href="blog-detail.html" style="color:var(--clinic-primary); font-weight:700; font-size:0.82rem;">閱讀 →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="clinic-card h-100">
+                            <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=500" alt="Blood sugar diabetes management" class="img-fluid rounded-3 mb-3" style="height:170px; object-fit:cover; width:100%; border:1px solid var(--clinic-border);">
+                            <span class="badge mb-2" style="background:var(--clinic-hero-bg); color:var(--clinic-primary); font-weight:700; border:1px solid var(--clinic-border);">慢性病管理</span>
+                            <h3 class="clinic-serif fw-bold mb-2" style="font-size:1.05rem; color:var(--clinic-text);">糖尿病飲食控制：不是「不能吃」而是「怎麼吃」</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">「得了糖尿病就什麼都不能吃了嗎？」這是最常見的誤解。陳醫師用實際案例說明科學性的飲食控制……</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color:var(--clinic-text-muted); font-size:0.78rem;">陳文正醫師 ／ 2026.03.05</span>
+                                <a href="blog-detail.html" style="color:var(--clinic-primary); font-weight:700; font-size:0.82rem;">閱讀 →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="clinic-card h-100">
+                            <img src="https://images.unsplash.com/photo-1547556397-8390da5fba74?w=500" alt="Senior elderly health care" class="img-fluid rounded-3 mb-3" style="height:170px; object-fit:cover; width:100%; border:1px solid var(--clinic-border);">
+                            <span class="badge mb-2" style="background:var(--clinic-hero-bg); color:var(--clinic-primary); font-weight:700; border:1px solid var(--clinic-border);">老年健康</span>
+                            <h3 class="clinic-serif fw-bold mb-2" style="font-size:1.05rem; color:var(--clinic-text);">如何早期發現失智症的警訊？照顧者必讀指南</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">失智症的早期警訊不只是記憶力退步。張醫師分析 10 個容易被忽略的早期症狀……</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color:var(--clinic-text-muted); font-size:0.78rem;">張玉霖醫師 ／ 2026.02.18</span>
+                                <a href="blog-detail.html" style="color:var(--clinic-primary); font-weight:700; font-size:0.82rem;">閱讀 →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="clinic-card h-100">
+                            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500" alt="Travel vaccine preparation" class="img-fluid rounded-3 mb-3" style="height:170px; object-fit:cover; width:100%; border:1px solid var(--clinic-border);">
+                            <span class="badge mb-2" style="background:var(--clinic-hero-bg); color:var(--clinic-secondary); font-weight:700; border:1px solid var(--clinic-border);">旅遊醫學</span>
+                            <h3 class="clinic-serif fw-bold mb-2" style="font-size:1.05rem; color:var(--clinic-text);">出發前必看：東南亞旅遊健康準備完整指南</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">規劃東南亞旅遊？黃醫師整理登革熱、腸胃感染、瘧疾預防等常見旅遊健康風險與應對策略……</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color:var(--clinic-text-muted); font-size:0.78rem;">黃俊凱醫師 ／ 2026.02.01</span>
+                                <a href="blog-detail.html" style="color:var(--clinic-primary); font-weight:700; font-size:0.82rem;">閱讀 →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="clinic-card h-100">
+                            <img src="https://images.unsplash.com/photo-1576765607924-3f7b8410a787?w=500" alt="Flu season vaccine prevention" class="img-fluid rounded-3 mb-3" style="height:170px; object-fit:cover; width:100%; border:1px solid var(--clinic-border);">
+                            <span class="badge mb-2" style="background:var(--clinic-hero-bg); color:var(--clinic-primary); font-weight:700; border:1px solid var(--clinic-border);">季節保健</span>
+                            <h3 class="clinic-serif fw-bold mb-2" style="font-size:1.05rem; color:var(--clinic-text);">流感季節來臨：疫苗施打與預防措施一次看懂</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">流感不是「重感冒」，每年仍造成嚴重死亡案例。公費疫苗施打資格、最佳時機與副作用完整解答……</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color:var(--clinic-text-muted); font-size:0.78rem;">陳文正醫師 ／ 2025.12.10</span>
+                                <a href="blog-detail.html" style="color:var(--clinic-primary); font-weight:700; font-size:0.82rem;">閱讀 →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="d-flex justify-content-center gap-2 mt-5">
+                    <button class="clinic-btn clinic-btn-primary" style="padding:0.5rem 1.2rem;">1</button>
+                    <button class="clinic-btn clinic-btn-outline" style="padding:0.5rem 1.2rem;">2</button>
+                    <button class="clinic-btn clinic-btn-outline" style="padding:0.5rem 1.2rem;">3</button>
+                    <button class="clinic-btn clinic-btn-outline" style="padding:0.5rem 1.2rem;">下一頁 →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscribe CTA -->
+        <section class="py-5 clinic-bg-teal">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-7 text-center">
+                        <span class="clinic-label">// 訂閱健康電子報</span>
+                        <h2 class="clinic-serif fw-bold mb-3" style="font-size:1.6rem; color:var(--clinic-text);">每月一篇，醫師親授健康知識</h2>
+                        <p style="color:var(--clinic-text-muted); margin-bottom:1.5rem;">每月定期收到溫馨診所醫師精選的健康知識文章，不推銷，只分享對您真正有用的內容。</p>
+                        <form class="d-flex gap-3 justify-content-center flex-wrap" id="subscribe-form">
+                            <input type="email" class="form-control clinic-input" style="max-width:300px;" placeholder="您的電子信箱" required>
+                            <button type="submit" class="clinic-btn clinic-btn-primary" style="white-space:nowrap;">立即訂閱</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-5" style="background:var(--clinic-text); color:#fff;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="fw-800 fs-5 mb-2" style="font-weight:800;"><i class="bi bi-heart-pulse-fill me-2" style="color:var(--clinic-secondary);"></i>溫馨家庭診所</div>
+                    <p style="color:rgba(255,255,255,0.65); font-size:0.85rem;">全家人的一站式基層醫療照護夥伴。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <p style="color:rgba(255,255,255,0.65); font-size:0.85rem; line-height:1.8;">台北市信義區仁愛路四段 320 號<br>02-2740-8866 ／ 週一至五 08:30–17:30</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p style="color:rgba(255,255,255,0.5); font-size:0.8rem;">&copy; 2026 溫馨家庭診所. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.getElementById('subscribe-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('訂閱成功！感謝您，我們將定期寄送健康知識到您的信箱。');
+        });
+    </script>
+</body>
+</html>

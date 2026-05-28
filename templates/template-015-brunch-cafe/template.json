@@ -1,0 +1,43 @@
+{
+  "id": "template-015",
+  "name": "晨光漫步早午餐",
+  "category": "food-beverage",
+  "industry": "brunch-cafe",
+  "theme": "cream-warm-earth",
+  "colorScheme": {
+    "primary": "#8b5a2b",
+    "secondary": "#d4a373",
+    "accent": "#c97a7a",
+    "background": "#fefae0",
+    "text": "#3d3023"
+  },
+  "fonts": {
+    "body": "Noto Sans TC",
+    "display": "Playfair Display"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "interactive-menu-filter",
+    "table-booking",
+    "journal-blog",
+    "reviews-carousel",
+    "our-farmers",
+    "custom-faq"
+  ],
+  "targetAudience": "foodies-and-coffee-lovers",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

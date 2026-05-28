@@ -1,0 +1,42 @@
+{
+  "id": "template-017",
+  "name": "綠脈有機生鮮",
+  "category": "retail-product",
+  "industry": "organic-grocery",
+  "theme": "fresh-green-harvest",
+  "colorScheme": {
+    "primary": "#2e7d32",
+    "secondary": "#8d6e63",
+    "accent": "#f57c00",
+    "background": "#f9fbe7",
+    "text": "#2c3e2e"
+  },
+  "fonts": {
+    "body": "Noto Sans TC",
+    "display": "Outfit"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "grocery-catalog",
+    "recipe-integration",
+    "farmer-traceability",
+    "membership-benefit-accordion",
+    "cart-toast"
+  ],
+  "targetAudience": "health-conscious-families-and-vegans",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

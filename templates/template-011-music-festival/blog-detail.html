@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迷幻電子樂的合成器聲學解密 | AURA MUSIC FESTIVAL</title>
+    <meta name="description" content="深入探索經典類比合成器波形、壓控濾波器(VCF)線路與電子音樂聲頻調教之聲學奧秘。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fest-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="fest-logo">AURA<span>.</span>FEST</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="fest-nav-link">首頁</a>
+                <a href="about.html" class="fest-nav-link">綠色永續</a>
+                <a href="services.html" class="fest-nav-link">舞台卡司</a>
+                <a href="portfolio.html" class="fest-nav-link">歷屆相簿</a>
+                <a href="reviews.html" class="fest-nav-link">樂迷分享</a>
+                <a href="faq.html" class="fest-nav-link">常見問題</a>
+                <a href="booking.html" class="fest-nav-link">預約購票</a>
+                <a href="process.html" class="fest-nav-link">交通入場</a>
+                <a href="blog.html" class="fest-nav-link">最新動態</a>
+                <a href="contact.html" class="fest-nav-link">聯絡主辦</a>
+            </nav>
+
+            <button class="fest-hamburger d-lg-none" id="fest-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="fest-overlay" id="fest-overlay"></div>
+    <div class="fest-drawer" id="fest-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="fest-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="fest-nav-link">首頁</a>
+        <a href="about.html" class="fest-nav-link">綠色永續</a>
+        <a href="services.html" class="fest-nav-link">舞台卡司</a>
+        <a href="portfolio.html" class="fest-nav-link">歷屆相簿</a>
+        <a href="reviews.html" class="fest-nav-link">樂迷分享</a>
+        <a href="faq.html" class="fest-nav-link">常見問題</a>
+        <a href="booking.html" class="fest-nav-link">預約購票</a>
+        <a href="process.html" class="fest-nav-link">交通入場</a>
+        <a href="blog.html" class="fest-nav-link">最新動態</a>
+        <a href="contact.html" class="fest-nav-link">聯絡主辦</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container" style="max-width: 800px;">
+            <nav class="fest-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <a href="blog.html">最新動態</a> &gt; <span>文章詳情</span>
+            </nav>
+
+            <!-- Title -->
+            <header class="mb-5">
+                <span class="small font-display" style="color: var(--fest-secondary);">2026.05.18 // Tech Wave</span>
+                <h1 class="font-serif text-white display-6 mt-2 mb-3">迷幻電子樂的合成器聲學解密</h1>
+                <p class="text-muted">作者：AURA 舞台技術音訊工程顧問 — 黃子軒</p>
+            </header>
+
+            <!-- Image -->
+            <div class="mb-5 border border-secondary p-2" style="background: #000;">
+                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800" alt="合成器電子排線鍵盤" class="img-fluid w-100">
+            </div>
+
+            <!-- Content -->
+            <div class="text-muted" style="line-height: 1.9; font-size: 1.05rem;">
+                <p class="mb-4 text-white">
+                    當我們在 AURA 主舞台被那種帶有極強撕裂感的 Sawtooth Wave（鋸齒波）音色震撼時，大腦接收到的其實是一場經過精心電路篩選的物理諧波能量。
+                </p>
+                <p class="mb-4">
+                    類比合成器（Analog Synthesizer）之所以有著數位軟體音源無法比擬的「溫暖肥厚度」，核心在於其晶體管電路中不可避免的微小溫度漂移與電壓雜訊。這些物理上的「不完美」使得振盪器（VCO）輸出的基音波形產生了極微細的隨機動態相位差。
+                </p>
+
+                <blockquote class="p-4 border-start border-success my-5 font-serif text-white fs-5" style="background: rgba(132, 204, 22, 0.04); border-color: var(--fest-secondary) !important;">
+                    「數位音色是完美的複寫；而類比合成器則是晶體管在電流冷熱對話中產生的物理呼吸。」<br>
+                    <span class="small text-muted font-mono d-block mt-2">— 聲學大師 Bob Moog</span>
+                </blockquote>
+
+                <h2 class="text-white font-display h4 mt-5 mb-3">壓控篩選器 (VCF) 的諧振發力</h2>
+                <p class="mb-4">
+                    當振盪器的鋸齒波穿過 24dB/oct 的 Low-Pass 濾波器（例如 Moog 經典的梯形濾波電路），並調高 Resonance（諧振）旋鈕時，截止頻率（Cutoff Frequency）處的訊號會被極度放大甚至產生自激震盪。這種尖銳卻帶有溫暖諧波的頻段，正是電子舞曲中 Acid Bassline 讓人欲罷不能的生理頻率。在 AURA 現場的頂級音響矩陣下，這些頻率將直接在您的胸腔產生物理共鳴。
+                </p>
+            </div>
+
+            <!-- Return button -->
+            <div class="text-center mt-5 pt-4 border-top border-secondary">
+                <a href="blog.html" class="fest-btn fest-btn-outline">返回大會專欄列表</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #040306; border-top: 1px solid var(--fest-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="fest-logo fs-4">AURA<span>.</span>FEST</a>
+                    <p class="text-muted small mt-2">大型戶外音樂祭與獨立電音盛典，三天三夜極限搖擺。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">FESTIVAL OFFICE</h5>
+                    <p class="text-muted small">票務與招商服務熱線：<br><span class="text-white">02-2550-6666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 AURA FESTIVAL. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

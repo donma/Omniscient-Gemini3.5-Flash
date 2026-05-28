@@ -1,0 +1,43 @@
+{
+  "id": "template-014",
+  "name": "溫馨家庭診所",
+  "category": "healthcare",
+  "industry": "family-clinic",
+  "theme": "sky-blue-healing",
+  "colorScheme": {
+    "primary": "#2a7bb5",
+    "secondary": "#3bb5a0",
+    "accent": "#f97316",
+    "background": "#f8fafb",
+    "text": "#1a2736"
+  },
+  "fonts": {
+    "body": "Nunito",
+    "display": "Lora"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "health-risk-calculator",
+    "online-booking",
+    "doctor-profiles",
+    "faq-accordion",
+    "health-blog",
+    "responsive-mobile-drawer"
+  ],
+  "targetAudience": "families-seeking-primary-care",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

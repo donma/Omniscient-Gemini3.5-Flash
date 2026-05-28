@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>樣板詳情 - 全職設計視角</title>
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/gallery.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="navbar-brand">
+                <i class="bi bi-layers-half me-2"></i>全職設計視角
+            </a>
+            <nav class="d-none d-md-flex align-items-center gap-4">
+                <a href="index.html" class="nav-link">首頁大廳</a>
+                <a href="index.html#templates-section" class="nav-link">瀏覽樣板</a>
+                <a href="README.md" class="nav-link" target="_blank">使用說明</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="py-5" id="detail-content-area">
+        <div class="container">
+            <!-- Back Button -->
+            <a href="index.html" class="detail-back-link">
+                <i class="bi bi-arrow-left me-2"></i>返回樣板展示大廳
+            </a>
+
+            <!-- Header Info -->
+            <div class="row align-items-end mb-4">
+                <div class="col-lg-8">
+                    <span class="badge bg-primary mb-2" id="detail-id">TEMPLATE-XXX</span>
+                    <h1 class="detail-title" id="detail-name">載入中...</h1>
+                    <p class="lead text-muted" id="detail-desc">請稍候，正在載入樣板詳細資訊...</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                        <a href="#" id="detail-demo-btn" class="btn btn-primary-custom px-4 py-2" target="_blank">
+                            <i class="bi bi-play-circle-fill"></i> 預覽實際網站
+                        </a>
+                        <a href="#" id="detail-zip-btn" class="btn btn-secondary-custom px-4 py-2 btn-disabled" disabled>
+                            <i class="bi bi-lock-fill"></i> ZIP 待打包
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Image & Specs Grid -->
+            <div class="row g-4 mb-5">
+                <!-- Preview image col -->
+                <div class="col-lg-7">
+                    <div class="detail-img-wrapper">
+                        <img id="detail-preview-img" src="" alt="" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=60'">
+                    </div>
+                </div>
+                
+                <!-- Specs detail table -->
+                <div class="col-lg-5">
+                    <h3 class="mb-3 text-light">設計與規格參數</h3>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="spec-badge">
+                                <div class="spec-badge-title">產業領域</div>
+                                <div class="spec-badge-value" id="detail-industry">-</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-badge">
+                                <div class="spec-badge-title">產業大類</div>
+                                <div class="spec-badge-value" id="detail-category">-</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-badge">
+                                <div class="spec-badge-title">主要色系</div>
+                                <div class="spec-badge-value" id="detail-theme">-</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-badge">
+                                <div class="spec-badge-title">背景模式</div>
+                                <div class="spec-badge-value" id="detail-mode">-</div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="spec-badge">
+                                <div class="spec-badge-title">版型結構</div>
+                                <div class="spec-badge-value" id="detail-layout">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meta Tags -->
+                    <div class="mt-4">
+                        <h5 class="text-light mb-3">特點標籤</h5>
+                        <div id="detail-tags-container" class="d-flex flex-wrap">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Index Table -->
+            <div class="mb-5">
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    <i class="bi bi-file-earmark-spreadsheet-fill text-primary" style="font-size: 1.5rem;"></i>
+                    <h3 class="m-0 text-light">完整 12 頁面清單</h3>
+                </div>
+                <div class="row" id="detail-pages-list">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- AI Prompt view / export -->
+            <div class="prompt-box">
+                <div class="prompt-box-header">
+                    <h5><i class="bi bi-cpu-fill text-primary"></i> 樣板設計 AI Prompt</h5>
+                    <a href="#" id="detail-prompt-btn" class="btn btn-sm btn-secondary-custom" target="_blank">
+                        <i class="bi bi-file-earmark-text"></i> 開啟完整 MD 檔
+                    </a>
+                </div>
+                <p class="text-muted" style="font-size: 0.9rem;">此為設計與生成本套樣板的核心 AI Prompt。複製可用於進一步調教其他頁面或產生類似設計語彙。</p>
+                <div class="prompt-code" id="detail-prompt-placeholder"># 樣板定位與視覺策略
+- 根據 data.js 讀取對應的樣板規格
+- 建議點擊上方「開啟完整 MD 檔」查看完整的 Prompt 指引與色彩參數。</div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-2 fw-bold text-light">全職設計視角 | 24 套輕量化 AI 施工文件樣板系統</p>
+            <p class="mb-3 text-muted" style="font-size: 0.85rem;">本專案使用純 HTML5 / CSS3 / JavaScript 開發，無任何編譯工具阻礙，設計師可直接開箱修改原始碼。</p>
+            <div class="d-flex justify-content-center gap-3" style="font-size: 0.85rem;">
+                <a href="index.html">返回展示大廳</a>
+                <span class="text-muted">|</span>
+                <a href="README.md" target="_blank">專案 README</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/gallery.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTemplateDetail();
+        });
+    </script>
+</body>
+</html>

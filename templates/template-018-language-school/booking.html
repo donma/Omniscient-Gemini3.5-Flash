@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>預約試聽 & 程度檢測 | 啟航語文學院 Vanguard Language Academy</title>
+  <meta name="description" content="預約免費45分鐘外國名師體驗課。提供5分鐘AI文法與聽說程度快速自測，即刻找出最適合您的CEFR語言學習級別。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Booking & Interactive Quiz Layout */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      margin-bottom: 80px;
+    }
+
+    .quiz-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-step {
+      display: none;
+    }
+
+    .quiz-step.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-options {
+      margin: 25px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-label {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .option-label:hover {
+      border-color: var(--primary-color);
+      background-color: rgba(13, 110, 253, 0.04);
+    }
+
+    .option-label input {
+      accent-color: var(--primary-color);
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+
+    .quiz-result-panel {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .quiz-result-panel.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .cefr-badge {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: white;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      padding: 10px 30px;
+      border-radius: 40px;
+      margin: 20px 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .booking-form-panel {
+      background-color: var(--bg-card);
+      border: 2px solid var(--primary-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      border-radius: 12px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      background-color: #ffffff;
+    }
+
+    @media (max-width: 992px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">VANGUARD</span>
+          <span class="logo-sub">啟航語文學院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">核心課程</a></li>
+        <li><a href="portfolio.html">學員佳績</a></li>
+        <li><a href="process.html">學習路徑</a></li>
+        <li><a href="reviews.html">好評見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent active" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">免費預約試聽</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">PLACEMENT & BOOKING</span>
+      <h1 class="hero-title">免費程度自測與預約試聽</h1>
+      <p class="hero-description">只需 5 分鐘，進行快速 AI 文法聽說自測，即刻找出您的 CEFR 級別並免費申請 45 分鐘體驗課。</p>
+    </div>
+  </section>
+
+  <!-- Main Booking and Test Grid -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="booking-grid">
+        
+        <!-- Left Column: AI Level Self-Test -->
+        <div class="quiz-panel" id="quiz-panel">
+          <span class="hero-subtitle" style="color: var(--primary-color);">STEP 1: 5-MIN AI TEST</span>
+          <h2 style="font-size: 26px; margin-bottom: 10px;">語言程度分班自測</h2>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">答完以下 3 道文法句型題，即時分析您的語言級別。</p>
+
+          <!-- Step 1 -->
+          <div class="quiz-step active" id="step-1">
+            <h3 style="font-size: 18px; margin-bottom: 10px;">Q1: Choose the grammatically correct sentence:</h3>
+            <div class="quiz-options">
+              <label class="option-label"><input type="radio" name="q1" value="A"> A. She has gone to the bookstore yesterday.</label>
+              <label class="option-label"><input type="radio" name="q1" value="B"> B. She went to the bookstore yesterday.</label>
+              <label class="option-label"><input type="radio" name="q1" value="C"> C. She had gone to the bookstore yesterday.</label>
+            </div>
+            <div class="quiz-footer">
+              <span style="font-size: 13px; color: var(--text-secondary);">進度: 1 / 3</span>
+              <button class="btn btn-primary" style="padding: 8px 20px; font-size: 13px;" onclick="nextStep(1)">下一題</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="quiz-step" id="step-2">
+            <h3 style="font-size: 18px; margin-bottom: 10px;">Q2: If it ________ tomorrow, we will cancel the outdoor activities.</h3>
+            <div class="quiz-options">
+              <label class="option-label"><input type="radio" name="q2" value="A"> A. rains</label>
+              <label class="option-label"><input type="radio" name="q2" value="B"> B. will rain</label>
+              <label class="option-label"><input type="radio" name="q2" value="C"> C. rained</label>
+            </div>
+            <div class="quiz-footer">
+              <button class="btn btn-secondary" style="padding: 8px 20px; font-size: 13px;" onclick="prevStep(2)">上一題</button>
+              <button class="btn btn-primary" style="padding: 8px 20px; font-size: 13px;" onclick="nextStep(2)">下一題</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="quiz-step" id="step-3">
+            <h3 style="font-size: 18px; margin-bottom: 10px;">Q3: Which word best fits the sentence: "The candidate's ________ background makes him suitable for this global role."</h3>
+            <div class="quiz-options">
+              <label class="option-label"><input type="radio" name="q3" value="A"> A. superficial</label>
+              <label class="option-label"><input type="radio" name="q3" value="B"> B. multilingual</label>
+              <label class="option-label"><input type="radio" name="q3" value="C"> C. standard</label>
+            </div>
+            <div class="quiz-footer">
+              <button class="btn btn-secondary" style="padding: 8px 20px; font-size: 13px;" onclick="prevStep(3)">上一題</button>
+              <button class="btn btn-accent" style="padding: 8px 20px; font-size: 13px; color: white;" onclick="finishTest()">提交測驗分析</button>
+            </div>
+          </div>
+
+          <!-- Result Screen -->
+          <div class="quiz-result-panel" id="quiz-result">
+            <i class="fa-solid fa-circle-check" style="font-size: 60px; color: #198754; margin-bottom: 15px;"></i>
+            <h3 style="font-size: 24px; margin-bottom: 5px;">測驗完成！程度分析結果</h3>
+            <p style="font-size: 14px; color: var(--text-secondary);">您的估算語言能力級別為</p>
+            <div class="cefr-badge">CEFR B2 - 中高級</div>
+            <p style="font-size: 14px; color: var(--text-secondary); max-width: 450px; margin: 0 auto 25px; line-height: 1.6;">您能理解複雜文章的重點，並能與英語母語者流暢自然地進行互動交談。建議選擇「全語境雙語精修班」。</p>
+            <button class="btn btn-primary" onclick="applyLevelToForm()">套用級別至右側預約表單</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Registration Form -->
+        <div class="booking-form-panel">
+          <span class="hero-subtitle">STEP 2: BOOK A TRIAL</span>
+          <h2 style="font-size: 26px; margin-bottom: 20px;">免費體驗課預約表單</h2>
+          
+          <form onsubmit="event.preventDefault(); alert('預約試聽課程登記成功！啟航語文學院專員將於24小時內致電與您確認試聽時段。'); this.reset();">
+            <div class="form-group">
+              <label class="form-label" for="booking-name">您的姓名 *</label>
+              <input type="text" id="booking-name" class="form-control" placeholder="請輸入姓名" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-phone">聯絡電話 *</label>
+              <input type="tel" id="booking-phone" class="form-control" placeholder="0912-345-678" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-email">Email 信箱 *</label>
+              <input type="email" id="booking-email" class="form-control" placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-program">想體驗的課程項目 *</label>
+              <select id="booking-program" class="form-control" required>
+                <option value="">請選擇體驗課程</option>
+                <option value="kids">啟蒙兒童互動美語班</option>
+                <option value="ielts">雅思 (IELTS) 出國衝刺班</option>
+                <option value="toeic">多益 (TOEIC) 金色證照班</option>
+                <option value="business">職場商務英語會話班</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-level">您的評估英語級別</label>
+              <input type="text" id="booking-level" class="form-control" placeholder="請先完成左側自測或手動輸入（例如：中級）">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-time">希望安排實體試聽的時段 *</label>
+              <select id="booking-time" class="form-control" required>
+                <option value="">請選擇偏好時段</option>
+                <option value="tue">週二晚上 19:30日常口說</option>
+                <option value="wed">週三下午 14:00兒童美語</option>
+                <option value="thu">週四晚上 19:00多益文法</option>
+                <option value="sat">週六上午 10:00雅思衝刺</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="width: 100%; color: white; font-size: 15px;">立即提交預約</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">VANGUARD</div>
+          <div class="logo-sub">啟航語文學院</div>
+          <p>明亮活力黃藍色彩對比、透明化學費方案，專注於提供真正高成效的兒童美語、出國留學檢定與成人商務英語培訓。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌故事</a></li>
+            <li><a href="services.html">核心課程</a></li>
+            <li><a href="portfolio.html">學員佳績</a></li>
+            <li><a href="process.html">學習路徑</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>學員服務</h3>
+          <ul>
+            <li><a href="reviews.html">好評見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約試聽</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大安旗艦分校</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 88 號 2 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> info@vanguard-language.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vanguard Language Academy. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">啟航課程顧問小助手</div>
+        <div class="chat-header-subtitle">在線即時回覆學費方案與試聽時段</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到啟航語文學院！我是您的線上課程顧問。想了解關於「學費方案對照」、「線上程度分班自測」還是「免費試聽體驗時段」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Interactive Placement Test Steps
+    function nextStep(currentStep) {
+      // Check if radio selected
+      const radios = document.querySelectorAll(`#step-${currentStep} input[type="radio"]`);
+      let selected = false;
+      radios.forEach(radio => {
+        if (radio.checked) selected = true;
+      });
+
+      if (!selected) {
+        alert('請先選擇一個選項再繼續喔！');
+        return;
+      }
+
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      document.getElementById(`step-${currentStep + 1}`).classList.add('active');
+    }
+
+    function prevStep(currentStep) {
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      document.getElementById(`step-${currentStep - 1}`).classList.add('active');
+    }
+
+    function finishTest() {
+      // Check if radio selected for step 3
+      const radios = document.querySelectorAll(`#step-3 input[type="radio"]`);
+      let selected = false;
+      radios.forEach(radio => {
+        if (radio.checked) selected = true;
+      });
+
+      if (!selected) {
+        alert('請先選擇一個選項再提交測驗！');
+        return;
+      }
+
+      document.getElementById('step-3').classList.remove('active');
+      document.getElementById('quiz-result').classList.add('active');
+    }
+
+    function applyLevelToForm() {
+      const levelInput = document.getElementById('booking-level');
+      if (levelInput) {
+        levelInput.value = 'CEFR B2 - 中高級';
+        levelInput.style.backgroundColor = '#e2f0d9'; // Soft green highlight
+        
+        // Auto-select course that fits CEFR B2 (e.g. IELTS or Business)
+        const programSelect = document.getElementById('booking-program');
+        if (programSelect) {
+          programSelect.value = 'ielts';
+        }
+        
+        alert('已將檢測出的級別 [CEFR B2 - 中高級] 與建議體驗的 [雅思衝刺班] 帶入右側預約表單！請填完姓名電話直接提交即可。');
+      }
+    }
+  </script>
+</body>
+</html>

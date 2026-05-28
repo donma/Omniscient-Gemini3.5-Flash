@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA FILM | 獨立電影工作室與寬幅影像攝製</title>
+    <meta name="description" content="AURA FILM 專注於商業廣告短片、紀錄片與獨立電影長片攝製。以21:9寬幅畫質，捕捉純粹的影像與故事張力。">
+    
+    <!-- OG Meta -->
+    <meta property="og:title" content="AURA FILM | 獨立電影工作室與寬幅影像攝製">
+    <meta property="og:description" content="商業廣告、獨立長片與寬螢幕作品畫冊，展現極致敘事美學。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800">
+
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "AURA FILM 獨立電影工作室",
+      "url": "index.html",
+      "logo": "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=200",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+886-2-2550-1111",
+        "contactType": "production manager"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Film Sticky Header -->
+    <header class="film-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="film-logo">AURA<span>.</span>FILM</a>
+            <button class="menu-trigger-btn" id="film-menu-trigger"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+        </div>
+    </header>
+
+    <!-- Fullscreen Overlay Menu -->
+    <div class="fullscreen-menu-overlay" id="film-menu-overlay">
+        <button class="fullscreen-menu-close" id="film-menu-close"><i class="bi bi-x"></i></button>
+        <div class="fullscreen-menu-links">
+            <a href="index.html" class="fullscreen-nav-link active">首頁</a>
+            <a href="about.html" class="fullscreen-nav-link">導演理念</a>
+            <a href="services.html" class="fullscreen-nav-link">攝製服務</a>
+            <a href="portfolio.html" class="fullscreen-nav-link">作品畫冊</a>
+            <a href="reviews.html" class="fullscreen-nav-link">合作故事</a>
+            <a href="faq.html" class="fullscreen-nav-link">常見問題</a>
+            <a href="booking.html" class="fullscreen-nav-link">預約檔期</a>
+            <a href="process.html" class="fullscreen-nav-link">製作流程</a>
+            <a href="blog.html" class="fullscreen-nav-link">創作專欄</a>
+            <a href="contact.html" class="fullscreen-nav-link">聯絡工坊</a>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main>
+        <!-- Widescreen Hero Section -->
+        <section class="py-5 bg-dark">
+            <div class="container">
+                <div class="widescreen-card mb-4">
+                    <div class="widescreen-ratio" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1600');">
+                        <div class="widescreen-overlay play-trigger" data-title="AURA FILM SHOWREEL [2026]">
+                            <i class="bi bi-play-circle-fill text-white display-1"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row align-items-center mt-5">
+                    <div class="col-lg-6">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="rec-dot"></span>
+                            <span class="text-uppercase small font-mono" style="color: var(--film-accent);">PLAYING REEL // SS26 ACTIVE</span>
+                        </div>
+                        <h1 class="display-5 fw-bold text-white mb-4">用 21:9 寬幅比例<br>紀錄純粹的敘事靈魂</h1>
+                    </div>
+                    <div class="col-lg-6">
+                        <p class="text-muted mb-4">
+                            我們剔除無效的轉場渲染，專注於電影質感的自然光影與構圖。讓鏡頭成為沉默的觀察者，將每個畫面塑造成可以懸掛於牆上的靜態畫頁。
+                        </p>
+                        <div class="d-flex gap-3">
+                            <a href="booking.html" class="film-btn film-btn-accent">預約拍攝諮詢</a>
+                            <a href="portfolio.html" class="film-btn film-btn-outline">瀏覽精選作品</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Player Modal Simulator -->
+        <div class="video-popup-modal" id="film-video-modal">
+            <div class="video-popup-content">
+                <button class="btn btn-close btn-close-white position-absolute" id="film-video-modal-close" style="top:-40px; right:0; font-size: 1.5rem;"></button>
+                <div class="d-flex flex-column h-100 justify-content-between p-4" style="background: #111;">
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2" style="border-color: var(--film-border) !important;">
+                        <span class="text-white font-mono" id="film-mock-player-title">作品播放器</span>
+                        <span class="badge bg-danger">REC</span>
+                    </div>
+                    <div class="text-center py-5">
+                        <i class="bi bi-film text-muted display-1 mb-3"></i>
+                        <p class="text-white mb-0">正在載入 4K H.265 Widescreen 串流視訊...</p>
+                    </div>
+                    <div class="small text-muted font-mono text-center">00:00:00 / 00:03:45</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #020202; border-top: 1px solid var(--film-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="film-logo fs-4">AURA<span>.</span>FILM</a>
+                    <p class="text-muted small mt-2">獨立電影、紀實攝影與高質感商業廣告攝製工坊。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-mono">CONTACT ATELIER</h5>
+                    <p class="text-muted small">拍攝檔期洽談專線：<br><span class="text-white">02-2550-1111</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 AURA FILM. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

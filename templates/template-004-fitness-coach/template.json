@@ -1,0 +1,21 @@
+{
+  "id": "template-004",
+  "name": "Fitness Coach - 頂尖私人教練與動態力量美學",
+  "slug": "fitness-coach",
+  "description": "深灰色高對比背景搭配螢光綠（#ccff00）視覺。採用 Split Trust 佈局與 Before/After 成果對比模組。適用於私人健身教練、體能訓練營、拳擊工作室與個人運動品牌形象站。",
+  "category": "美容健康",
+  "tags": ["健身教練", "美容健康", "Split Trust", "螢光色", "動態感"],
+  "backgroundMode": "dark",
+  "layoutType": "Split Trust 專業信任型",
+  "themeColor": "#ccff00",
+  "features": [
+    "Before/After 減脂增肌動態成果展示",
+    "動態教練精神與格言 (Hero Split)",
+    "漂浮半透明 Glassmorphism 導航列",
+    "線上體態評估預約系統"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

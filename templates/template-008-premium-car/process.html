@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>尊榮購車與交車流程 | APEX MOTORS</title>
+    <meta name="description" content="了解 APEX MOTORS 從線上選配定製、簽約付訂、原廠手工生產、清關運輸到賽道交車典禮的完整購車流程。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="car-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="car-logo">APEX<span>.</span>MOTORS</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="car-nav-link">首頁</a>
+                <a href="about.html" class="car-nav-link">品牌傳奇</a>
+                <a href="services.html" class="car-nav-link">車款目錄</a>
+                <a href="portfolio.html" class="car-nav-link">尊榮相簿</a>
+                <a href="reviews.html" class="car-nav-link">車主體驗</a>
+                <a href="faq.html" class="car-nav-link">常見問題</a>
+                <a href="booking.html" class="car-nav-link">預約試駕</a>
+                <a href="process.html" class="car-nav-link active">購車流程</a>
+                <a href="blog.html" class="car-nav-link">品牌動態</a>
+                <a href="contact.html" class="car-nav-link">聯絡展間</a>
+            </nav>
+
+            <button class="car-hamburger d-lg-none" id="car-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="car-overlay" id="car-overlay"></div>
+    <div class="car-drawer" id="car-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="car-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="car-nav-link">首頁</a>
+        <a href="about.html" class="car-nav-link">品牌傳奇</a>
+        <a href="services.html" class="car-nav-link">車款目錄</a>
+        <a href="portfolio.html" class="car-nav-link">尊榮相簿</a>
+        <a href="reviews.html" class="car-nav-link">車主體驗</a>
+        <a href="faq.html" class="car-nav-link">常見問題</a>
+        <a href="booking.html" class="car-nav-link">預約試駕</a>
+        <a href="process.html" class="car-nav-link active">購車流程</a>
+        <a href="blog.html" class="car-nav-link">品牌動態</a>
+        <a href="contact.html" class="car-nav-link">聯絡展間</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="car-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>購車流程</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="text-danger small font-display">// Order Journey</span>
+                <h1 class="font-display text-white mt-2 mb-3">APEX 尊榮交車序曲</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">從最初的靈感配置到最終在賽道接過鑰匙，我們在每個步驟皆為您提供無微不至的定製化進度追蹤。</p>
+            </div>
+
+            <!-- Steps Progress Cards -->
+            <div class="row g-4 mb-5">
+                <!-- Step 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="p-4 border border-secondary h-100" style="background: var(--car-panel); border-radius: 8px;">
+                        <span class="font-display text-danger h4 mb-3 d-block">01 // 配置</span>
+                        <h3 class="text-white h5 font-serif mb-2">線上配置客製</h3>
+                        <p class="text-muted small mb-0">於目錄選用塗裝、輪架、科技套件，銷售顧問將協助核對並產出原廠訂單號碼。</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="p-4 border border-secondary h-100" style="background: var(--car-panel); border-radius: 8px;">
+                        <span class="font-display text-danger h4 mb-3 d-block">02 // 生產</span>
+                        <h3 class="text-white h5 font-serif mb-2">原廠手工組裝</h3>
+                        <p class="text-muted small mb-0">歐洲總部手工打造您的碳纖維底盤與動力核心，並提供出廠前動態遙測報告。</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="p-4 border border-secondary h-100" style="background: var(--car-panel); border-radius: 8px;">
+                        <span class="font-display text-danger h4 mb-3 d-block">03 // 運輸</span>
+                        <h3 class="text-white h5 font-serif mb-2">全球空運清關</h3>
+                        <p class="text-muted small mb-0">採用專屬氣墊空運貨櫃將實車送抵台灣，完成繁複的海關申報與油耗/噪音合規測試。</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="p-4 border border-secondary h-100" style="background: var(--car-panel); border-radius: 8px;">
+                        <span class="font-display text-danger h4 mb-3 d-block">04 // 交車</span>
+                        <h3 class="text-white h5 font-serif mb-2">賽道授權交車</h3>
+                        <p class="text-muted small mb-0">於麗寶或國際賽道舉辦交車儀式，並由專業教練陪同進行車輛賽道適應與調校教學。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tailored Notice -->
+            <div class="p-5 border border-secondary" style="background: rgba(225, 29, 72, 0.03); border-radius: 8px;">
+                <h4 class="text-white font-display text-center mb-4">APEX BESPOKE CUSTOMIZATION</h4>
+                <p class="text-muted small mb-0 text-center" style="line-height: 1.8;">
+                    除了常規目錄外，我們亦提供「APEX Bespoke」深度訂製方案。包含專屬家族徽飾刺繡、自訂中控面板碳纖維織紋顏色、乃至防彈車身等特殊規格，若有相關需求可於預約時提出。
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050507; border-top: 1px solid var(--car-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="car-logo fs-4">APEX<span>.</span>MOTORS</a>
+                    <p class="text-muted small mt-2">提供頂級超跑、性能房車與未來純電智能座駕之引進與客製選配服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">GLOBAL HEADQUARTERS</h5>
+                    <p class="text-muted small">尊榮賞車熱線：<br><span class="text-white">02-2550-8888</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 APEX MOTORS. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

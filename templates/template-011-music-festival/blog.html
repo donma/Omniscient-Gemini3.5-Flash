@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活動最新公告、樂團專訪與周邊周邊 | AURA MUSIC FESTIVAL</title>
+    <meta name="description" content="瀏覽 AURA 音樂祭動態專欄。探索樂手深度訪談、限定周邊發布、以及現場電子合成器技術解密。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fest-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="fest-logo">AURA<span>.</span>FEST</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="fest-nav-link">首頁</a>
+                <a href="about.html" class="fest-nav-link">綠色永續</a>
+                <a href="services.html" class="fest-nav-link">舞台卡司</a>
+                <a href="portfolio.html" class="fest-nav-link">歷屆相簿</a>
+                <a href="reviews.html" class="fest-nav-link">樂迷分享</a>
+                <a href="faq.html" class="fest-nav-link">常見問題</a>
+                <a href="booking.html" class="fest-nav-link">預約購票</a>
+                <a href="process.html" class="fest-nav-link">交通入場</a>
+                <a href="blog.html" class="fest-nav-link active">最新動態</a>
+                <a href="contact.html" class="fest-nav-link">聯絡主辦</a>
+            </nav>
+
+            <button class="fest-hamburger d-lg-none" id="fest-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="fest-overlay" id="fest-overlay"></div>
+    <div class="fest-drawer" id="fest-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="fest-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="fest-nav-link">首頁</a>
+        <a href="about.html" class="fest-nav-link">綠色永續</a>
+        <a href="services.html" class="fest-nav-link">舞台卡司</a>
+        <a href="portfolio.html" class="fest-nav-link">歷屆相簿</a>
+        <a href="reviews.html" class="fest-nav-link">樂迷分享</a>
+        <a href="faq.html" class="fest-nav-link">常見問題</a>
+        <a href="booking.html" class="fest-nav-link">預約購票</a>
+        <a href="process.html" class="fest-nav-link">交通入場</a>
+        <a href="blog.html" class="fest-nav-link active">最新動態</a>
+        <a href="contact.html" class="fest-nav-link">聯絡主辦</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="fest-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>最新動態</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--fest-secondary);">// Festival Press Feed</span>
+                <h1 class="font-display text-white mt-2 mb-3">大會公告 & 專欄</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">獲取最新演出陣容異動、首發周邊T恤設計發表、以及電子樂器聲學深度論壇。</p>
+            </div>
+
+            <!-- Grid -->
+            <div class="row g-4 justify-content-center">
+                <!-- Post 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="fest-card h-100 d-flex flex-column justify-content-between p-3">
+                        <div>
+                            <div class="mb-3 border border-secondary" style="overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=500" alt="Synthesizer keys" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="small font-display" style="color: var(--fest-secondary);">2026.05.18 // Tech Wave</span>
+                            <h3 class="font-serif text-white h5 my-2">迷幻電子樂的合成器聲學解密</h3>
+                            <p class="text-muted small">解析 Moog 與 Roland 經典模擬合成器的電路濾波器，是如何調教出那些帶有微量電流顆粒感的溫暖波形...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="fest-btn fest-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="fest-card h-100 d-flex flex-column justify-content-between p-3">
+                        <div>
+                            <div class="mb-3 border border-secondary" style="overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500" alt="Merch T-shirt" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="small font-display" style="color: var(--fest-secondary);">2026.05.02 // Merch First</span>
+                            <h3 class="font-serif text-white h5 my-2">AURA 2026 官方限定周邊商品與T恤首發發表</h3>
+                            <p class="text-muted small">大會今年與知名街頭塗鴉藝術家聯名，推出全系列有機棉限定T恤與雷雕防潑水手環，數量有限售完為止...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="fest-btn fest-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="fest-card h-100 d-flex flex-column justify-content-between p-3">
+                        <div>
+                            <div class="mb-3 border border-secondary" style="overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500" alt="Band interview" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="small font-display" style="color: var(--fest-secondary);">2026.04.14 // Artist Interview</span>
+                            <h3 class="font-serif text-white h5 my-2">【專訪】The Cyber Wave 樂團：賽博浪潮的音樂進化</h3>
+                            <p class="text-muted small">在登上 AURA 舞台前夕，我們專訪了樂團主唱與合成器手，暢談他們如何將傳統搖滾與重編程節奏交融的過程...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="fest-btn fest-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #040306; border-top: 1px solid var(--fest-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="fest-logo fs-4">AURA<span>.</span>FEST</a>
+                    <p class="text-muted small mt-2">大型戶外音樂祭與獨立電音盛典，三天三夜極限搖擺。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">FESTIVAL OFFICE</h5>
+                    <p class="text-muted small">票務與招商服務熱線：<br><span class="text-white">02-2550-6666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 AURA FESTIVAL. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

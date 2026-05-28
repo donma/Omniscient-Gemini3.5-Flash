@@ -1,0 +1,27 @@
+/* Fashion Boutique Responsive CSS */
+
+@media (max-width: 991.98px) {
+    .fashion-hero-slide {
+        height: 60vh;
+    }
+    .asymmetric-grid {
+        gap: 1.5rem;
+    }
+    .lookbook-item-large, .lookbook-item-small {
+        grid-column: span 12;
+        margin-top: 0 !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .fashion-section {
+        padding: 60px 0;
+    }
+    .fashion-logo {
+        font-size: 1.4rem;
+    }
+    .fashion-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

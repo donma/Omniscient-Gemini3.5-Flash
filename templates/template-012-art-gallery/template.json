@@ -1,0 +1,21 @@
+{
+  "id": "template-012",
+  "name": "Art Gallery - 當代前衛藝術畫廊與虛擬展間",
+  "slug": "art-gallery",
+  "description": "專為當代藝術畫廊、前衛藝術家聯展、多媒體虛擬展間打造的黑白極簡大圖流網頁。包含互動式展品與導覽預算試算器、導覽線上預約系統。",
+  "category": "設計與創意",
+  "tags": ["藝術畫廊", "虛擬展間", "當代策展", "黑耀石", "極簡網格"],
+  "backgroundMode": "dark",
+  "layoutType": "Minimal Grid / 大圖型",
+  "themeColor": "#f97316",
+  "features": [
+    "前衛極簡當代策展大圖流主頁",
+    "互動式不同展覽門票與專人語音導覽預算計算器",
+    "多媒體虛擬藝術品展間展示",
+    "私人 VIP 專場與藝術導覽預約系統"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

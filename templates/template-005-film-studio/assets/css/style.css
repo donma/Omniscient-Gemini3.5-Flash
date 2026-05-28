@@ -1,0 +1,262 @@
+/* Film Studio Cinematic Style Sheet */
+
+:root {
+    --film-bg: #050505;
+    --film-panel: #0d0d0d;
+    --film-border: #1a1a1a;
+    --film-primary: #ffffff;
+    --film-accent: #ff3b30; /* Recording Red */
+    --film-text-muted: #8e8e93;
+    --font-cinematic: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--film-bg);
+    color: var(--film-primary);
+    font-family: var(--font-cinematic);
+    overflow-x: hidden;
+    letter-spacing: 0.05em;
+}
+
+.text-muted {
+    color: var(--film-text-muted) !important;
+}
+
+/* Header & Minimalist Nav Toggle */
+.film-header {
+    background: rgba(5, 5, 5, 0.9);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--film-border);
+}
+.film-logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--film-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+}
+.film-logo span {
+    color: var(--film-accent);
+}
+
+.menu-trigger-btn {
+    background: none;
+    border: none;
+    color: var(--film-primary);
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.menu-trigger-btn:hover {
+    color: var(--film-accent);
+}
+
+/* Fullscreen Overlay Menu */
+.fullscreen-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 5, 5, 0.98);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.fullscreen-menu-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.fullscreen-menu-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: var(--film-primary);
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+.fullscreen-menu-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+.fullscreen-nav-link {
+    font-size: 2.2rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--film-text-muted);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.fullscreen-nav-link:hover, .fullscreen-nav-link.active {
+    color: var(--film-primary);
+    transform: scale(1.05);
+}
+
+/* Flashing Rec Dot Indicator */
+.rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--film-accent);
+    display: inline-block;
+    box-shadow: 0 0 8px var(--film-accent);
+    animation: flash 1.5s infinite;
+}
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+/* Widescreen 21:9 Card */
+.widescreen-card {
+    background: var(--film-panel);
+    border: 1px solid var(--film-border);
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.3s ease;
+}
+.widescreen-card:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+.widescreen-ratio {
+    position: relative;
+    width: 100%;
+    padding-top: 42.85%; /* 21:9 Aspect Ratio */
+    background-size: cover;
+    background-position: center;
+}
+.widescreen-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+.widescreen-card:hover .widescreen-overlay {
+    opacity: 1;
+}
+
+/* Cinematic Buttons */
+.film-btn {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 1rem 2.5rem;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+.film-btn-accent {
+    background: var(--film-accent);
+    color: #ffffff;
+    border: 1px solid var(--film-accent);
+}
+.film-btn-accent:hover {
+    background: transparent;
+    color: var(--film-accent);
+}
+.film-btn-outline {
+    background: transparent;
+    color: var(--film-primary);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.film-btn-outline:hover {
+    border-color: var(--film-primary);
+    background: rgba(255,255,255,0.05);
+}
+
+/* Custom Video Popup Simulator */
+.video-popup-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.95);
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.video-popup-content {
+    position: relative;
+    width: 80%;
+    max-width: 960px;
+    aspect-ratio: 16/9;
+    border: 1px solid var(--film-border);
+    background: #000;
+    padding: 10px;
+}
+
+/* Forms */
+.film-input {
+    background: #111111 !important;
+    border: 1px solid var(--film-border) !important;
+    color: #ffffff !important;
+    border-radius: 0;
+    padding: 0.8rem 1rem;
+}
+.film-input:focus {
+    background: #1a1a1a !important;
+    border-color: var(--film-accent) !important;
+    box-shadow: none;
+    outline: none;
+}
+.film-input option {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+}
+.form-label {
+    color: #ffffff !important;
+}
+::placeholder {
+    color: #555555 !important;
+}
+
+/* Accordion */
+.film-faq-question {
+    cursor: pointer;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--film-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+.film-faq-answer {
+    padding: 1rem 0;
+    color: var(--film-text-muted);
+    border-bottom: 1px solid var(--film-border);
+    display: none;
+}
+
+/* Breadcrumb */
+.film-breadcrumb {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--film-text-muted);
+    margin-bottom: 2rem;
+}
+.film-breadcrumb a {
+    color: var(--film-text-muted);
+    text-decoration: none;
+}
+.film-breadcrumb a:hover {
+    color: var(--film-primary);
+}

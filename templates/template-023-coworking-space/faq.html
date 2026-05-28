@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見問題 | 聚光空間 Focus Space</title>
+  <meta name="description" content="解答關於聚光空間共享座位進出管理、公司商業地址登記服務流程、會議室預約扣點機制以及信件信箱包裹代收規則等常見疑問。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom FAQ Accordion */
+    .faq-container-main {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .faq-category-title {
+      font-size: 20px;
+      color: var(--primary-color);
+      margin: 40px 0 20px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .faq-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .faq-item:hover {
+      border-color: var(--primary-color);
+    }
+    
+    .faq-header-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 22px 28px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+    
+    .faq-header-btn i {
+      color: var(--primary-color);
+      font-size: 14px;
+      transition: transform 0.3s ease;
+    }
+    
+    .faq-item.active .faq-header-btn {
+      background-color: rgba(0, 128, 128, 0.04);
+      color: var(--primary-color);
+    }
+    
+    .faq-item.active .faq-header-btn i {
+      transform: rotate(180deg);
+    }
+    
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    .faq-body-content {
+      padding: 0 28px 24px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 15px;
+    }
+    
+    .faq-cta {
+      background: radial-gradient(circle at 90% 10%, rgba(0, 128, 128, 0.04) 0%, rgba(248, 249, 250, 0.9) 80%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      text-align: center;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">FOCUS SPACE</span>
+          <span class="logo-sub">聚光空間</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html">共享座位</a></li>
+        <li><a href="service-detail.html">會議室</a></li>
+        <li><a href="portfolio.html">空間實景</a></li>
+        <li><a href="process.html">入駐旅程</a></li>
+        <li><a href="reviews.html">會員好評</a></li>
+        <li><a href="faq.html" class="active">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">一日體驗</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">FAQ</span>
+      <h1 class="hero-title">為您解答關於<span>聚光的所有問題</span></h1>
+      <p class="hero-description">我們將關於進出門禁、會議室扣點、包裹代收以及工商登記的常見疑問誠實彙整在此。</p>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="faq-container-main">
+        
+        <!-- Category 1 -->
+        <h2 class="faq-category-title"><i class="fa-solid fa-key"></i> 空間使用與門禁進出</h2>
+        <div class="faq-accordion">
+          <!-- Item 1 -->
+          <div class="faq-item">
+            <h3>
+              <button class="faq-header-btn">
+                <span>Q1. 空間是一天 24 小時開放嗎？門禁安全防護如何？</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </h3>
+            <div class="faq-body">
+              <div class="faq-body-content">
+                是的。凡是月租方案的會員，均會獲分發一張實體智能感應卡，亦可綁定指紋或人臉識別，支援 24 小時自由進出。非月租的散客體驗時間為每日 09:00 - 18:00。空間內部配有 24 小時高清保全監控與新安東京連線，保證極客夜間加班的安全隱私。
+              </div>
+            </div>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="faq-item">
+            <h3>
+              <button class="faq-header-btn">
+                <span>Q2. 郵件信件與快遞包裹可以幫忙代收嗎？</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </h3>
+            <div class="faq-body">
+              <div class="faq-body-content">
+                可以。月租方案的會員可享有免費的郵件、包裹代收與管理室冰箱低溫暫存服務。當有您的掛號信或包裹抵達時，社群管家會透過專屬 APP 發送推播通知您，您可在營業時間內憑卡至前台領取。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <h2 class="faq-category-title"><i class="fa-solid fa-briefcase"></i> 商業登記事宜與預約折抵</h2>
+        <div class="faq-accordion">
+          <!-- Item 3 -->
+          <div class="faq-item">
+            <h3>
+              <button class="faq-header-btn">
+                <span>Q3. 固定桌或團隊辦公室方案包含公司註冊登記服務嗎？</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </h3>
+            <div class="faq-body">
+              <div class="faq-body-content">
+                是的。凡是訂閱固定桌方案或獨立辦公室方案 6 個月以上的會員，均可免費將公司註冊地址登記在我們基隆路一段的地址（需配合填寫信託租約與工商局報備）。流動共享座位月租會員如需公司登記，則需以優惠價每月 NT$ 1,500 加購此服務。
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="faq-item">
+            <h3>
+              <button class="faq-header-btn">
+                <span>Q4. 預約會議室的扣點規則是什麼？點數不夠用怎麼辦？</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </h3>
+            <div class="faq-body">
+              <div class="faq-body-content">
+                流動桌月租會員每月獲贈 8 點會議點數，固定桌獲贈 15 點。在系統預約會議室時，預約 Room A 扣 1 點/小時，預約 Room B 扣 1.5 點/小時。點數用罄後，會員可以優惠價 NT$ 250/小時加購 Room A，或 NT$ 350/小時加購 Room B。點數不可結轉至下個月。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ CTA -->
+        <div class="faq-cta">
+          <h3 style="font-size: 20px; margin-bottom: 12px; color: var(--primary-color);">還有其他想諮詢的事項嗎？</h3>
+          <p style="font-size: 15px; color: var(--text-secondary); margin-bottom: 24px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            我們的社群管家隨時在線為您提供解答。您也可以直接填寫商務諮詢表單或打電話到店，我們會誠實為您說明。
+          </p>
+          <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="contact.html" class="btn btn-primary">填寫諮詢表單</a>
+            <button class="btn btn-secondary" onclick="document.getElementById('chat-toggle').click()">線上即時諮詢</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FOCUS SPACE</div>
+          <div class="logo-sub">聚光空間</div>
+          <p>座落於台北信義區核心，專為高效創作者、新創團隊與自由職人設計的高彈性現代共享辦公空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">共享座位</a></li>
+            <li><a href="service-detail.html">會議室</a></li>
+            <li><a href="portfolio.html">空間實景</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">會員好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>空間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市信義區基隆路一段 100 號 4 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2766-3300</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@focusspace.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Focus Space. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">社群管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與一日座位預約服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到聚光空間！我是您的線上社群管家。今天想了解關於「共享座位月租方案」、「一日體驗預約」、「會議室包場收費」還是「空間地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Collapsible logic
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-header-btn');
+      const body = item.querySelector('.faq-body');
+      
+      btn.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        
+        // Close all
+        faqItems.forEach(i => {
+          i.classList.remove('active');
+          i.querySelector('.faq-body').style.maxHeight = null;
+        });
+        
+        // Open current if not active
+        if (!isActive) {
+          item.classList.add('active');
+          body.style.maxHeight = body.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

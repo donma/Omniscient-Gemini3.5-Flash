@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見問題 | 時光書屋 Time Bookstore</title>
+  <meta name="description" content="解答關於時光書屋二樓專屬深夜讀書座使用規則、沙龍講座門票退改政策、二手舊書回購估價流程等常見疑問。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom FAQ Accordion */
+    .faq-container-main {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .faq-category-title {
+      font-size: 20px;
+      color: var(--primary-color);
+      margin: 40px 0 20px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .faq-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .faq-item:hover {
+      border-color: var(--primary-color);
+    }
+    
+    .faq-header-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 22px 28px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+    
+    .faq-header-btn i {
+      color: var(--primary-color);
+      font-size: 14px;
+      transition: transform 0.3s ease;
+    }
+    
+    .faq-item.active .faq-header-btn {
+      background-color: rgba(93, 64, 55, 0.04);
+      color: var(--primary-color);
+    }
+    
+    .faq-item.active .faq-header-btn i {
+      transform: rotate(180deg);
+    }
+    
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    .faq-body-content {
+      padding: 0 28px 24px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 15px;
+    }
+    
+    .faq-cta {
+      background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-color) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      text-align: center;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Centered Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">TIME BOOKSTORE</span>
+          <span class="logo-sub">時光書屋</span>
+        </a>
+      </div>
+      <div class="nav-row-links">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於宗旨</a></li>
+          <li><a href="services.html">沙龍講座</a></li>
+          <li><a href="portfolio.html">店長選書</a></li>
+          <li><a href="process.html">選書旅程</a></li>
+          <li><a href="reviews.html">讀者好評</a></li>
+          <li><a href="faq.html" class="active">常見問題</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+          <li>
+            <a href="booking.html" class="btn btn-accent" style="color: white; padding: 6px 18px; font-size: 13px; display: inline-block;">線上預約</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">QUESTIONS & ANSWERS</span>
+      <h1 class="hero-title">為您解答關於<span>時光書屋的所有疑問</span></h1>
+      <p class="hero-description">我們將關於空間租借、沙龍預約、二手書買賣以及選書的常見疑問誠實彙整在此。</p>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="faq-container-main">
+        
+        <!-- Category 1 -->
+        <h2 class="faq-category-title"><i class="fa-solid fa-chair"></i> 二樓深夜讀書座與空間租借</h2>
+        <div class="faq-accordion">
+          <!-- Item 1 -->
+          <div class="faq-item">
+            <h3>
+              <button class="faq-header-btn">
+                <span>Q1. 二樓的深夜寂靜讀書座需要提前多久預約？可以現場去嗎？</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </h3>
+            <div class="faq-body">
+              <div class="faq-body-content">
+                二樓的讀書席位有限，為維護極致安靜專注的氣氛，我們強烈建議提前 1 天於「線上預約 (booking.html)」頁面完成登記。如當天尚有空位，亦開放現場登記使用。收費為每小時 NT$ 50，當日在店內購書滿 NT$ 500 可折抵兩小時費用。
+              </div>
+            </div>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="faq-item">
+            <h3>
+              <button class="faq-header-btn">
+                <span>Q2. 租借二樓沙龍空間作為會議或讀書會有什麼設備提供？</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </h3>
+            <div class="faq-body">
+              <div class="faq-body-content">
+                我們提供移動式高清投影機、100吋投影幕、兩支無線麥克風、環繞音響以及可擦寫白板。空間可容納 15 至 30 人，租借費用為每小時 NT$ 1,200（最少租借2小時），費用包含基本手沖茶水。如需餐點，可與時光咖啡角提前溝通咖啡與肉桂捲的套餐供應。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <h2 class="faq-category-title"><i class="fa-solid fa-book-open"></i> 沙龍講座與二手書估價</h2>
+        <div class="faq-accordion">
+          <!-- Item 3 -->
+          <div class="faq-item">
+            <h3>
+              <button class="faq-header-btn">
+                <span>Q3. 預約了週五的閱讀沙龍，臨時有事不能來可以退費或轉讓嗎？</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </h3>
+            <div class="faq-body">
+              <div class="faq-body-content">
+                因為每場沙龍講座僅限 25 個席位，如需取消退費，請於「活動開始前 3 天」電話聯絡我們進行退款申請。如在 3 天內臨時無法前來，費用恕不退還，但您可將席位轉讓給親友，只需在入場前提供原預約人的姓名與電話核對即可。
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="faq-item">
+            <h3>
+              <button class="faq-header-btn">
+                <span>Q4. 舊書估價回購的流程是什麼？所有舊書都收嗎？</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </h3>
+            <div class="faq-body">
+              <div class="faq-body-content">
+                舊書估價需先透過「線上預約 (booking.html)」選定「二手書估價」時段，並於預約時間帶實體書籍到店。我們主要收購人文歷史、哲學、社會科學、藝術美學及文學等實體書籍。不收購過期雜誌、教材教科書、各類考試用書、心靈雞湯類暢銷書、或是有嚴重潮濕、蟲蛀缺頁的書籍。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ CTA -->
+        <div class="faq-cta">
+          <h3 style="font-size: 20px; margin-bottom: 12px; color: var(--primary-color);">還有其他想了解的事項嗎？</h3>
+          <p style="font-size: 15px; color: var(--text-secondary); margin-bottom: 24px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            我們的書房小助理隨時在線為您提供解答。您也可以直接填寫聯絡表單或打電話到店，我們會誠實為您說明。
+          </p>
+          <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="contact.html" class="btn btn-primary">填寫聯絡表單</a>
+            <button class="btn btn-secondary" onclick="document.getElementById('chat-toggle').click()">即時對話小助手</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">TIME BOOKSTORE</div>
+          <div class="logo-sub">時光書屋</div>
+          <p>座落於台北溫州街靜謐巷弄的人文角落，結合選書、獨立出版、學術沙龍與手沖咖啡的複合式閱讀空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">沙龍講座</a></li>
+            <li><a href="portfolio.html">店長選書</a></li>
+            <li><a href="process.html">選書旅程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">讀者好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>書屋資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區溫州街 48 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2365-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@timebookstore.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Time Bookstore. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">書房小助理</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與沙龍講座報名服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到時光書屋！我是您的線上書房小助理。今天想了解關於「近期沙龍講座報名」、「二樓讀書座預約」、「手沖咖啡菜單」還是「二手古舊書估價流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Collapsible logic
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-header-btn');
+      const body = item.querySelector('.faq-body');
+      
+      btn.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        
+        // Close all
+        faqItems.forEach(i => {
+          i.classList.remove('active');
+          i.querySelector('.faq-body').style.maxHeight = null;
+        });
+        
+        // Open current if not active
+        if (!isActive) {
+          item.classList.add('active');
+          body.style.maxHeight = body.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "id": "template-024",
+  "name": "草地生活節",
+  "category": "local-brand",
+  "industry": "community-festival",
+  "theme": "event-festive-bright",
+  "colorScheme": {
+    "primary": "#e64a19",
+    "secondary": "#388e3c",
+    "accent": "#ffa000",
+    "background": "#fffdf9",
+    "text": "#2e2520"
+  },
+  "fonts": {
+    "body": "Noto Sans TC",
+    "display": "Outfit"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "top-navigation-mobile-drawer",
+    "community-parade-crafts-hero",
+    "events-calendar-stalls-workshop-booking-map",
+    "workshop-interactive-booking",
+    "festival-stalls-portfolio",
+    "news-announcement-blog"
+  ],
+  "targetAudience": "families-local-residents-tourists-youth",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

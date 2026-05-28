@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聯絡我們與會館位置 | THE SILENT WATER</title>
+    <meta name="description" content="聯絡 THE SILENT WATER 靜療溫泉山莊。查詢營業時間、交通導航地圖與團體禪修預約諮詢。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="spa-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="spa-logo">SILENT<span>.</span>WATER</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="spa-nav-link">首頁</a>
+                <a href="about.html" class="spa-nav-link">五感哲學</a>
+                <a href="services.html" class="spa-nav-link">療程目錄</a>
+                <a href="portfolio.html" class="spa-nav-link">會館相簿</a>
+                <a href="reviews.html" class="spa-nav-link">來賓反饋</a>
+                <a href="faq.html" class="spa-nav-link">常見問題</a>
+                <a href="booking.html" class="spa-nav-link">預約療程</a>
+                <a href="process.html" class="spa-nav-link">療癒流程</a>
+                <a href="blog.html" class="spa-nav-link">靜心專欄</a>
+                <a href="contact.html" class="spa-nav-link">聯絡會館</a>
+            </nav>
+
+            <button class="spa-hamburger d-lg-none" id="spa-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="spa-overlay" id="spa-overlay"></div>
+    <div class="spa-drawer" id="spa-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="spa-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="spa-nav-link">首頁</a>
+        <a href="about.html" class="spa-nav-link">五感哲學</a>
+        <a href="services.html" class="spa-nav-link">療程目錄</a>
+        <a href="portfolio.html" class="spa-nav-link">會館相簿</a>
+        <a href="reviews.html" class="spa-nav-link">來賓反饋</a>
+        <a href="faq.html" class="spa-nav-link">常見問題</a>
+        <a href="booking.html" class="spa-nav-link">預約療程</a>
+        <a href="process.html" class="spa-nav-link">療癒流程</a>
+        <a href="blog.html" class="spa-nav-link">靜心專欄</a>
+        <a href="contact.html" class="spa-nav-link">聯絡會館</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="spa-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>聯絡會館</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--spa-primary);">// Zen Connection</span>
+                <h1 class="font-serif text-white mt-2 mb-3">聯絡與諮詢</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">有任何禪修包場、深夜療程加購、或特殊病症理療諮詢，均歡迎透過線上信箱與我們聯絡。</p>
+            </div>
+
+            <div class="row g-5">
+                <!-- Info cards -->
+                <div class="col-lg-5">
+                    <div class="spa-box mb-4">
+                        <h3 class="font-display text-white h5 mb-4">// ZEN INFORMATION //</h3>
+                        
+                        <div class="mb-4">
+                            <h4 class="text-primary font-serif h6 mb-1">地理位置 Address</h4>
+                            <p class="text-muted small">宜蘭縣礁溪鄉大忠村五峰路XXX號 (山莊會館)</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="text-primary font-serif h6 mb-1">聯絡電話 Phone</h4>
+                            <p class="text-muted small">03-988-1111 (專人接待登記)</p>
+                        </div>
+
+                        <div class="mb-0">
+                            <h4 class="text-primary font-serif h6 mb-1">深夜營運 Hours</h4>
+                            <ul class="list-unstyled text-muted small mb-0">
+                                <li>每日：15:00 - 02:00 (凌晨)</li>
+                                <li>深夜溫泉療程最晚入場登記時間為 00:30</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Map Simulation -->
+                    <div class="p-2 border border-secondary" style="background: #000;">
+                        <div style="background: #111113; height: 220px; position: relative;" class="d-flex flex-column align-items-center justify-content-center text-center">
+                            <i class="bi bi-geo-alt-fill text-success fs-1 mb-2" style="color: var(--spa-primary) !important;"></i>
+                            <h5 class="text-white font-display mb-1">INTERACTIVE MAP NAVIGATION</h5>
+                            <p class="text-muted small mb-0">鄰近五峰旗瀑布風景區</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact form -->
+                <div class="col-lg-7">
+                    <div id="spa-contact-feedback"></div>
+
+                    <div class="spa-box h-100">
+                        <h3 class="font-display text-white h5 mb-4">// 線上留言諮詢 //</h3>
+                        <form id="spa-contact-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="contact-name" class="form-label font-display small text-white">來賓姓名 Name *</label>
+                                    <input type="text" class="form-control spa-input" id="contact-name" placeholder="例如：張小姐" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contact-email" class="form-label font-display small text-white">電子郵件 Email *</label>
+                                    <input type="email" class="form-control spa-input" id="contact-email" placeholder="例如：example@spa.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contact-subject" class="form-label font-display small text-white">諮詢主旨 Subject *</label>
+                                    <select class="form-select spa-input" id="contact-subject" required>
+                                        <option value="bespoke" style="color:#fff;" selected>企業禪意靜心包場方案</option>
+                                        <option value="cancel" style="color:#fff;">預約訂單異動與取消申報</option>
+                                        <option value="feedback" style="color:#fff;">療程感受與芳療師推薦回饋</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contact-message" class="form-label font-display small text-white">留言內容 Message *</label>
+                                    <textarea class="form-control spa-input" id="contact-message" rows="6" placeholder="請寫下您的具體諮詢內容，會館專員將於上班時間內回覆您。" required></textarea>
+                                </div>
+                                <div class="col-12 text-end mt-4">
+                                    <button type="submit" class="spa-btn spa-btn-primary">發送留言</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050405; border-top: 1px solid var(--spa-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="spa-logo fs-4">SILENT<span>.</span>WATER</a>
+                    <p class="text-muted small mt-2">深夜奢華溫泉湯屋與大自然芳療會館，守護您深夜的靈魂寄託。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">THERMAL RESERVATION</h5>
+                    <p class="text-muted small">深夜療癒登記專線：<br><span class="text-white">03-988-1111</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 THE SILENT WATER. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

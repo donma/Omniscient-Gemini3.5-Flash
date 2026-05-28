@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>威脅情報與安全專欄 | CYBER SHIELD</title>
+    <meta name="description" content="獲取最新的全球零日漏洞分析、企業資安防禦策略與勒索病毒應變指引。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="cyber-navbar navbar navbar-expand-lg py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="cyber-logo">CYBER_SHIELD</a>
+            
+            <nav class="d-none d-lg-flex gap-1">
+                <a href="index.html" class="cyber-nav-link">主控台</a>
+                <a href="about.html" class="cyber-nav-link">防禦中心</a>
+                <a href="services.html" class="cyber-nav-link">安全服務</a>
+                <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+                <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+                <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+                <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+                <a href="process.html" class="cyber-nav-link">導入流程</a>
+                <a href="blog.html" class="cyber-nav-link active">威脅情報</a>
+                <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+            </nav>
+
+            <button class="hamburger-toggle" id="cyber-burger-btn"><i class="bi bi-cpu"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="cyber-overlay" id="cyber-overlay"></div>
+    <div class="cyber-drawer" id="cyber-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="cyber-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="cyber-nav-link">主控台</a>
+        <a href="about.html" class="cyber-nav-link">防禦中心</a>
+        <a href="services.html" class="cyber-nav-link">安全服務</a>
+        <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+        <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+        <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+        <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+        <a href="process.html" class="cyber-nav-link">導入流程</a>
+        <a href="blog.html" class="cyber-nav-link active">威脅情報</a>
+        <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+    </div>
+
+    <!-- Main -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="cyber-breadcrumb">
+                <a href="index.html">控制台</a> &gt; <span>威脅情報專欄</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <h1 class="text-white fw-bold mb-3" style="font-family: var(--font-mono);">威脅情報與安全專欄</h1>
+                <p class="text-muted">針對新型態零日攻擊 (Zero-Day Exploits) 與防禦手段進行技術深度剖析。</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Post 1 -->
+                <div class="col-md-6">
+                    <div class="cyber-panel h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between text-muted small font-mono mb-2">
+                                <span>2026-05-20</span>
+                                <span style="color: var(--cyber-danger);">CRITICAL SECURITY ADVISORY</span>
+                            </div>
+                            <h3 class="text-white h5 mb-3">CVE-2026-99120: 進階雲端 IAM 權限提升零日漏洞分析與阻堵方案</h3>
+                            <p class="text-muted small">
+                                本文深度拆解近期發現的雲端身分識別與存取管理 (IAM) 連接埠轉發越權漏洞，並提供適用於 AWS 及 GCP 的安全排查政策腳本...
+                            </p>
+                        </div>
+                        <a href="blog-detail.html" class="cyber-btn cyber-btn-purple mt-3 align-self-start">閱讀技術分析報告</a>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="col-md-6">
+                    <div class="cyber-panel h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between text-muted small font-mono mb-2">
+                                <span>2026-05-15</span>
+                                <span style="color: var(--cyber-warn);">THREAT INTELLIGENCE</span>
+                            </div>
+                            <h3 class="text-white h5 mb-3">2026 上半年亞洲區勒索病毒組織攻擊鏈變形趨勢報告</h3>
+                            <p class="text-muted small">
+                                根據我們安全營運中心 (SOC) 近三個月蒐集的遙測數據，針對製造業供應鏈的 APT 攻擊手法出現雙重勒索特徵，本文梳理 IOC 識別指標...
+                            </p>
+                        </div>
+                        <a href="blog-detail.html" class="cyber-btn cyber-btn-cyan mt-3 align-self-start">閱讀趨勢分析報告</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #02040a; border-top: 2px solid var(--cyber-primary);">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="cyber-logo fs-4">CYBER_SHIELD</a>
+                    <p class="text-muted mt-2 small">我們深知安全是一切價值的基石。守護企業資產、防禦境外威脅，是我們不變的使命。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white" style="font-family: var(--font-mono);">SECURITY REPORT</h5>
+                    <p class="text-muted small">緊急漏洞阻堵 (Incident) 24/7 熱線：<br><span style="color: var(--cyber-danger);">0800-999-666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 CYBER SHIELD. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

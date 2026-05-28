@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>選書旅程 | 時光書屋 Time Bookstore</title>
+  <meta name="description" content="了解時光書屋獨特的六大選書宗旨與旅程。從追蹤全球獨立出版物、店員親身閱讀、撰寫手寫薦卡、到陳列與讀書沙龍對談。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Curation Process styling */
+    .process-timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 50px auto 0;
+      padding: 20px 0;
+    }
+    
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--border-color);
+      transform: translateX(-50%);
+    }
+    
+    .process-node {
+      position: relative;
+      width: 100%;
+      margin-bottom: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .process-node:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    
+    .process-badge-circle {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      border: 4px solid var(--primary-color);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      z-index: 5;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .process-content-card {
+      width: 45%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    
+    .process-content-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .process-visual-placeholder {
+      width: 45%;
+      height: 250px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      border-radius: var(--border-radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 50px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .process-visual-placeholder span {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 15px;
+      color: var(--text-secondary);
+    }
+    
+    .process-content-card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .process-content-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .process-details-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(45, 36, 30, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .process-details-modal.active {
+      display: flex;
+    }
+    
+    .modal-card {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 2px solid var(--primary-color);
+      max-width: 600px;
+      width: 90%;
+      padding: 40px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    
+    .modal-close:hover {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .process-timeline::before {
+        left: 30px;
+      }
+      .process-node {
+        flex-direction: column !important;
+        align-items: flex-start;
+        padding-left: 70px;
+        margin-bottom: 50px;
+      }
+      .process-badge-circle {
+        left: 30px;
+        top: 10px;
+      }
+      .process-content-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      .process-visual-placeholder {
+        width: 100%;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Centered Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">TIME BOOKSTORE</span>
+          <span class="logo-sub">時光書屋</span>
+        </a>
+      </div>
+      <div class="nav-row-links">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於宗旨</a></li>
+          <li><a href="services.html">沙龍講座</a></li>
+          <li><a href="portfolio.html">店長選書</a></li>
+          <li><a href="process.html" class="active">選書旅程</a></li>
+          <li><a href="reviews.html">讀者好評</a></li>
+          <li><a href="faq.html">常見問題</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+          <li>
+            <a href="booking.html" class="btn btn-accent" style="color: white; padding: 6px 18px; font-size: 13px; display: inline-block;">線上預約</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">CURATION JOURNEY</span>
+      <h1 class="hero-title">一本好書如何抵達<span>時光的書架</span></h1>
+      <p class="hero-description">不依賴暢銷排行榜，我們堅持 6 道嚴苛的人文篩選關卡，為讀者精選直擊靈魂的思想作品。</p>
+    </div>
+  </section>
+
+  <!-- Timeline section -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <div class="page-intro">
+        <h2>點擊下方步驟<span>閱讀深度選書宗旨</span></h2>
+        <p>每一本書都代表著一種對生活與知識的誠實態度。跟隨我們的腳步，看懂時光的選書靈魂。</p>
+      </div>
+
+      <div class="process-timeline">
+        
+        <!-- Step 1 -->
+        <div class="process-node">
+          <div class="process-badge-circle">1</div>
+          <div class="process-content-card" onclick="openStory(1)">
+            <h3><i class="fa-solid fa-earth-americas"></i> 全球獨立出版追蹤</h3>
+            <p>店長與選書小組每週密切關注全球獨立出版社、大學出版部以及港台先鋒刊物的發行計畫。我們的主動追尋，是為了不漏掉任何有思想價值的偏門作品...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-earth-americas" style="color: var(--secondary-color);"></i>
+            <span>GLOBAL DISCOVERY</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="process-node">
+          <div class="process-badge-circle">2</div>
+          <div class="process-content-card" onclick="openStory(2)">
+            <h3><i class="fa-solid fa-book-open-reader"></i> 選書小組親身試讀</h3>
+            <p>送到書屋的所有新書，絕不直接拆封上架。我們的團隊會在二樓的讀書角進行深度親讀評估。我們認可其寫作誠實度與學術厚度後，方才決定採購陳列...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-book-open-reader" style="color: var(--secondary-color);"></i>
+            <span>PERSONAL READING</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="process-node">
+          <div class="process-badge-circle">3</div>
+          <div class="process-content-card" onclick="openStory(3)">
+            <h3><i class="fa-solid fa-building-columns"></i> 尋求獨立發行珍本</h3>
+            <p>我們特別留心被主流書店忽略的「獨立印刷」與「冷門人文學術」珍本。這些作品雖然印量稀少，但往往蘊藏著最犀利、最具獨立思維的思想火花...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-building-columns" style="color: var(--secondary-color);"></i>
+            <span>ACADEMIC ARCHIVES</span>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="process-node">
+          <div class="process-badge-circle">4</div>
+          <div class="process-content-card" onclick="openStory(4)">
+            <h3><i class="fa-solid fa-signature"></i> 手寫誠實小推薦卡</h3>
+            <p>店長阿光會親自為挑選出的重點好書別上一張精緻的手寫薦卡。卡片上沒有浮誇的廣告詞，只有中肯的心得、適合的閱讀背景，甚至指出其缺點...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-signature" style="color: var(--secondary-color);"></i>
+            <span>HANDWRITTEN CARDS</span>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="process-node">
+          <div class="process-badge-circle">5</div>
+          <div class="process-content-card" onclick="openStory(5)">
+            <h3><i class="fa-solid fa-folder-open"></i> 實木書架的主題分類</h3>
+            <p>我們拋棄傳統書店按照出版社或作者名稱排版的方式，而是改用「思想主題」來分類陳列（例如：大眾心理與孤獨、媒介與大腦退化、老街與社區美學）...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-folder-open" style="color: var(--secondary-color);"></i>
+            <span>THEMATIC EXHIBITION</span>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="process-node">
+          <div class="process-badge-circle">6</div>
+          <div class="process-content-card" onclick="openStory(6)">
+            <h3><i class="fa-solid fa-comments"></i> 閱讀沙龍的思想對談</h3>
+            <p>好書抵達讀者手中後，並非終點。我們在週五晚上開闢閱讀沙龍，讓作者、譯者與讀者齊聚一堂。在檯燈與咖啡香中，完成思想的最後一塊拼圖...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-comments" style="color: var(--secondary-color);"></i>
+            <span>COMMUNITY DIALOGUE</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Details Modal -->
+  <div class="process-details-modal" id="story-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeStory()">&times;</button>
+      <div id="modal-content-area">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">TIME BOOKSTORE</div>
+          <div class="logo-sub">時光書屋</div>
+          <p>座落於台北溫州街靜謐巷弄的人文角落，結合選書、獨立出版、學術沙龍與手沖咖啡的複合式閱讀空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">沙龍講座</a></li>
+            <li><a href="portfolio.html">店長選書</a></li>
+            <li><a href="process.html">選書旅程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">讀者好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>書屋資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區溫州街 48 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2365-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@timebookstore.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Time Bookstore. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">書房小助理</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與沙龍講座報名服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到時光書屋！我是您的線上書房小助理。今天想了解關於「近期沙龍講座報名」、「二樓讀書座預約」、「手沖咖啡菜單」還是「二手古舊書估價流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const stories = {
+      1: {
+        title: "第一步：全球獨立出版計畫動態追蹤",
+        desc: "在這個圖書出版產能過剩的時代，有思想深度的作品往往被埋沒在海量的暢銷書資訊中。時光書屋的選書小組每週主動收集英美、日台等獨立出版社的發行排程，並與兩岸三地的學術編輯社群保持緊密聯繫。我們不在乎是否能在第一時間拿到熱銷排行，我們只關注哪一本書能為台灣的人文閱讀社群帶來思想的啟迪。這種主動搜尋，是我們選書旅程的堅實開端。"
+      },
+      2: {
+        title: "第二步：選書團隊親身精讀評估",
+        desc: "我們拒絕僅憑出版商提供的簡介或網路大V的推薦就將圖書上架。送到書屋的所有新書，小組成員都會帶到二樓專區進行親讀。我們會核實其論據是否充實、譯文是否流暢、以及寫作態度是否誠實中肯。只有通過團隊精讀並認可其價值的書籍，才會進入我們的採購清單。這就是我們對讀者時間的尊重——幫您做最挑剔的第一道把關。"
+      },
+      3: {
+        title: "第三步：發掘冷門學術珍本與獨立刊物",
+        desc: "大型連鎖書店因為坪效壓力，往往只願意陳列好賣的大眾圖書。時光書屋特別留出空間，陳列印量極少的「學術珍本」、「地方誌」以及「獨立發行刊物」。這些作品雖然受眾稀少，但作者往往付出了經年累月的田野心血，具有極高的思考厚度。我們主動為這些小眾作品提供發光的展架，因為我們相信，多元的人文社群需要這些微弱但獨特的聲音。"
+      },
+      4: {
+        title: "第四步：店長親筆撰寫「手寫誠實薦卡」",
+        desc: "對每本重點圖書，店長阿光都會親筆在牛皮紙卡上寫下導讀與薦詞。這些薦卡並非商業宣傳，而是誠實地列出書籍最精彩的章節、適合哪種閱讀程度的讀者、需要哪些哲學或歷史背景知識。有時我們甚至會指出譯本的微小瑕疵或作者論述過於冗長之處。這種真誠的文字對話，就像一位懂書的好友在書架旁與您低聲討論，幫您找到最契合靈魂的那本書。"
+      },
+      5: {
+        title: "第五步：按「思潮主題」的木質書架陳列",
+        desc: "我們打破了傳統按字母或出版社分類的沉悶格局。在書屋一樓，書籍是按照「時代思潮與生活命題」來進行重組陳列的。例如：「現代人的焦慮與哲學療癒」、「都市老街的人類學寫作」、「媒介演進與思考退化」等。當不同的學科著作在同一個主題架上並列時，往往能激發出意想不到的閱讀靈感，讓讀者在書架前展開一場跨越時空的知識探險。"
+      },
+      6: {
+        title: "第六步：閱讀沙龍與作者、譯者的思想交流",
+        desc: "我們深信閱讀不是一個人的孤獨終點。每週五晚上，我們將二樓化為溫馨的沙龍。邀請書架上圖書的作者、譯者，與讀者共同坐下來，伴隨著手沖耶加雪菲的香氣，針對書中的命題進行深入的探討。大家在此自由發問、質疑、辯論，讓紙張上的冷靜文字化為溫熱的集體思考。這不僅完成了選書旅程的最後一環，也讓時光書屋成為溫州街不可或缺的人文磁場。"
+      }
+    };
+
+    function openStory(stepId) {
+      const story = stories[stepId];
+      if (!story) return;
+
+      const contentArea = document.getElementById('modal-content-area');
+      contentArea.innerHTML = `
+        <h2 style="font-size: 22px; color: var(--primary-color); margin-bottom: 20px; font-weight: 800;">${story.title}</h2>
+        <p style="font-size: 15px; color: var(--text-secondary); line-height: 1.8; text-align: justify; margin-bottom: 25px;">${story.desc}</p>
+        <div style="text-align: right;">
+          <button class="btn btn-primary" onclick="closeStory()">我了解了</button>
+        </div>
+      `;
+
+      document.getElementById('story-modal').classList.add('active');
+    }
+
+    function closeStory() {
+      document.getElementById('story-modal').classList.remove('active');
+    }
+
+    // Close on overlay click
+    document.getElementById('story-modal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('story-modal')) {
+        closeStory();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>護理成果案例 | BEAUTY STUDIO - 肌膚蛻變 Before/After 實證</title>
+    <meta name="description" content="瀏覽 BEAUTY STUDIO 的真實美容護理成果。看我們的敏弱肌舒緩、深層水光保濕與半永久美眉睫如何提升顧客自信。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="beauty-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="beauty-logo">BEAUTY STUDIO</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 beauty-nav-menu">
+                <a href="index.html" class="beauty-nav-link">首頁</a>
+                <a href="about.html" class="beauty-nav-link">品牌故事</a>
+                <a href="services.html" class="beauty-nav-link">服務項目</a>
+                <a href="portfolio.html" class="beauty-nav-link active">成果案例</a>
+                <a href="reviews.html" class="beauty-nav-link">顧客口碑</a>
+                <a href="faq.html" class="beauty-nav-link">預約須知</a>
+                <a href="booking.html" class="beauty-nav-link">線上預約</a>
+                <a href="process.html" class="beauty-nav-link">服務流程</a>
+                <a href="blog.html" class="beauty-nav-link">美容專欄</a>
+                <a href="contact.html" class="beauty-nav-link">聯絡我們</a>
+            </nav>
+            <button class="hamburger-toggle" id="beauty-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="beauty-overlay" id="beauty-overlay"></div>
+    <div class="beauty-drawer" id="beauty-drawer">
+        <button class="drawer-close-btn btn btn-close" id="beauty-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="beauty-nav-link">首頁</a>
+        <a href="about.html" class="beauty-nav-link">品牌故事</a>
+        <a href="services.html" class="beauty-nav-link">服務項目</a>
+        <a href="portfolio.html" class="beauty-nav-link active">成果案例</a>
+        <a href="reviews.html" class="beauty-nav-link">顧客口碑</a>
+        <a href="faq.html" class="beauty-nav-link">預約須知</a>
+        <a href="booking.html" class="beauty-nav-link">線上預約</a>
+        <a href="process.html" class="beauty-nav-link">服務流程</a>
+        <a href="blog.html" class="beauty-nav-link">美容專欄</a>
+        <a href="contact.html" class="beauty-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-peach border-bottom" style="border-color: var(--border-gold) !important;">
+            <div class="container py-4">
+                <span class="text-uppercase tracking-wider small" style="color: var(--primary-rose); font-weight:600;">Before / After Gallery</span>
+                <h1 class="text-dark mt-2">真實護理蛻變實證</h1>
+            </div>
+        </section>
+
+        <!-- Gallery Grid -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Case 1 -->
+                    <div class="col-md-6">
+                        <div class="treatment-card">
+                            <span class="badge bg-secondary mb-3">敏感肌修護</span>
+                            <div class="p-2 border rounded-4 bg-light mb-3" style="border-color: var(--border-light) !important;">
+                                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500" alt="Before/After 敏感肌" class="img-fluid rounded-3">
+                            </div>
+                            <h3 class="text-dark h4">案例 A：泛紅退敏與角質重塑</h3>
+                            <p class="text-muted small">經過三次洋甘菊退敏導入與居家修護指導，顧客面部換季過敏泛紅大幅消退，肌膚屏障健康度提升。</p>
+                        </div>
+                    </div>
+
+                    <!-- Case 2 -->
+                    <div class="col-md-6">
+                        <div class="treatment-card">
+                            <span class="badge bg-secondary mb-3">深度補水</span>
+                            <div class="p-2 border rounded-4 bg-light mb-3" style="border-color: var(--border-light) !important;">
+                                <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=500" alt="Before/After 補水" class="img-fluid rounded-3">
+                            </div>
+                            <h3 class="text-dark h4">案例 B：極致水光深層補水</h3>
+                            <p class="text-muted small">針對長期乾燥無光澤的角質層，完成一堂水光導入與能量石 SPA，瞬間透亮水嫩。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-white border-top" style="border-color: var(--border-light) !important;">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="beauty-logo">BEAUTY STUDIO</div>
+                    <p class="text-muted small mt-2">溫柔奶茶色皮膚管理與美妝美業展示站。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="mb-3">店址與聯絡方式</h5>
+                    <p class="text-muted small mb-1">台北市大安區安和路一段 99 號</p>
+                    <p class="text-muted small">管家專線：02-1234-5678</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="mb-3">追蹤動態</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5 mb-2">
+                        <a href="#" class="text-dark opacity-75"><i class="bi bi-instagram"></i></a>
+                    </div>
+                    <p class="text-muted small">&copy; 2026 BEAUTY STUDIO. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

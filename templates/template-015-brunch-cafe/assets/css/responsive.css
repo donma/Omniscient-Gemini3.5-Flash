@@ -1,0 +1,101 @@
+/* Responsive styles for Brunch Cafe */
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Navigation */
+  .nav-container {
+    height: 80px;
+    padding: 0 16px;
+  }
+
+  .logo {
+    padding: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+    order: 3;
+  }
+
+  .logo {
+    order: 1;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background-color: var(--bg-color);
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 40px 24px;
+    gap: 24px;
+    transition: var(--transition);
+    z-index: 999;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    overflow-y: auto;
+  }
+
+  .nav-links.active {
+    left: 0;
+  }
+
+  .nav-links.left-links,
+  .nav-links.right-links {
+    flex: none;
+    width: 100%;
+  }
+
+  /* Hide one set of links and merge if necessary, or just stack them.
+     To make implementation clean, our JS will handle copying links or simple toggle. */
+  
+  .hero-title {
+    font-size: 38px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .section-padding {
+    padding: 60px 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  #chat-window {
+    width: calc(100% - 40px);
+    bottom: 90px;
+    right: 20px;
+    height: 480px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+}

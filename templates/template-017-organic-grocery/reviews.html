@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大眾好評 | 綠脈有機生鮮 Green Vein</title>
+  <meta name="description" content="閱讀綠色消費家庭與健康素食者在綠脈有機生鮮獲得的真實消費評價。我們重視每一位客人的回饋。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reviews custom styling */
+    .reviews-summary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      margin-bottom: 50px;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-score-box {
+      text-align: center;
+      border-right: 1px solid var(--border-color);
+      padding-right: 40px;
+    }
+    .summary-score {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1;
+    }
+    .summary-stars {
+      color: #ffb03a;
+      font-size: 20px;
+      margin: 12px 0;
+    }
+    .summary-count {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .summary-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .rating-label {
+      width: 60px;
+      font-weight: 500;
+    }
+    .rating-progress-bg {
+      flex: 1;
+      height: 8px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .rating-progress-fg {
+      height: 100%;
+      background-color: var(--primary-color);
+      border-radius: 10px;
+    }
+    .rating-percent {
+      width: 40px;
+      text-align: right;
+      color: var(--text-secondary);
+    }
+
+    /* Grid */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary-color);
+      border: 1px solid var(--border-color);
+    }
+    .reviewer-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .reviewer-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .review-stars {
+      color: #ffb03a;
+      font-size: 14px;
+    }
+    .review-text {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+
+    /* Write Review Section */
+    .write-review-box {
+      background-color: var(--bg-darker);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-group label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .form-control {
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-primary);
+      background-color: var(--bg-card);
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-control:focus {
+      border-color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .reviews-summary {
+        grid-template-columns: 1fr;
+      }
+      .summary-score-box {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 30px;
+      }
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">GREEN VEIN</span>
+          <span class="logo-sub">Organic Market</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">永續理念</a></li>
+        <li><a href="services.html">生鮮目錄</a></li>
+        <li><a href="portfolio.html">契作地圖</a></li>
+        <li><a href="process.html">配送流程</a></li>
+        <li><a href="reviews.html">大眾好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li style="position: relative; margin-left: 10px;">
+          <a href="booking.html" aria-label="Shopping Cart" style="display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-basket-shopping" style="font-size: 18px;"></i>
+            <span id="cart-count" style="display: none; background-color: var(--accent-color); color: white; font-size: 10px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; text-align: center; line-height: 18px; position: absolute; top: -5px; right: -12px;">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">REVIEWS</span>
+      <h1 class="hero-title">消費者真實回饋</h1>
+      <p class="hero-description">每一位綠色消費者的滿意，是我們搭建無毒田野與家庭橋樑的無限動力。</p>
+    </div>
+  </section>
+
+  <!-- Reviews Content Section -->
+  <section class="section-padding">
+    <div class="container">
+      <!-- Summary -->
+      <div class="reviews-summary">
+        <div class="summary-score-box">
+          <div class="summary-score">4.9</div>
+          <div class="summary-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="summary-count">基於大台北 250+ 家庭的真實評價</div>
+        </div>
+        <div class="summary-bars">
+          <div class="rating-bar-row">
+            <span class="rating-label">5 顆星</span>
+            <div class="rating-progress-bg">
+              <div class="rating-progress-fg" style="width: 92%;"></div>
+            </div>
+            <span class="rating-percent">92%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span class="rating-label">4 顆星</span>
+            <div class="rating-progress-bg">
+              <div class="rating-progress-fg" style="width: 6%;"></div>
+            </div>
+            <span class="rating-percent">6%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span class="rating-label">3 顆星</span>
+            <div class="rating-progress-bg">
+              <div class="rating-progress-fg" style="width: 2%;"></div>
+            </div>
+            <span class="rating-percent">2%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="reviews-grid" id="reviews-grid">
+        <!-- R1 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">李</div>
+              <div>
+                <div class="reviewer-name">李媽媽</div>
+                <div class="reviewer-date">2026-05-24</div>
+              </div>
+            </div>
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+          <p class="review-text">「自從家裡有了小孩，我們對蔬菜殘留農藥非常在意。綠脈的牛番茄跟羽衣甘藍不僅吃得安心，而且新鮮度無話可說，早上下單下午就低溫送到大安區家裡，完全是雙職家庭的救星！」</p>
+        </div>
+
+        <!-- R2 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">張</div>
+              <div>
+                <div class="reviewer-name">張哲豪</div>
+                <div class="reviewer-date">2026-05-20</div>
+              </div>
+            </div>
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+          <p class="review-text">「超愛門市的無包裝裸賣專區！我自己帶玻璃瓶去買藜麥和燕麥片，不僅價格比外面超市便宜，還能為地球少用塑膠袋。放牧土雞蛋品質超棒，蛋黃極致飽滿，煎荷包蛋蛋香濃郁，極力推薦！」</p>
+        </div>
+      </div>
+
+      <!-- Submit Form -->
+      <div class="write-review-box">
+        <h3 style="font-size: 26px; margin-bottom: 24px; text-align: center; font-family: var(--font-display);">留下您的綠色消費體驗</h3>
+        <form id="review-form">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="review-name">您的名字 *</label>
+              <input type="text" id="review-name" class="form-control" placeholder="例如：林小姐" required>
+            </div>
+            <div class="form-group">
+              <label for="review-rating">美味與安全評分 *</label>
+              <select id="review-rating" class="form-control" required>
+                <option value="5">★★★★★ 5 顆星（極致新鮮安全）</option>
+                <option value="4">★★★★☆ 4 顆星（非常滿意）</option>
+                <option value="3">★★★☆☆ 3 顆星（普通滿意）</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label for="review-message">消費回饋說明 *</label>
+            <textarea id="review-message" class="form-control" rows="5" placeholder="分享您對綠脈生鮮新鮮度、裸賣政策或配送速度的真實體驗..." required></textarea>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary">送出消費體驗 Submit Review</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GREEN VEIN</div>
+          <div class="logo-sub">Organic Market</div>
+          <p>嚴選契作小農生鮮食材，倡導零廢棄減塑裸賣生活，為台北居民帶來綠色無毒健康滋味。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">永續理念</a></li>
+            <li><a href="services.html">生鮮目錄</a></li>
+            <li><a href="portfolio.html">契作地圖</a></li>
+            <li><a href="process.html">配送流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">大眾好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂購</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>門市資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--bg-darker); margin-right: 8px;"></i> 台北市大安區和平東路二段 46 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--bg-darker); margin-right: 8px;"></i> 02-2368-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--bg-darker); margin-right: 8px;"></i> service@greenvein.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Green Vein Organic Market. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">健康管家 Green Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與宅配說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到綠脈有機生鮮！我是您的線上健康管家，今天想了解關於「免運配送門檻」、「自備容器裸賣折扣」還是「蔬菜有機認證」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('review-form');
+      const grid = document.getElementById('reviews-grid');
+
+      if (form && grid) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          const name = document.getElementById('review-name').value.trim();
+          const rating = parseInt(document.getElementById('review-rating').value);
+          const message = document.getElementById('review-message').value.trim();
+          const today = new Date().toISOString().split('T')[0];
+
+          if (typeof showToast === 'function') {
+            showToast("感謝您的綠色評價！您的回饋已成功送出並待門市中心發布。");
+          }
+
+          const firstChar = name.charAt(0) || '綠';
+          let starsHtml = '';
+          for (let i = 1; i <= 5; i++) {
+            if (i <= rating) {
+              starsHtml += '<i class="fa-solid fa-star"></i>';
+            } else {
+              starsHtml += '<i class="fa-regular fa-star"></i>';
+            }
+          }
+
+          const card = document.createElement('div');
+          card.className = 'review-card';
+          card.style.border = '1.5px solid var(--primary-color)';
+          card.innerHTML = `
+            <div class="review-header">
+              <div class="reviewer-info">
+                <div class="reviewer-avatar" style="background-color: var(--primary-color); color: white;">${firstChar}</div>
+                <div>
+                  <div class="reviewer-name">${name} <span style="font-size: 11px; background-color: var(--bg-darker); padding: 2px 6px; border-radius: 4px; color: var(--primary-color);">最新發表</span></div>
+                  <div class="reviewer-date">${today}</div>
+                </div>
+              </div>
+              <div class="review-stars">
+                ${starsHtml}
+              </div>
+            </div>
+            <p class="review-text">「${message}」</p>
+          `;
+
+          grid.insertBefore(card, grid.firstChild);
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

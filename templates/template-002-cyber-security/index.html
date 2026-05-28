@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER SHIELD | 企業級資安防禦與零信任安全架構</title>
+    <meta name="description" content="CYBER SHIELD 提供最先進的端點威脅偵測、雲端防護、滲透測試與資安合規諮詢。採用 AI 即時威脅監控與應變技術。">
+    
+    <!-- OG Meta -->
+    <meta property="og:title" content="CYBER SHIELD | 企業級資安防禦與零信任安全架構">
+    <meta property="og:description" content="資安威脅地圖監測與事件即時應變，守護您最關鍵的數位資產。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800">
+
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "CYBER SHIELD 資安科技",
+      "url": "index.html",
+      "logo": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=200",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+886-2-2777-1234",
+        "contactType": "emergency incident response"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="cyber-navbar navbar navbar-expand-lg py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="cyber-logo">CYBER_SHIELD</a>
+            
+            <nav class="d-none d-lg-flex gap-1">
+                <a href="index.html" class="cyber-nav-link active">主控台</a>
+                <a href="about.html" class="cyber-nav-link">防禦中心</a>
+                <a href="services.html" class="cyber-nav-link">安全服務</a>
+                <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+                <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+                <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+                <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+                <a href="process.html" class="cyber-nav-link">導入流程</a>
+                <a href="blog.html" class="cyber-nav-link">威脅情報</a>
+                <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+            </nav>
+
+            <button class="hamburger-toggle" id="cyber-burger-btn"><i class="bi bi-cpu"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="cyber-overlay" id="cyber-overlay"></div>
+    <div class="cyber-drawer" id="cyber-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="cyber-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="cyber-nav-link active">主控台</a>
+        <a href="about.html" class="cyber-nav-link">防禦中心</a>
+        <a href="services.html" class="cyber-nav-link">安全服務</a>
+        <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+        <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+        <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+        <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+        <a href="process.html" class="cyber-nav-link">導入流程</a>
+        <a href="blog.html" class="cyber-nav-link">威脅情報</a>
+        <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+    </div>
+
+    <!-- Main -->
+    <main>
+        <!-- Hero with Dashboard Mockup -->
+        <section class="cyber-hero">
+            <div class="cyber-grid-bg"></div>
+            <div class="container relative z-index-1">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="status-indicator mb-3">
+                            <span class="status-dot blink"></span>
+                            <span style="color: var(--cyber-success);">SYSTEMS STATUS: FULLY DEFENDED</span>
+                        </div>
+                        <h1 class="display-4 fw-bold text-white mb-3" style="font-family: var(--font-mono);">企業數位威脅的<br><span style="color: var(--cyber-primary);">終極盾牌</span></h1>
+                        <p class="text-muted fs-5 mb-4">
+                            以主動式零信任安全防禦，阻絕 99.9% 勒索軟體與零日漏洞威脅。為企業提供全天候端點偵測與應變 (MDR) 服務。
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="booking.html" class="cyber-btn cyber-btn-cyan">立即申請資安評估</a>
+                            <a href="services.html" class="cyber-btn cyber-btn-purple">了解防禦方案</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <!-- Terminal Simulator Panel -->
+                        <div class="cyber-panel">
+                            <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2" style="border-color: rgba(0, 240, 255, 0.1) !important;">
+                                <div class="d-flex gap-2">
+                                    <span style="width:12px; height:12px; border-radius:50%; background:#ff5f56;"></span>
+                                    <span style="width:12px; height:12px; border-radius:50%; background:#ffbd2e;"></span>
+                                    <span style="width:12px; height:12px; border-radius:50%; background:#27c93f;"></span>
+                                </div>
+                                <span class="small text-muted" style="font-family: var(--font-mono);">THREAT_SCANNER_v3.5.exe</span>
+                            </div>
+                            <div class="cyber-terminal mb-3" style="height: 200px; overflow-y: auto;">
+                                <pre id="cyber-terminal-body" class="mb-0" style="white-space: pre-line;">> 系統就緒。點擊下方按鈕啟動靜態與動態威脅漏洞掃描...</pre>
+                            </div>
+                            <button class="cyber-btn cyber-btn-cyan w-100" id="cyber-run-scan">執行資安掃描</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metric Grid -->
+        <section class="py-5" style="border-top: 1px solid rgba(0, 240, 255, 0.1); border-bottom: 1px solid rgba(0, 240, 255, 0.1);">
+            <div class="container">
+                <div class="row g-4 text-center">
+                    <div class="col-md-3">
+                        <div class="cyber-panel py-4">
+                            <div class="fs-2 fw-bold text-white" style="font-family: var(--font-mono);">99.99%</div>
+                            <div class="text-muted small">阻斷攻擊成功率</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="cyber-panel py-4">
+                            <div class="fs-2 fw-bold text-white" style="font-family: var(--font-mono);">&lt; 15 Mins</div>
+                            <div class="text-muted small">平均事件威脅偵測時間</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="cyber-panel py-4">
+                            <div class="fs-2 fw-bold text-white" style="font-family: var(--font-mono);">500 M+</div>
+                            <div class="text-muted small">全球每日防禦請求處理</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="cyber-panel py-4">
+                            <div class="fs-2 fw-bold text-white" style="font-family: var(--font-mono);">100%</div>
+                            <div class="text-muted small">ISO 27001 / SOC 2 稽核合規</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #02040a; border-top: 2px solid var(--cyber-primary);">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="cyber-logo fs-4">CYBER_SHIELD</a>
+                    <p class="text-muted mt-2 small">我們深知安全是一切價值的基石。守護企業資產、防禦境外威脅，是我們不變的使命。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white" style="font-family: var(--font-mono);">SECURITY REPORT</h5>
+                    <p class="text-muted small">緊急漏洞阻堵 (Incident) 24/7 熱線：<br><span style="color: var(--cyber-danger);">0800-999-666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 CYBER SHIELD. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

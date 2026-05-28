@@ -1,0 +1,26 @@
+@media (max-width: 991.98px) {
+    .fest-hero {
+        padding: 50px 0;
+        text-align: center;
+    }
+    .fest-hero img {
+        margin-top: 2rem;
+        max-height: 250px;
+    }
+    .fest-drawer {
+        width: 260px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .fest-card {
+        padding: 1.5rem;
+    }
+    .time-cell {
+        padding: 0.8rem;
+    }
+    .fest-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

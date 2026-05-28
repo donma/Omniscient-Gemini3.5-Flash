@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於宗旨 | 草地生活節 Grassland Life Festival</title>
+  <meta name="description" content="深入了解草地生活節的創辦理念。我們以「綠意永續、地方共生、民俗傳承」為核心，致力於連結人與自然、傳遞溫暖的社區生命力。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .subpage-banner {
+      background: radial-gradient(circle at 10% 20%, rgba(56, 142, 60, 0.1) 0%, rgba(230, 74, 25, 0.05) 90%);
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+    }
+    
+    .subpage-banner h1 {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      color: var(--text-primary);
+    }
+    
+    .subpage-banner h1 span {
+      color: var(--primary-color);
+    }
+    
+    .subpage-banner p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .grid-concepts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .concept-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .concept-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--secondary-color);
+    }
+    
+    .concept-icon {
+      font-size: 42px;
+      color: var(--secondary-color);
+      margin-bottom: 20px;
+    }
+    
+    .concept-card h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: var(--text-primary);
+    }
+    
+    .concept-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .timeline-section {
+      background-color: var(--bg-darker);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .timeline-wrap {
+      position: relative;
+      max-width: 800px;
+      margin: 40px auto 0;
+      padding-left: 30px;
+      border-left: 2px dashed var(--border-color);
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -41px;
+      top: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 3px solid var(--primary-color);
+    }
+    
+    .timeline-year {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+    
+    .timeline-content {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 25px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .timeline-content h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+    
+    .timeline-content p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .team-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: var(--transition);
+    }
+    
+    .team-card:hover {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .team-avatar-placeholder {
+      height: 220px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 48px;
+    }
+    
+    .team-avatar-placeholder span {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+    
+    .team-info {
+      padding: 20px;
+    }
+    
+    .team-info h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+    
+    .team-info p {
+      font-size: 13px;
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    .team-bio {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 992px) {
+      .grid-concepts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .grid-concepts {
+        grid-template-columns: 1fr;
+      }
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Mobile Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GRASSLAND FESTIVAL</span>
+          <span class="logo-sub">草地生活節</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html" class="active">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="service-detail.html">手作細節</a></li>
+        <li><a href="portfolio.html">市集圖鑑</a></li>
+        <li><a href="process.html">籌備幕後</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: var(--text-primary); padding: 8px 20px; font-size: 13px; display: inline-block;">立即報名</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Subpage Banner -->
+  <section class="subpage-banner">
+    <div class="container">
+      <h1>連結土地，<span>傳承手作溫度</span></h1>
+      <p>草地生活節秉承「自然、手感、慢活」的初心，期待每一位市民都能在繁雜的城市喧囂中，找到一方屬於心靈的安寧草地。</p>
+    </div>
+  </section>
+
+  <!-- Core concepts -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>三大核心<span>品牌理念</span></h2>
+        <p>我們不只是一場熱鬧的週末市集，更是對美好生活提案的積極實踐。</p>
+      </div>
+      
+      <div class="grid-concepts">
+        <!-- Concept 1 -->
+        <div class="concept-card">
+          <div class="concept-icon"><i class="fa-solid fa-leaf"></i></div>
+          <h3>綠色環保與生態永續</h3>
+          <p>推動「零塑膠、零一次性餐具」的無痕市集。鼓勵遊客自備餐盒杯具，並採用當季在地食材，降低碳足跡，與地球和平共處。</p>
+        </div>
+        
+        <!-- Concept 2 -->
+        <div class="concept-card">
+          <div class="concept-icon"><i class="fa-solid fa-scissors"></i></div>
+          <h3>民俗工藝與手作傳承</h3>
+          <p>匯聚大屯山脈傳統植物染、在地竹編編織、石杵搗小米等古老技藝。由大師親手傳授，讓傳統民俗手作在都市青年中重新綻放生命力。</p>
+        </div>
+        
+        <!-- Concept 3 -->
+        <div class="concept-card">
+          <div class="concept-icon"><i class="fa-solid fa-people-roof"></i></div>
+          <h3>社區融合與在地共好</h3>
+          <p>建立在地小農、獨立藝術創作者與一般市民面對面交流的溫馨紐帶。透過手作體驗與音樂分享，拉近彼此距離，溫暖每一顆心。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline History Section -->
+  <section class="section-padding timeline-section">
+    <div class="container">
+      <div class="page-intro">
+        <h2>節慶足跡<span>大事記</span></h2>
+        <p>草地生活節一路走來，感恩每一位陪伴我們在草地上大笑、手作與吟唱的你。</p>
+      </div>
+      
+      <div class="timeline-wrap">
+        <!-- Year 2023 -->
+        <div class="timeline-item">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-content">
+            <h3>創立元年：萌芽的綠色草地</h3>
+            <p>第一屆草地生活節在華山文創園區戶外草皮舉行，共有 15 家手作工藝攤商與 300 名市民共襄盛舉。當時首次發起「植物藍染工作坊」，引發熱烈迴響。</p>
+          </div>
+        </div>
+        
+        <!-- Year 2024 -->
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-content">
+            <h3>第二屆：大安森林公園的初相遇</h3>
+            <p>活動場地正式移師大安森林公園，規模擴大至 30 個文創市集攤位，並引入「星光草地音樂會」不插電吉他民歌彈唱，吸引超過 2,000 名遊客蒞臨。</p>
+          </div>
+        </div>
+        
+        <!-- Year 2025 -->
+        <div class="timeline-item">
+          <div class="timeline-year">2025</div>
+          <div class="timeline-content">
+            <h3>第三屆：無痕減碳生態風潮</h3>
+            <p>全面轉型為「零一次性塑料」市集，推出環保餐具租借服務。文創工藝攤商達 45 家，並新增原民民俗敲擊樂工作坊，綠色慢活精神扎根社區。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organizer Team Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>大會籌備委員會<span>核心夥伴</span></h2>
+        <p>每一場精彩慶典背後，都有這群熱愛土地、堅持手工溫度的幕後推手。</p>
+      </div>
+      
+      <div class="team-grid">
+        <!-- Person 1 -->
+        <div class="team-card">
+          <div class="team-avatar-placeholder">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>FOUNDER & PRODUCER</span>
+          </div>
+          <div class="team-info">
+            <h3>林雅竹</h3>
+            <p>大會總召集人</p>
+            <div class="team-bio">擁有十年地方創生與大型節慶策劃經驗。熱愛植栽與民俗編織工藝，深信生活就在綠意中。</div>
+          </div>
+        </div>
+        
+        <!-- Person 2 -->
+        <div class="team-card">
+          <div class="team-avatar-placeholder">
+            <i class="fa-solid fa-seedling"></i>
+            <span>ECOLOGY & GREEN LEAD</span>
+          </div>
+          <div class="team-info">
+            <h3>張廷睿</h3>
+            <p>永續生態顧問</p>
+            <div class="team-bio">國立大學森林系碩士。專注於零廢棄市集動線設計與野生大青藍染工法復興推廣。</div>
+          </div>
+        </div>
+        
+        <!-- Person 3 -->
+        <div class="team-card">
+          <div class="team-avatar-placeholder">
+            <i class="fa-solid fa-guitar"></i>
+            <span>MUSIC & ART CURATOR</span>
+          </div>
+          <div class="team-info">
+            <h3>陳立民</h3>
+            <p>星光舞台總監</p>
+            <div class="team-bio">獨立音樂製作人。熱衷於將在地民俗童謠重編為爵士樂與民謠，為夜間草地染上溫暖旋律。</div>
+          </div>
+        </div>
+        
+        <!-- Person 4 -->
+        <div class="team-card">
+          <div class="team-avatar-placeholder">
+            <i class="fa-solid fa-comments"></i>
+            <span>COMMUNITY RELATIONS</span>
+          </div>
+          <div class="team-info">
+            <h3>蘇品妤</h3>
+            <p>攤商招募與公關長</p>
+            <div class="team-bio">專責文創小農與手工藝師溝通，把關每一份原創商品的品質，是攤商們最信任的夥伴。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GRASSLAND FESTIVAL</div>
+          <div class="logo-sub">草地生活節</div>
+          <p>大安森林公園年度大型社區文創節慶。匯聚在地市集、民俗手作、草地音樂會，致力於傳承在地文化與社區融合。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">市集圖鑑</a></li>
+            <li><a href="process.html">籌備幕後</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員與招商</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大會資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安森林公園中央大草坪</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2735-8899</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@grasslandfestival.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Grassland Life Festival. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">節慶小助手</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與手作課程預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到草地生活節！我是您的線上節慶小助手。今天想了解關於「手作工作坊預約」、「市集攤商招募申請」、「音樂會時程表」還是「大會地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

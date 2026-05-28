@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>籌備幕後 | 草地生活節 Grassland Life Festival</title>
+  <meta name="description" content="揭秘草地生活節的幕後籌備故事！從大屯山染料野外採集、攤商嚴格海選到綠色無痕市集規範的製定，為您展現手感節慶的匠心細節。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .process-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      margin-top: 50px;
+      position: relative;
+    }
+    
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--border-color);
+      z-index: 1;
+    }
+    
+    .process-step {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 30px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .process-badge {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 3px solid var(--secondary-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      color: var(--secondary-color);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .process-badge.accent {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    .process-badge.gold {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+    
+    .process-badge .step-no {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    
+    .process-badge .step-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 3px;
+    }
+    
+    .process-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 35px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .process-card:hover {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-md);
+      transform: translateX(5px);
+    }
+    
+    .process-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+    
+    .process-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .quote-block {
+      background-color: var(--bg-darker);
+      border-left: 4px solid var(--primary-color);
+      padding: 25px;
+      border-radius: 0 var(--border-radius) var(--border-radius) 0;
+      margin-top: 20px;
+      font-style: italic;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+    
+    @media (max-width: 768px) {
+      .process-timeline::before {
+        left: 25px;
+      }
+      .process-step {
+        grid-template-columns: 60px 1fr;
+        gap: 15px;
+      }
+      .process-badge {
+        width: 50px;
+        height: 50px;
+        border-width: 2px;
+      }
+      .process-badge .step-no {
+        font-size: 16px;
+      }
+      .process-badge .step-lbl {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Mobile Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GRASSLAND FESTIVAL</span>
+          <span class="logo-sub">草地生活節</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="service-detail.html">手作細節</a></li>
+        <li><a href="portfolio.html">市集圖鑑</a></li>
+        <li><a href="process.html" class="active">籌備幕後</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: var(--text-primary); padding: 8px 20px; font-size: 13px; display: inline-block;">立即報名</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- subpage banner -->
+  <section class="subpage-banner" style="background: radial-gradient(circle at 10% 20%, rgba(56, 142, 60, 0.1) 0%, rgba(230, 74, 25, 0.05) 90%); padding: 80px 0; border-bottom: 1px solid var(--border-color); text-align: center;">
+    <div class="container">
+      <h1>匠心慢作，<span>籌備幕後大公開</span></h1>
+      <p>一場有溫度的社區節慶，源自於對每一個手作細節與生態承諾的極致堅持。</p>
+    </div>
+  </section>
+
+  <!-- Process Timeline Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>節慶是這樣<span>誕生的</span></h2>
+        <p>從最初的理念發酵，到山林採集、招商評選，我們歷時九個月，只為在草地上與您相遇。</p>
+      </div>
+      
+      <div class="process-timeline">
+        <!-- Step 1 -->
+        <div class="process-step">
+          <div class="process-badge">
+            <span class="step-no">01</span>
+            <span class="step-lbl">MARCH</span>
+          </div>
+          <div class="process-card">
+            <h3>攤商三輪嚴格海選</h3>
+            <p>每年三月，我們都會開放市集招商申請。今年共收到 142 家優秀文創品牌的報名信。招募小組秉承「原創手工、減塑包裝、生態友善」三大宗旨，經由三輪細緻的實物盲審與訪談，最終精選出 50 家品牌，確保每一件商品都蘊含獨特生命力。</p>
+            <div class="quote-block">
+              「我們看重的不僅僅是銷量，更是這件手作工藝背後，手藝人與土地發生的情感連結。」 —— 招商公關長 蘇品妤
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="process-step">
+          <div class="process-step-indicator"></div>
+          <div class="process-badge accent">
+            <span class="step-no">02</span>
+            <span class="step-lbl">APRIL</span>
+          </div>
+          <div class="process-card">
+            <h3>大屯山野外色素採集</h3>
+            <p>大會手作染工坊所需的藍染原料「大青」，皆由工作人員與志工在四月份深入陽明山大屯山區濕潤的山谷中，以手工修剪採集野生大青葉片。隨後送至工坊，經歷浸泡、打靛、發酵等長達一個月的傳統建染工序。不含何任人工化學助劑，呈現大自然最純正的晴空藍。</p>
+          </div>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="process-step">
+          <div class="process-badge gold">
+            <span class="step-no">03</span>
+            <span class="step-lbl">MAY</span>
+          </div>
+          <div class="process-card">
+            <h3>綠色減碳無痕規範製定</h3>
+            <p>為了踐行生態融合宗旨，我們召開了五次攤商大會，共同協商並製定了「草地無痕市集憲章」。所有熟食攤位均不提供一次性塑膠碗筷與吸管；大會設立了集中的「餐具租借與清洗站」；同時，我們與環保回收機構合作，精細化分類廚餘與可回收垃圾，力爭垃圾減量 90% 以上。</p>
+          </div>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="process-step">
+          <div class="process-badge">
+            <span class="step-no">04</span>
+            <span class="step-lbl">JUNE</span>
+          </div>
+          <div class="process-card">
+            <h3>原木生態舞台現場搭建</h3>
+            <p>活動前夕，我們拒絕使用生硬的金屬桁架，而是向林務局租用風倒樟木與檜木，搭建可重複拆卸的「草地原木舞台」。音樂會演出全程採取低分貝不插電（Acoustic）音響調校，確保夜間歌聲悠揚的同時，不騷擾公園內的野生松鼠、鳥類與昆蟲，與自然和諧共存。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GRASSLAND FESTIVAL</div>
+          <div class="logo-sub">草地生活節</div>
+          <p>大安森林公園年度大型社區文創節慶。匯聚在地市集、民俗手作、草地音樂會，致力於傳承在地文化與社區融合。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">市集圖鑑</a></li>
+            <li><a href="process.html">籌備幕後</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員與招商</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大會資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安森林公園中央大草坪</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2735-8899</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@grasslandfestival.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Grassland Life Festival. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">節慶小助手</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與手作課程預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到草地生活節！我是您的線上節慶小助手。今天想了解關於「手作工作坊預約」、「市集攤商招募申請」、「音樂會時程表」還是「大會地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

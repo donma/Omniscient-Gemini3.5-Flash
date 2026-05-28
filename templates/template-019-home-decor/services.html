@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空間規劃項目與服務 | HOME DECOR - 家居美學解決方案</title>
+    <meta name="description" content="瀏覽 HOME DECOR 軟裝設計服務。提供一對一住宅格局規劃、企業商業辦公空間陳列、以及原創實木家具客製服務。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="decor-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="decor-logo">HOME DECOR</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 decor-nav-menu">
+                <a href="index.html" class="decor-nav-link">首頁</a>
+                <a href="about.html" class="decor-nav-link">設計概念</a>
+                <a href="services.html" class="decor-nav-link active">軟裝項目</a>
+                <a href="portfolio.html" class="decor-nav-link">案場畫冊</a>
+                <a href="reviews.html" class="decor-nav-link">屋主故事</a>
+                <a href="faq.html" class="decor-nav-link">收費諮詢</a>
+                <a href="booking.html" class="decor-nav-link">預約設計</a>
+                <a href="process.html" class="decor-nav-link">導入流程</a>
+                <a href="blog.html" class="decor-nav-link">家居專欄</a>
+                <a href="contact.html" class="decor-nav-link">實體展間</a>
+            </nav>
+            <button class="hamburger-toggle" id="decor-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="decor-overlay" id="decor-overlay"></div>
+    <div class="decor-drawer" id="decor-drawer">
+        <button class="drawer-close-btn btn btn-close" id="decor-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="decor-nav-link">首頁</a>
+        <a href="about.html" class="decor-nav-link">設計概念</a>
+        <a href="services.html" class="decor-nav-link active">軟裝項目</a>
+        <a href="portfolio.html" class="decor-nav-link">案場畫冊</a>
+        <a href="reviews.html" class="decor-nav-link">屋主故事</a>
+        <a href="faq.html" class="decor-nav-link">收費諮詢</a>
+        <a href="booking.html" class="decor-nav-link">預約設計</a>
+        <a href="process.html" class="decor-nav-link">導入流程</a>
+        <a href="blog.html" class="decor-nav-link">家居專欄</a>
+        <a href="contact.html" class="decor-nav-link">實體展間</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-wood border-bottom" style="border-color: var(--border-thin) !important;">
+            <div class="container py-4">
+                <span class="editorial-issue mb-2 d-inline-block">Services Suite</span>
+                <h1 class="text-dark mt-2">空間美學規劃項目</h1>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Service 1 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="lookbook-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-1 border bg-light mb-4" style="border-color: var(--border-thin) !important;">
+                                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500" alt="住宅規劃" class="img-fluid">
+                                </div>
+                                <h3 class="text-dark h4 mb-3">全屋住宅軟裝規劃</h3>
+                                <p class="text-muted small">
+                                    針對預售屋變更或新成屋入住，規劃整體配色、家具比例尺寸，提供 3D 擺場效果圖。
+                                </p>
+                            </div>
+                            <a href="service-detail.html" class="btn-outline-charcoal w-100 mt-4 text-center text-decoration-none">詳細規劃細則</a>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="lookbook-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-1 border bg-light mb-4" style="border-color: var(--border-thin) !important;">
+                                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500" alt="家具客製" class="img-fluid">
+                                </div>
+                                <h3 class="text-dark h4 mb-3">原創實木家具客製</h3>
+                                <p class="text-muted small">
+                                    由工藝大師依據您的餐廳、客廳格局，客製化設計實木中島桌、原木書櫃，精確符合尺寸。
+                                </p>
+                            </div>
+                            <a href="booking.html" class="btn-outline-charcoal w-100 mt-4 text-center text-decoration-none">預約專屬設計</a>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="lookbook-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-1 border bg-light mb-4" style="border-color: var(--border-thin) !important;">
+                                    <img src="https://images.unsplash.com/photo-1616047006789-b7af5afb8c20?w=500" alt="商業陳列" class="img-fluid">
+                                </div>
+                                <h3 class="text-dark h4 mb-3">商業空間與辦公陳列</h3>
+                                <p class="text-muted small">
+                                    為共享辦公空間、網美早午餐店、精品展間規劃符合品牌精神的軟裝家具配置。
+                                </p>
+                            </div>
+                            <a href="contact.html" class="btn-outline-charcoal w-100 mt-4 text-center text-decoration-none">諮詢展間地點</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-white border-top" style="border-color: var(--border-thin) !important;">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="decor-logo">HOME DECOR</div>
+                    <p class="text-muted small mt-2">斯堪地那維亞生活美學與軟裝展示平台。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="mb-3">展間地址與預約</h5>
+                    <p class="text-muted small mb-1">台北市松山區民生東路三段 101 號</p>
+                    <p class="text-muted small">客服電話：02-8765-4321</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="mb-3">官方社群</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5 mb-2">
+                        <a href="#" class="text-dark opacity-75"><i class="bi bi-instagram"></i></a>
+                    </div>
+                    <p class="text-muted small">&copy; 2026 HOME DECOR. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

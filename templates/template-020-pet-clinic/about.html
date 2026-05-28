@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於宗旨 | 溫馨寵物醫院 Warm Pet Clinic</title>
+  <meta name="description" content="深入了解溫馨寵物醫院的創校醫療精神、ISFM貓友善無恐懼環境承諾及大安旗艦校區的設施介紹。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom About page grid and styling */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+    
+    .about-canvas-visual {
+      background: linear-gradient(135deg, #198754 0%, #ffc107 100%);
+      border-radius: var(--border-radius);
+      height: 400px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .about-canvas-visual i {
+      font-size: 100px;
+      color: #ffffff;
+      opacity: 0.9;
+    }
+
+    .timeline-container {
+      position: relative;
+      max-width: 800px;
+      margin: 60px auto 0;
+      padding-left: 30px;
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -42px;
+      top: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--secondary-color);
+      border: 4px solid var(--primary-color);
+    }
+
+    .timeline-year {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+
+    .timeline-content h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-content p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .campus-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .campus-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .campus-img-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, #ecf3ee 0%, #dbe5dd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .campus-img-placeholder i {
+      font-size: 48px;
+      color: var(--primary-color);
+      opacity: 0.7;
+    }
+
+    .campus-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .about-split {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .campus-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <span>🚨 夜間急診綠色通道專線：(02) 2362-9988（每日 21:30 - 翌日 08:30）</span>
+      <a href="contact.html">查看交通指引 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</span>
+          <span class="logo-sub">溫馨寵物醫院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html" class="active">關於宗旨</a></li>
+        <li><a href="services.html">醫療項目</a></li>
+        <li><a href="portfolio.html">康復案例</a></li>
+        <li><a href="process.html">看診流程</a></li>
+        <li><a href="reviews.html">飼主好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">預約掛號</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">ABOUT WARM VET</span>
+      <h1 class="hero-title">為了給毛孩<span>更有尊嚴的就醫選擇</span></h1>
+      <p class="hero-description">溫馨寵物醫院成立於 2024 年，深信就醫不該是充滿冰冷機器與恐懼的記憶，而是充滿呵護、細節與尊重。</p>
+    </div>
+  </section>
+
+  <!-- Core Story Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="about-split">
+        <div>
+          <span class="hero-subtitle">OUR MISSION</span>
+          <h2 style="font-size: 32px; margin-bottom: 20px;">無恐懼醫療：讓看診像去散步一樣自然</h2>
+          <p style="margin-bottom: 20px;">許多貓狗在看診前就因為大廳的混雜氣味、吠叫聲或冰冷的鋼製診療台而處於極度緊迫狀態。緊迫不僅影響檢驗數據（如血糖、血壓值偏差），更會降低免疫力、延長傷口復原期。</p>
+          <p style="margin-bottom: 20px;">因此，溫馨寵物醫院全面導入「無恐懼診療（Fear-Free Veterinary Services）」原則。我們大廳設有獨立分隔的犬貓候診專區，並大量噴灑貓咪費洛蒙。所有診療台均鋪設柔軟止滑的防寒矽膠墊，並配有溫水洗毛設備與安撫零食。我們的目標是打造大安區最有溫度的寵物醫療環境，成為您毛孩最信賴的守護港灣。</p>
+          <a href="services.html" class="btn btn-primary" style="margin-top: 15px;">前往查看醫療服務</a>
+        </div>
+        <div class="about-canvas-visual">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+      </div>
+
+      <!-- Campus Environment -->
+      <div class="page-intro" style="margin-top: 60px;">
+        <h2>大安總院<span>醫療設施</span></h2>
+        <p>配置符合國際標準的無塵手術室與貓咪專屬病房，守護高成效與安全就醫。</p>
+      </div>
+
+      <div class="campus-gallery">
+        <div class="campus-card">
+          <div class="campus-img-placeholder"><i class="fa-solid fa-cat"></i></div>
+          <div class="campus-info">
+            <h3 style="font-size: 18px; margin-bottom: 8px;">貓咪獨立就診間</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">完全隔離狗狗的聲音與氣味，配有貓咪費洛蒙擴散器，降低貓咪看診防備心。</p>
+          </div>
+        </div>
+
+        <div class="campus-card">
+          <div class="campus-img-placeholder"><i class="fa-solid fa-shield-virus"></i></div>
+          <div class="campus-info">
+            <h3 style="font-size: 18px; margin-bottom: 8px;">無菌正壓手術室</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">配置精密氣體麻醉機、呼吸器與心電圖血氧生理監視儀，確保麻醉手術高安全性。</p>
+          </div>
+        </div>
+
+        <div class="campus-card">
+          <div class="campus-img-placeholder"><i class="fa-solid fa-house-medical"></i></div>
+          <div class="campus-info">
+            <h3 style="font-size: 18px; margin-bottom: 8px;">ICU 重症加護病房</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">提供精準溫濕度控制、氧氣供應及24小時電子輸液幫浦，為術後及重症毛孩提供最即時的生命維持系統。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Timeline -->
+      <div class="page-intro" style="margin-top: 80px;">
+        <h2>我們的<span>醫療里程碑</span></h2>
+        <p>秉持愛護毛孩的初心，我們持續擴展醫療技術與提升就診舒適度度。</p>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-content">
+            <h3>溫馨寵物醫院正式開創</h3>
+            <p>於台北市大安區和平東路設立第一間「貓友善認證」實體總院，引進高端超音波與全自動生化血液檢測儀。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2025</div>
+          <div class="timeline-content">
+            <h3>獲得國際 ISFM 貓咪友善診所認證</h3>
+            <p>全面升級獨立貓診間、貓咪專用住院籠及抗緊迫無聲霧化吸入室，成為少數獲得 ISFM 銀級認證的優質動物醫院。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2026</div>
+          <div class="timeline-content">
+            <h3>成立 24H 夜間急診綠色通道</h3>
+            <p>集結資深急診專科醫師，每晚 21:30 至隔日 08:30 提供即時夜間重大創傷、急性中毒等綠色急救通道，年拯救破百隻毛孩生命。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</div>
+          <div class="logo-sub">溫馨寵物醫院</div>
+          <p>以溫馨親切色彩與貓友善ISFM專業認證為基礎，提供大安區居民高成效、透明化的小動物與貓科全方位醫療照護服務。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">核心醫療</a></li>
+            <li><a href="portfolio.html">康復案例</a></li>
+            <li><a href="process.html">看診流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>飼主專區</h3>
+          <ul>
+            <li><a href="reviews.html">飼主好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約掛號</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>分校資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 120 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> care@warmvet.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Warm Vet Clinic. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">溫馨醫療小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與急診綠色通道指示</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到溫馨寵物醫院！我是您的線上健康小管家。今天想了解關於「預防針施打規定」、「洗牙與全套健檢費用」還是「夜間緊急送診流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

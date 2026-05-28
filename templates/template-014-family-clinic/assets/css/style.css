@@ -1,0 +1,259 @@
+/* T014 Family Clinic — Warm Sky Blue + Healing White Theme */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+    --clinic-bg: #f8fafb;
+    --clinic-surface: #ffffff;
+    --clinic-border: #e2ecf5;
+    --clinic-primary: #2a7bb5;       /* Doctor Blue */
+    --clinic-secondary: #3bb5a0;     /* Healing Teal */
+    --clinic-accent: #f97316;        /* Warm CTA Orange */
+    --clinic-text: #1a2736;
+    --clinic-text-muted: #4a6580;
+    --clinic-hero-bg: #eaf4fb;
+    --font-body: 'Nunito', sans-serif;
+    --font-serif: 'Lora', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background-color: var(--clinic-bg);
+    color: var(--clinic-text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+/* Typography helpers */
+.clinic-serif { font-family: var(--font-serif); }
+
+/* ─── Header ─── */
+.clinic-header {
+    background: #ffffff;
+    border-bottom: 2px solid var(--clinic-border);
+    box-shadow: 0 2px 12px rgba(42,123,181,0.07);
+}
+.clinic-logo {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--clinic-primary) !important;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+.clinic-logo span { color: var(--clinic-secondary); }
+.clinic-nav-link {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--clinic-text-muted) !important;
+    padding: 0.5rem 0.75rem !important;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+.clinic-nav-link:hover, .clinic-nav-link.active {
+    color: var(--clinic-primary) !important;
+    background: var(--clinic-hero-bg);
+}
+.clinic-hamburger {
+    background: none;
+    border: 2px solid var(--clinic-primary);
+    color: var(--clinic-primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Mobile Drawer */
+.clinic-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1040; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.clinic-overlay.active { opacity: 1; pointer-events: auto; }
+.clinic-drawer {
+    position: fixed; top: 0; left: -320px;
+    width: 300px; height: 100%;
+    background: #ffffff;
+    border-right: 2px solid var(--clinic-border);
+    z-index: 1050; transition: left 0.3s ease;
+    padding: 2rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+}
+.clinic-drawer.open { left: 0; }
+
+/* ─── Hero ─── */
+.clinic-hero {
+    background: linear-gradient(135deg, var(--clinic-hero-bg) 0%, #fff 60%);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    position: relative;
+}
+.clinic-hero::after {
+    content: '';
+    position: absolute; right: 0; top: 0; bottom: 0; width: 45%;
+    background: radial-gradient(ellipse at right, rgba(59,181,160,0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ─── Cards ─── */
+.clinic-card {
+    background: var(--clinic-surface);
+    border: 1px solid var(--clinic-border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(42,123,181,0.05);
+}
+.clinic-card:hover {
+    border-color: var(--clinic-primary);
+    box-shadow: 0 8px 24px rgba(42,123,181,0.12);
+    transform: translateY(-4px);
+}
+
+/* ─── Buttons ─── */
+.clinic-btn {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+.clinic-btn-primary {
+    background: var(--clinic-primary);
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(42,123,181,0.3);
+}
+.clinic-btn-primary:hover {
+    background: #1e6499;
+    box-shadow: 0 6px 18px rgba(42,123,181,0.4);
+    transform: translateY(-2px);
+}
+.clinic-btn-accent {
+    background: var(--clinic-accent);
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(249,115,22,0.3);
+}
+.clinic-btn-accent:hover {
+    background: #ea580c;
+    box-shadow: 0 6px 18px rgba(249,115,22,0.4);
+}
+.clinic-btn-outline {
+    background: transparent;
+    color: var(--clinic-primary) !important;
+    border: 2px solid var(--clinic-primary);
+}
+.clinic-btn-outline:hover {
+    background: var(--clinic-hero-bg);
+}
+
+/* ─── Forms ─── */
+.clinic-input {
+    background: #ffffff !important;
+    border: 2px solid var(--clinic-border) !important;
+    color: var(--clinic-text) !important;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+.clinic-input:focus {
+    border-color: var(--clinic-primary) !important;
+    box-shadow: 0 0 0 3px rgba(42,123,181,0.12) !important;
+    outline: none;
+}
+.clinic-input option {
+    background-color: #ffffff !important;
+    color: var(--clinic-text) !important;
+}
+
+/* ─── Section Labels ─── */
+.clinic-label {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--clinic-secondary);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* ─── FAQ ─── */
+.clinic-faq-q {
+    cursor: pointer;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--clinic-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    color: var(--clinic-text);
+    transition: color 0.2s;
+}
+.clinic-faq-q:hover { color: var(--clinic-primary); }
+.clinic-faq-a {
+    padding: 1rem 0;
+    color: var(--clinic-text-muted);
+    border-bottom: 1px solid var(--clinic-border);
+    display: none;
+    line-height: 1.7;
+}
+
+/* ─── Breadcrumb ─── */
+.clinic-breadcrumb {
+    font-size: 0.8rem;
+    color: var(--clinic-text-muted);
+    margin-bottom: 1.5rem;
+}
+.clinic-breadcrumb a {
+    color: var(--clinic-primary);
+    text-decoration: none;
+}
+.clinic-breadcrumb a:hover { text-decoration: underline; }
+
+/* ─── Table ─── */
+.clinic-table { width: 100%; margin-bottom: 1.5rem; }
+.clinic-table td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--clinic-border);
+    font-size: 0.9rem;
+}
+.clinic-table tr:last-child td { border-bottom: none; }
+
+/* ─── Icon Badges ─── */
+.clinic-icon-badge {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* ─── Specialty Tag ─── */
+.specialty-tag {
+    display: inline-block;
+    background: var(--clinic-hero-bg);
+    color: var(--clinic-primary);
+    border: 1px solid var(--clinic-border);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+/* ─── Section BGs ─── */
+.clinic-bg-light { background: var(--clinic-hero-bg); }
+.clinic-bg-teal { background: linear-gradient(135deg, #e8f9f6 0%, #f0fbf9 100%); }
+
+/* ─── Override Bootstrap text-muted for light theme ─── */
+.text-muted { color: var(--clinic-text-muted) !important; }

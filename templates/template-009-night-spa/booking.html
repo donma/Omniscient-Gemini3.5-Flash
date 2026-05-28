@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>線上深夜療程預約登記 | THE SILENT WATER</title>
+    <meta name="description" content="預約 THE SILENT WATER 深夜溫泉湯屋與芳香精油SPA療程。填寫您的聯絡資料與期望時段，享受靜謐釋壓。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="spa-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="spa-logo">SILENT<span>.</span>WATER</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="spa-nav-link">首頁</a>
+                <a href="about.html" class="spa-nav-link">五感哲學</a>
+                <a href="services.html" class="spa-nav-link">療程目錄</a>
+                <a href="portfolio.html" class="spa-nav-link">會館相簿</a>
+                <a href="reviews.html" class="spa-nav-link">來賓反饋</a>
+                <a href="faq.html" class="spa-nav-link">常見問題</a>
+                <a href="booking.html" class="spa-nav-link active">預約療程</a>
+                <a href="process.html" class="spa-nav-link">療癒流程</a>
+                <a href="blog.html" class="spa-nav-link">靜心專欄</a>
+                <a href="contact.html" class="spa-nav-link">聯絡會館</a>
+            </nav>
+
+            <button class="spa-hamburger d-lg-none" id="spa-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="spa-overlay" id="spa-overlay"></div>
+    <div class="spa-drawer" id="spa-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="spa-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="spa-nav-link">首頁</a>
+        <a href="about.html" class="spa-nav-link">五感哲學</a>
+        <a href="services.html" class="spa-nav-link">療程目錄</a>
+        <a href="portfolio.html" class="spa-nav-link">會館相簿</a>
+        <a href="reviews.html" class="spa-nav-link">來賓反饋</a>
+        <a href="faq.html" class="spa-nav-link">常見問題</a>
+        <a href="booking.html" class="spa-nav-link active">預約療程</a>
+        <a href="process.html" class="spa-nav-link">療癒流程</a>
+        <a href="blog.html" class="spa-nav-link">靜心專欄</a>
+        <a href="contact.html" class="spa-nav-link">聯絡會館</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container" style="max-width: 800px;">
+            <nav class="spa-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>預約療程</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--spa-primary);">// Zen Registration</span>
+                <h1 class="font-serif text-white mt-2 mb-3">開啟您的淨化之旅</h1>
+                <p class="text-muted">請填寫預約表單。我們將為您妥善準備客製的芳療精油與溫水私湯，為您空下完整的五感療癒空間。</p>
+            </div>
+
+            <!-- Booking Status feedback -->
+            <div id="spa-booking-feedback"></div>
+
+            <div class="p-5 border border-secondary" style="background: var(--spa-panel); border-radius: 8px;">
+                <form id="spa-booking-form">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label for="booking-name" class="form-label font-display small text-white">姓名 Name *</label>
+                            <input type="text" class="form-control spa-input" id="booking-name" placeholder="例如：林小姐" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="booking-phone" class="form-label font-display small text-white">聯絡電話 Phone *</label>
+                            <input type="tel" class="form-control spa-input" id="booking-phone" placeholder="例如：0912-345-678" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="booking-treatment" class="form-label font-display small text-white">欲選購之核心療程 Treatment *</label>
+                            <select class="form-select spa-input" id="booking-treatment" required>
+                                <option value="stones" style="color:#fff;">草本玄武熱石理療 (NT$ 2,800)</option>
+                                <option value="release" style="color:#fff;" selected>深夜經絡深層釋壓 (NT$ 2,200)</option>
+                                <option value="bath" style="color:#fff;">奢華蓮華湯屋禪修 (NT$ 4,800)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="booking-date" class="form-label font-display small text-white">預約日期 Date *</label>
+                            <input type="date" class="form-control spa-input" id="booking-date" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="booking-time" class="form-label font-display small text-white">期望時段 Time *</label>
+                            <select class="form-select spa-input" id="booking-time" required>
+                                <option value="18:00" style="color:#fff;">18:00 (夜初)</option>
+                                <option value="20:00" style="color:#fff;" selected>20:00 (寧靜)</option>
+                                <option value="22:00" style="color:#fff;">22:00 (深夜)</option>
+                                <option value="00:00" style="color:#fff;">00:00 (微光)</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="booking-notes" class="form-label font-display small text-white">身體狀況備註與過敏源提醒 Notes</label>
+                            <textarea class="form-control spa-input" id="booking-notes" rows="4" placeholder="如有蠶豆症、精油過敏史、或需要特別加強釋壓的部位（如腰部、肩頸），請於此處備註。"></textarea>
+                        </div>
+                        <div class="col-12 text-center mt-5">
+                            <button type="submit" class="spa-btn spa-btn-primary w-100">遞交深夜療程預約登記</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050405; border-top: 1px solid var(--spa-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="spa-logo fs-4">SILENT<span>.</span>WATER</a>
+                    <p class="text-muted small mt-2">深夜奢華溫泉湯屋與大自然芳療會館，守護您深夜的靈魂寄託。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">THERMAL RESERVATION</h5>
+                    <p class="text-muted small">深夜療癒登記專線：<br><span class="text-white">03-988-1111</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 THE SILENT WATER. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

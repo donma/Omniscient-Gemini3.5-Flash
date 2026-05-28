@@ -1,0 +1,21 @@
+{
+  "id": "template-010",
+  "name": "Architecture Dark - 前衛極簡主義建築與室內空間設計",
+  "slug": "architecture-dark",
+  "description": "專為高端前衛建築師事務所、極簡空間設計工坊打造的黑耀網格大圖流網頁。包含即時建材預算與設計費估算器、互動式工程建案展牆與設計預約系統。",
+  "category": "設計與創意",
+  "tags": ["建築設計", "空間規劃", "前衛極簡", "黑金曜石", "大圖佈局"],
+  "backgroundMode": "dark",
+  "layoutType": "Minimal Grid / 大圖型",
+  "themeColor": "#ca8a04",
+  "features": [
+    "前衛極簡主義幾何線條大圖流主頁",
+    "互動式建材等級與設計服務預算估算器",
+    "可篩選式建築工程設計案例畫廊",
+    "尊榮一對一空間委託設計線上預約系統"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

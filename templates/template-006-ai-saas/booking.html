@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>預約專屬技術 Demo | AI SAAS - 自動化解決方案一對一會議</title>
+    <meta name="description" content="預約 AI SAAS 一對一視訊簡報會議。我們的系統架構師將針對您的業務流程，量身打造自動化評估方案。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="tech-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="tech-logo">AI SAAS</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 tech-nav-menu">
+                <a href="index.html" class="tech-nav-link">首頁</a>
+                <a href="about.html" class="tech-nav-link">關於願景</a>
+                <a href="services.html" class="tech-nav-link">解決方案</a>
+                <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+                <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+                <a href="faq.html" class="tech-nav-link">常見問題</a>
+                <a href="booking.html" class="tech-nav-link active">預約 Demo</a>
+                <a href="process.html" class="tech-nav-link">導入流程</a>
+                <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+                <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+            </nav>
+            <div class="d-flex align-items-center gap-2">
+                <a href="booking.html" class="btn-neon-pill d-none d-sm-inline-block">免費試用</a>
+                <button class="hamburger-btn" id="tech-burger-btn"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="tech-overlay" id="tech-overlay"></div>
+    <div class="tech-drawer" id="tech-drawer">
+        <button class="tech-drawer-close btn btn-close-white" id="tech-drawer-close" style="background:none; border:none; color:white; font-size:2rem; align-self:flex-end;">&times;</button>
+        <a href="index.html" class="tech-nav-link">首頁</a>
+        <a href="about.html" class="tech-nav-link">關於願景</a>
+        <a href="services.html" class="tech-nav-link">解決方案</a>
+        <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+        <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+        <a href="faq.html" class="tech-nav-link">常見問題</a>
+        <a href="booking.html" class="tech-nav-link active">預約 Demo</a>
+        <a href="process.html" class="tech-nav-link">導入流程</a>
+        <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+        <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-100 border-bottom border-secondary">
+            <div class="container">
+                <span class="hero-tagline">Interactive Demo</span>
+                <h1 class="text-light mt-2">線上預約簡報 Demo</h1>
+            </div>
+        </section>
+
+        <!-- Booking Form -->
+        <section class="py-5">
+            <div class="container" style="max-width: 800px;">
+                <div class="p-5 border rounded-4" style="background: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.05) !important;">
+                    <div id="tech-demo-feedback"></div>
+
+                    <form id="tech-demo-form" class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label text-light small">貴賓姓名</label>
+                            <input type="text" id="demo-name" class="form-control bg-dark border-secondary text-light" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-light small">企業信箱</label>
+                            <input type="email" id="demo-email" class="form-control bg-dark border-secondary text-light" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-light small">公司規模</label>
+                            <select class="form-select bg-dark border-secondary text-light">
+                                <option value="1-50">1 - 50 人</option>
+                                <option value="51-200">51 - 200 人</option>
+                                <option value="200+">200人以上大企業</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-light small">預期對接時間</label>
+                            <input type="date" class="form-control bg-dark border-secondary text-light" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-light small">您主要想優化的工作步驟或痛點</label>
+                            <textarea class="form-control bg-dark border-secondary text-light" rows="4" placeholder="例如：跨平台數據對帳、AI 自動報表撰寫..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-neon-pill w-100 py-3 mt-4">預送出簡報申請</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-black border-top border-secondary">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="tech-logo">AI SAAS</div>
+                    <p class="text-muted small">智能化工作流程自動化平台。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-light mb-3">技術中心</h5>
+                    <p class="text-muted small">台北市信義區忠孝東路五段 101 號</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-light mb-3">資源連結</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5">
+                        <a href="#" class="text-light opacity-75"><i class="bi bg-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="text-center text-muted small">&copy; 2026 AI SAAS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

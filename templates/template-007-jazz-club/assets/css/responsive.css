@@ -1,0 +1,31 @@
+/* Jazz Club Responsive CSS */
+
+@media (max-width: 991.98px) {
+    .jazz-hero {
+        padding: 60px 0;
+        text-align: center;
+    }
+    .vinyl-container {
+        margin-top: 3rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .lineup-cell {
+        display: block;
+        width: 100%;
+        padding: 0.6rem 1.2rem;
+        border: none !important;
+    }
+    .lineup-row {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid var(--jazz-border);
+        border-radius: 6px;
+    }
+    .jazz-btn {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>收費諮詢與常見問題 | HOME DECOR - 設計預約與合約條款指南</title>
+    <meta name="description" content="獲取關於 HOME DECOR 的常見問題解答。包含設計收費標準、家具客製工期、售後保固期限及客退規範。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="decor-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="decor-logo">HOME DECOR</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 decor-nav-menu">
+                <a href="index.html" class="decor-nav-link">首頁</a>
+                <a href="about.html" class="decor-nav-link">設計概念</a>
+                <a href="services.html" class="decor-nav-link">軟裝項目</a>
+                <a href="portfolio.html" class="decor-nav-link">案場畫冊</a>
+                <a href="reviews.html" class="decor-nav-link">屋主故事</a>
+                <a href="faq.html" class="decor-nav-link active">收費諮詢</a>
+                <a href="booking.html" class="decor-nav-link">預約設計</a>
+                <a href="process.html" class="decor-nav-link">導入流程</a>
+                <a href="blog.html" class="decor-nav-link">家居專欄</a>
+                <a href="contact.html" class="decor-nav-link">實體展間</a>
+            </nav>
+            <button class="hamburger-toggle" id="decor-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="decor-overlay" id="decor-overlay"></div>
+    <div class="decor-drawer" id="decor-drawer">
+        <button class="drawer-close-btn btn btn-close" id="decor-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="decor-nav-link">首頁</a>
+        <a href="about.html" class="decor-nav-link">設計概念</a>
+        <a href="services.html" class="decor-nav-link">軟裝項目</a>
+        <a href="portfolio.html" class="decor-nav-link">案場畫冊</a>
+        <a href="reviews.html" class="decor-nav-link text-dark">屋主故事</a>
+        <a href="faq.html" class="decor-nav-link active">收費諮詢</a>
+        <a href="booking.html" class="decor-nav-link">預約設計</a>
+        <a href="process.html" class="decor-nav-link">導入流程</a>
+        <a href="blog.html" class="decor-nav-link">家居專欄</a>
+        <a href="contact.html" class="decor-nav-link">實體展間</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-wood border-bottom" style="border-color: var(--border-gold) !important;">
+            <div class="container py-4">
+                <span class="editorial-issue mb-2 d-inline-block">Consultation FAQ</span>
+                <h1 class="text-dark mt-2">收費標準與設計須知</h1>
+            </div>
+        </section>
+
+        <!-- FAQs -->
+        <section class="py-5">
+            <div class="container" style="max-width: 800px;">
+                <div class="decor-faq-item">
+                    <div class="decor-faq-question">
+                        <span>軟裝規劃費如何計算？是否包含家具代購費？</span>
+                        <i class="bi bi-chevron-down text-dark"></i>
+                    </div>
+                    <div class="decor-faq-answer">
+                        <p>我們的軟裝規劃費以坪數計收（一般新成屋為 NT$ 1,500 / 坪）。此費用僅包含色彩計畫、平面擺設提案與採購清單清單，不含家具、家飾本身的代購採購費用。</p>
+                    </div>
+                </div>
+
+                <div class="decor-faq-item">
+                    <div class="decor-faq-question">
+                        <span>訂製家具的工期通常需要多久？</span>
+                        <i class="bi bi-chevron-down text-dark"></i>
+                    </div>
+                    <div class="decor-faq-answer">
+                        <p>原創實木訂製家具（如白樺木中島、原木書架）均由台灣在地工匠純手工打磨。在確認設計草圖並支付訂金後，工期一般需要 30 至 45 個工作天。</p>
+                    </div>
+                </div>
+
+                <div class="decor-faq-item">
+                    <div class="decor-faq-question">
+                        <span>提供住宅保固與售後服務嗎？</span>
+                        <i class="bi bi-chevron-down text-dark"></i>
+                    </div>
+                    <div class="decor-faq-answer">
+                        <p>有的。凡由本公司配置並採購之家具單品，均享有自交付日起算一年的非人為結構保固服務；硬裝施工部分，我們提供兩年的結構安全防漏水保固。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-white border-top" style="border-color: var(--border-thin) !important;">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="decor-logo">HOME DECOR</div>
+                    <p class="text-muted small mt-2">斯堪地那維亞生活美學與軟裝展示平台。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="mb-3">展間地址與預約</h5>
+                    <p class="text-muted small mb-1">台北市松山區民生東路三段 101 號</p>
+                    <p class="text-muted small">客服電話：02-8765-4321</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="mb-3">官方社群</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5 mb-2">
+                        <a href="#" class="text-dark opacity-75"><i class="bi bi-instagram"></i></a>
+                    </div>
+                    <p class="text-muted small">&copy; 2026 HOME DECOR. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

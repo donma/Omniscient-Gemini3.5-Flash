@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>體驗項目 | 禾光農場 Golden Ray Farm</title>
+  <meta name="description" content="瀏覽禾光農場的核心體驗項目，包含每週有機蔬菜箱訂閱、親子柴燒窯烤披薩、當季草莓與番茄採摘體驗，透明定價。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Services Layout */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .service-item-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: var(--transition);
+    }
+
+    .service-item-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+
+    .service-media-placeholder {
+      height: 220px;
+      background: linear-gradient(135deg, #388e3c 0%, #ffc107 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 24px;
+      position: relative;
+    }
+
+    .service-media-placeholder i {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .service-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--accent-color);
+      color: #1b321e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .service-detail-info {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .service-detail-info h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .service-excerpt {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 25px;
+      flex-grow: 1;
+    }
+
+    .service-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .meta-tag {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .service-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .service-price-tag {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GOLDEN RAY</span>
+          <span class="logo-sub">禾光農場</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html" class="active">體驗項目</a></li>
+        <li><a href="portfolio.html">四季圖鑑</a></li>
+        <li><a href="process.html">配送故事</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">線上預約</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">FARM EXPERIENCES</span>
+      <h1 class="hero-title">親近大自然的<span>四季農學項目</span></h1>
+      <p class="hero-description">我們提供透明無隱藏定價的採果體驗與蔬菜箱訂閱，陪伴您共同探索低碳綠色的永續生活。</p>
+    </div>
+  </section>
+
+  <!-- Service List Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-item-card">
+          <div class="service-media-placeholder">
+            <span class="service-badge">每週配送</span>
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span>Organic Box</span>
+          </div>
+          <div class="service-detail-info">
+            <h3>旬味有機蔬菜箱訂閱方案</h3>
+            <p class="service-excerpt">每週四上午冷鏈直達您家。嚴選 8-10 種當季熟成有機葉菜與瓜果，隨箱附贈產地小農手作食譜與出貨溯源檢驗證明，吃得新鮮又安心。</p>
+            <div class="service-meta-tags">
+              <span class="meta-tag">適合：家庭自煮</span>
+              <span class="meta-tag">每週配送</span>
+              <span class="meta-tag">免運費優惠</span>
+            </div>
+            <div class="service-bottom-bar">
+              <span class="service-price-tag">NT$ 650 <span style="font-size: 12px; font-weight: normal; color: var(--text-secondary);">/ 箱</span></span>
+              <a href="booking.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 12px;">立即訂閱</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-item-card">
+          <div class="service-media-placeholder">
+            <span class="service-badge">季節限定</span>
+            <i class="fa-solid fa-apple-whole"></i>
+            <span>Tomato & Strawberry</span>
+          </div>
+          <div class="service-detail-info">
+            <h3>有機番茄與草莓採摘一日農夫</h3>
+            <p class="service-excerpt">適合親子共玩！進入防蟲網室，聆聽導覽員解說昆蟲共生生態，親手採摘飽滿多汁的桃太郎番茄與無毒草莓，體驗收穫的豐收喜悅。</p>
+            <div class="service-meta-tags">
+              <span class="meta-tag">適合：親子家庭/情侶</span>
+              <span class="meta-tag">含 45分鐘導覽</span>
+              <span class="meta-tag">可全額折抵</span>
+            </div>
+            <div class="service-bottom-bar">
+              <span class="service-price-tag">NT$ 150 <span style="font-size: 12px; font-weight: normal; color: var(--text-secondary);">/ 人</span></span>
+              <a href="service-detail.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 12px;">查看大綱</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-item-card">
+          <div class="service-media-placeholder">
+            <i class="fa-solid fa-pizza-slice"></i>
+            <span>Wood-fire Pizza</span>
+          </div>
+          <div class="service-detail-info">
+            <h3>親子柴燒土窯披薩手作 DIY</h3>
+            <p class="service-excerpt">利用農場採收的當季有機羅勒、番茄與小黃瓜，親手揉製麵團、鋪設新鮮食材。現場使用老荔枝木進行土窯柴燒，七分鐘烤出酥脆香氣披薩！</p>
+            <div class="service-meta-tags">
+              <span class="meta-tag">適合：國小親子</span>
+              <span class="meta-tag">時長 2小時</span>
+              <span class="meta-tag">提供完整食材</span>
+            </div>
+            <div class="service-bottom-bar">
+              <span class="service-price-tag">NT$ 450 <span style="font-size: 12px; font-weight: normal; color: var(--text-secondary);">/ 組</span></span>
+              <a href="booking.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 12px;">線上預約</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-item-card">
+          <div class="service-media-placeholder">
+            <i class="fa-solid fa-seedling"></i>
+            <span>Soil Ecology</span>
+          </div>
+          <div class="service-detail-info">
+            <h3>落葉堆肥與無毒盆栽種植課</h3>
+            <p style="margin-bottom: 20px;">學習真正的土地科學！解密腐殖土微生物作用、自製家庭廚餘堆肥技巧，並親手組裝一盆帶回家的無毒薄荷/迷迭香香草小盆栽。</p>
+            <div class="service-meta-tags">
+              <span class="meta-tag">適合：綠植愛好者</span>
+              <span class="meta-tag">贈送有機盆栽</span>
+              <span class="meta-tag">專業園藝師授課</span>
+            </div>
+            <div class="service-bottom-bar">
+              <span class="service-price-tag">NT$ 350 <span style="font-size: 12px; font-weight: normal; color: var(--text-secondary);">/ 人</span></span>
+              <a href="booking.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 12px;">線上預約</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GOLDEN RAY</div>
+          <div class="logo-sub">禾光農場</div>
+          <p>以質樸大地色調與長卷軸土地故事為基礎，倡導「地產地消、自然農法」，為台北家庭提供最安心新鮮的有機生鮮配送與親子食農教育。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">四季圖鑑</a></li>
+            <li><a href="process.html">配送故事</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>農場資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區臥龍街 188 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2732-5566</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@goldenrayfarm.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Ray Farm. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">田園小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與蔬菜箱訂閱說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到禾光農場！我是您的線上田園小管家。今天想了解關於「旬味有機蔬菜箱定價」、「本季草莓番茄採摘」還是「週末親子手作DIY體驗時間」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

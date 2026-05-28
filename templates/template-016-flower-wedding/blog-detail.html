@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章詳情 | 花樣約定婚禮花藝 Flora Promise</title>
+  <meta name="description" content="深入探索花樣約定的婚禮花藝專業文章，啟迪您的會場佈置靈魂。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Blog detail custom styles */
+    .blog-detail-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+    .article-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 50px;
+      box-shadow: var(--shadow-sm);
+    }
+    .article-header {
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 24px;
+      margin-bottom: 30px;
+    }
+    .article-title {
+      font-size: 32px;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .article-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .article-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .article-visual-placeholder {
+      height: 350px;
+      background: linear-gradient(135deg, #e8dacf 0%, #d49b99 100%);
+      border-radius: var(--border-radius);
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+    }
+    .article-visual-placeholder i {
+      font-size: 100px;
+      color: white;
+      opacity: 0.9;
+    }
+    .article-body p {
+      font-size: 16px;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      line-height: 1.8;
+      text-align: justify;
+    }
+    .article-body h3 {
+      font-size: 22px;
+      margin: 36px 0 16px 0;
+      color: var(--primary-color);
+    }
+    .article-quote {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-style: italic;
+      color: var(--primary-color);
+      border-left: 2px solid var(--accent-color);
+      padding-left: 24px;
+      margin: 36px 0;
+      line-height: 1.6;
+    }
+    
+    /* Sidebar Widgets */
+    .sidebar-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .widget-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+    .recommend-posts-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .recommend-post-item a {
+      display: block;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .recommend-post-item a:hover {
+      color: var(--accent-color);
+    }
+    .recommend-post-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .form-control {
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-family: var(--font-body);
+      font-size: 13px;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .blog-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .article-card {
+        padding: 30px 20px;
+      }
+      .article-title {
+        font-size: 26px;
+      }
+      .article-visual-placeholder {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">FLORA PROMISE</span>
+          <span class="logo-sub">Wedding Flowers</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌精神</a></li>
+        <li><a href="services.html">服務方案</a></li>
+        <li><a href="portfolio.html">主題相簿</a></li>
+        <li><a href="process.html">籌備流程</a></li>
+        <li><a href="reviews.html">幸福見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">JOURNAL READING</span>
+      <h1 class="hero-title" id="page-banner-title">閱讀花藝靈感日誌</h1>
+      <p class="hero-description">品讀花藝美學，為您的婚禮企劃鋪墊唯美靈感。</p>
+    </div>
+  </section>
+
+  <!-- Blog Detail Content -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="blog-detail-layout">
+        <!-- Main Article Side -->
+        <article class="article-card">
+          <div class="article-header">
+            <h2 class="article-title" id="post-title">載入中...</h2>
+            <div class="article-meta">
+              <span id="post-date"><i class="fa-solid fa-calendar"></i> -</span>
+              <span id="post-author"><i class="fa-solid fa-user"></i> -</span>
+              <span id="post-tag"><i class="fa-solid fa-tag"></i> -</span>
+            </div>
+          </div>
+
+          <div class="article-visual-placeholder" id="post-visual-box">
+            <i class="fa-solid fa-tree" id="post-icon"></i>
+          </div>
+
+          <div class="article-body" id="post-body">
+            <p>正在載入日誌文章內容，請稍候...</p>
+          </div>
+          
+          <div style="border-top: 1px dashed var(--border-color); padding-top: 30px; margin-top: 40px; display: flex; justify-content: space-between;">
+            <a href="blog.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> 返回日誌列表</a>
+            <a href="booking.html" class="btn btn-primary">立即預約諮詢</a>
+          </div>
+        </article>
+
+        <!-- Sidebar Side -->
+        <div>
+          <!-- Recommend Widget -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">推薦閱讀</h3>
+            <ul class="recommend-posts-list">
+              <li class="recommend-post-item">
+                <a href="blog-detail.html?post=outdoor-forest">戶外森林系美式婚禮：如何挑選抗風與耐熱的完美花卉</a>
+                <span class="recommend-post-date">2026-05-24</span>
+              </li>
+              <li class="recommend-post-item">
+                <a href="blog-detail.html?post=bouquet-care">新娘捧花保鮮四大秘訣，讓幸福綻放至深夜</a>
+                <span class="recommend-post-date">2026-05-18</span>
+              </li>
+              <li class="recommend-post-item">
+                <a href="blog-detail.html?post=holland-auction">直擊荷蘭皇家拍買會，追尋罕見香檳金玫瑰</a>
+                <span class="recommend-post-date">2026-05-12</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Newsletter Widget -->
+          <div class="sidebar-widget" style="background-color: var(--bg-darker);">
+            <h3 class="widget-title">訂閱靈感通訊</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">定期為您發送最新婚禮色彩靈感企劃、罕見進口花卉引進消息與專屬門市福利。</p>
+            <form id="newsletter-form">
+              <div class="form-group">
+                <input type="email" id="news-email" class="form-control" placeholder="輸入您的電子信箱..." required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 13px; padding: 10px 0;">立即訂閱 Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FLORA PROMISE</div>
+          <div class="logo-sub">Wedding Flowers</div>
+          <p>高端客製化婚禮花藝會場設計，為每對新人締造夢想中的婚宴舞台，留下永恆的雋永瞬間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌精神</a></li>
+            <li><a href="services.html">服務方案</a></li>
+            <li><a href="portfolio.html">主題相簿</a></li>
+            <li><a href="process.html">籌備流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>顧客服務</h3>
+          <ul>
+            <li><a href="reviews.html">幸福見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>展間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary-color); margin-right: 8px;"></i> 台北市信義區忠孝東路五段 280 號 3 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--primary-color); margin-right: 8px;"></i> 02-2766-5588</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary-color); margin-right: 8px;"></i> info@florapromise.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flora Promise. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">花藝秘書 Flora Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        您好，我是花樣約定的線上花藝小秘書。很高興為您服務！請問您今天想了解「諮詢預約流程」、「低消預算」還是「婚禮設計風格」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Blog database
+      const blogData = {
+        'outdoor-forest': {
+          title: '戶外森林系美式婚禮：如何挑選抗風與耐熱的完美花卉',
+          date: '2026-05-24',
+          author: 'Emily Lin',
+          tag: '戶外美學',
+          icon: 'fa-tree',
+          bg: 'linear-gradient(135deg, #e8dacf 0%, #d49b99 100%)',
+          body: `
+            <p>隨著美式草地婚禮與溫室野宴在台北新人們之間掀起狂潮，陽明山的山谷微風、淡水落日海景，都成了神聖盟誓的最美布景。然而，對於鮮花而言，戶外的高溫曝曬、強風吹襲，卻是花瓣枯萎、葉片乾癟的致命殺手。作為花樣約定的創意總監，Emily將在本文為您揭秘，如何兼顧「野生美感」與「強大耐候力」的花卉選擇學。</p>
+            <h3>尤加利葉與大葉常春藤的堅韌骨架</h3>
+            <p>戶外花藝的穩固性首先來自綠葉。比起嬌嫩的常春藤，我們極力推薦「尤加利葉（Eucalyptus）」作為綠意垂吊的骨架。尤加利葉片帶有一層天然的蠟質保護層，水分蒸發極慢，即使在烈日下曝曬 5 小時，依然能保持挺拔的青綠姿態，且其散發的微量精油能起到天然的驅蚊效果，非常適合森林草地婚宴。</p>
+            <div class="article-quote">
+              「大自然是最好的設計師。選擇與自然環境共生的耐候花材，能讓會場的美感更加和諧且持久。」
+            </div>
+            <h3>抗曬主角：肯亞大玫瑰與進口紅掌</h3>
+            <p>在花卉選擇上，許多人鍾愛的繡球花其實是極度缺水的敏感品種，若無水源直供，在戶外僅能撐 2 小時。我們推薦改用「肯亞空運大玫瑰」。肯亞玫瑰在非洲高原陽光下成長，花苞飽滿、花瓣厚實，對烈日曝曬的耐受度極佳。此外，「紅掌（Anthurium）」具有蠟質表面，近乎零蒸散，更是當代極簡 Modern Chic 風格的戶外防風首選。</p>
+            <h3>蒲公英與乾燥芒草的波希米亞點綴</h3>
+            <p>為了營造出靈動搖曳的「微風吹拂感」，我們常用低溫脫水處理過的「乾燥芒草」與特製防風定型噴霧處理的「蒲公英」。這類素材本身已無水分流失顧慮，在高風速的淡水海邊或山谷風口，能隨著風起而優雅擺動，勾勒出美式隨性自然、歷久彌新的浪漫大片視覺。</p>
+          `
+        },
+        'bouquet-care': {
+          title: '新娘捧花保鮮四大秘訣，讓幸福綻放至深夜',
+          date: '2026-05-18',
+          author: 'Emily Lin',
+          tag: '新娘捧花常識',
+          icon: 'fa-leaf',
+          bg: 'linear-gradient(135deg, #fbf5ee 0%, #fffbf7 100%)',
+          body: `
+            <p>捧花是新娘踏上紅毯時最親密的裝飾。它承載著未來的期盼，更在丟捧花儀式中傳遞著幸福的延續。然而，從清晨迎娶、車隊奔波、下午戶外證婚到晚宴的二進，手捧花往往經歷了整整 12 小時的「無水求生」。以下是我們理花師總結的四大捧花保鮮秘笈，確保花苞在深夜送出時依然水潤飽滿。</p>
+            <h3>秘笈一：45度切口與深水斜剪</h3>
+            <p>在婚禮前一天收到捧花時，如果沒有立刻使用，請將包裝紙下部的真絲綁帶解開，露出花莖末端。使用鋒利的花剪在溫水中以 45 度角斜剪 1 公分。這能迅速排除花莖內的氣泡阻礙，擴大吸水面積。隨後將其插入裝有純淨水的花瓶中，水深需淹沒花莖的 1/3。</p>
+            <div class="article-quote">
+              「花朵是有生命的。在儀式前的空檔，給予她充足的吸水休養，她就會在紅毯上以最挺拔的姿態回饋你。」
+            </div>
+            <h3>秘笈二：避免陽光直射與避開水果</h3>
+            <p>新娘房通常燈光溫馨，但請切記將捧花放置在涼爽、背陰的角落，絕對不能放在空調風口直吹。此外，新娘房若有準備水果盤（特別是蘋果、香蕉），請務必將捧花遠離水果。因為成熟水果釋放的乙烯氣體是加速鮮花老化、萎謝的隱形殺手。</p>
+            <h3>秘笈三：冰鎮噴霧保濕</h3>
+            <p>我們在遞送每束捧花時，都會附贈一瓶我們特製的「花卉細胞保鮮微噴霧」。在儀式開始前 15 分鐘，於距離花苞 30 公分處，均勻噴灑一層極細霧氣。這能迅速在花瓣表面形成一層鎖水薄膜，抵抗乾燥的冷氣房或戶外的烈日高溫。</p>
+          `
+        },
+        'holland-auction': {
+          title: '直擊荷蘭皇家拍買會，追尋罕見香檳金玫瑰',
+          date: '2026-05-12',
+          author: '採購 Wendy',
+          tag: '進口花材履歷',
+          icon: 'fa-globe',
+          bg: 'linear-gradient(135deg, #e8dacf 0%, #d49b99 100%)',
+          body: `
+            <p>為了給我們的新人們呈獻最獨特、最純粹的婚宴色彩，花樣約定的採購團隊在今年初春，特地飛往精品花卉的宇宙核心——荷蘭阿斯米爾（Aalsmeer）皇家花卉交易所。這裡每天處理超過兩千萬朵鮮花，是全球花藝設計潮流的發源地。</p>
+            <h3>皇家拍賣鐘下的分秒必爭</h3>
+            <p>清晨 5 點的拍賣大廳燈火通明，巨大的倒數時鐘（Dutch Auction Clock）在牆上閃爍。與普通拍賣相反，這裡採用減價拍賣法，價格隨著時間流逝而下跌，買家必須在價格跌至心儀區間與被對手搶購之間，做出毫秒級的抉擇。我們的目標非常明確——鎖定今年春季最新培育成功、色澤純淨如絲綢的限量「皇家香檳金玫瑰 (Royal Toffee Rose)」。</p>
+            <div class="article-quote">
+              「追尋頂級花材的過程，本身就是一場對美學邊界的執著探尋。這份驚艷，值得我們跨越半個地球。」
+            </div>
+            <h3>低溫冷鏈與極致保鮮直達信義區</h3>
+            <p>成功競拍後，這批珍貴的香檳玫瑰立即進入特製的 4°C 低溫休眠貨箱，在 24 小時內通過空運直飛桃園機場。抵達我們信義區工作室後，理花師隨即用進口營養液進行「喚醒水療」，讓乾癟的花苞在溫水中緩慢甦醒，釋放出飽滿的淡香檳金色澤，這正是我們 Classic White 奢華包套中，最令人屏息的靈魂色彩。</p>
+          `
+        }
+      };
+
+      // Get parameters
+      const params = new URLSearchParams(window.location.search);
+      const postKey = params.get('post') || 'outdoor-forest';
+
+      const data = blogData[postKey] || blogData['outdoor-forest'];
+
+      // Render
+      document.getElementById('page-banner-title').textContent = data.title;
+      document.getElementById('post-title').textContent = data.title;
+      document.getElementById('post-date').innerHTML = `<i class="fa-solid fa-calendar"></i> ${data.date}`;
+      document.getElementById('post-author').innerHTML = `<i class="fa-solid fa-user"></i> ${data.author}`;
+      document.getElementById('post-tag').innerHTML = `<i class="fa-solid fa-tag"></i> ${data.tag}`;
+      document.getElementById('post-body').innerHTML = data.body;
+      
+      // Icon and bg
+      document.getElementById('post-icon').className = `fa-solid ${data.icon}`;
+      const visualBox = document.getElementById('post-visual-box');
+      visualBox.style.background = data.bg;
+
+      // Form submit handler
+      const form = document.getElementById('newsletter-form');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (typeof showToast === 'function') {
+            showToast("感謝您的訂閱！我們將會定期發送最新婚禮色彩靈感企劃與專屬門市福利。");
+          }
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

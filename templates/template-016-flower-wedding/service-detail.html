@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方案詳情 | 花樣約定婚禮花藝 Flora Promise</title>
+  <meta name="description" content="深入了解花樣約定各項婚禮主題設計風格與佈置方案包套細節，陪伴您踏實規劃大喜之日。">
+  <link class="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Detail page layout styling */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      margin-top: 40px;
+    }
+    .detail-visual {
+      background: linear-gradient(135deg, #e8dacf 0%, #d49b99 100%);
+      border-radius: var(--border-radius);
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-visual i {
+      font-size: 120px;
+      color: white;
+      opacity: 0.9;
+    }
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .detail-header {
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    .detail-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .detail-name {
+      font-size: 34px;
+    }
+    .detail-price-badge {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+    .detail-desc-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+    .spec-block {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+    .spec-block h4 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: var(--primary-color);
+    }
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .spec-list li {
+      font-size: 14px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .spec-list li i {
+      color: var(--accent-color);
+    }
+
+    @media (max-width: 768px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .detail-visual {
+        min-height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">FLORA PROMISE</span>
+          <span class="logo-sub">Wedding Flowers</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌精神</a></li>
+        <li><a href="services.html">服務方案</a></li>
+        <li><a href="portfolio.html">主題相簿</a></li>
+        <li><a href="process.html">籌備流程</a></li>
+        <li><a href="reviews.html">幸福見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">DETAIL SPECIFICATION</span>
+      <h1 class="hero-title" id="page-banner-title">方案細節說明</h1>
+      <p class="hero-description">讓大喜之日的每一片花瓣，皆承載著完美與精準。</p>
+    </div>
+  </section>
+
+  <!-- Detail Content Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="detail-grid">
+        <!-- Visual Side -->
+        <div class="detail-visual" id="item-visual-box">
+          <i class="fa-solid fa-gem" id="item-icon"></i>
+        </div>
+
+        <!-- Info Side -->
+        <div class="detail-info">
+          <div>
+            <div class="detail-header">
+              <div class="detail-name-row">
+                <h2 class="detail-name" id="item-title">載入中...</h2>
+                <span class="detail-price-badge" id="item-price">...</span>
+              </div>
+              <div id="item-tags-container"></div>
+            </div>
+
+            <p class="detail-desc-text" id="item-description">正在載入詳細的佈置內容與精選花材說明，請稍候...</p>
+
+            <div class="spec-block">
+              <h4>包含品項與服務規範</h4>
+              <ul class="spec-list" id="item-spec-list">
+                <li><i class="fa-solid fa-check"></i> 專人設計與現場執行</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap;">
+            <a href="services.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> 返回方案列表</a>
+            <a href="booking.html" class="btn btn-primary">立即預約諮詢</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FLORA PROMISE</div>
+          <div class="logo-sub">Wedding Flowers</div>
+          <p>高端客製化婚禮花藝會場設計，為每對新人締造夢想中的婚宴舞台，留下永恆的雋永瞬間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌精神</a></li>
+            <li><a href="services.html">服務方案</a></li>
+            <li><a href="portfolio.html">主題相簿</a></li>
+            <li><a href="process.html">籌備流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>顧客服務</h3>
+          <ul>
+            <li><a href="reviews.html">幸福見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>展間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary-color); margin-right: 8px;"></i> 台北市信義區忠孝東路五段 280 號 3 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--primary-color); margin-right: 8px;"></i> 02-2766-5588</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary-color); margin-right: 8px;"></i> info@florapromise.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flora Promise. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">花藝秘書 Flora Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        您好，我是花樣約定的線上花藝小秘書。很高興為您服務！請問您今天想了解「諮詢預約流程」、「低消預算」還是「婚禮設計風格」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Database for styles and packages details
+      const detailData = {
+        // Styles
+        'classic-white': {
+          title: 'Classic White 經典奢華',
+          price: '客製估價',
+          icon: 'fa-gem',
+          bg: 'linear-gradient(135deg, #fbf5ee 0%, #e8dacf 100%)',
+          desc: '這是永恆不變的貴族經典。以大面積的純白玫瑰、白桔梗、滿天星與尤加利葉為視覺主體，點綴高質感的香檳金鐵藝拱門、水晶吊燈裝飾與落地蠟燭。完美契合五星級飯店挑高無梁柱宴會廳，在點點燭光下折射出無與倫比的高貴質感。',
+          tags: ['室內宴會', '奢華宏偉', '進口白玫瑰'],
+          specs: [
+            '主拍照背板 (3.6m × 2.4m) + 香檳金立體雕花鐵架',
+            '舞台主視覺花藝吊托懸掛架設',
+            '進口白玫瑰與白洋桔梗當天鮮花直運',
+            '包含高級金屬質感花器與落地燭台道具租借'
+          ]
+        },
+        'boho-garden': {
+          title: 'Boho Garden 戶外自然',
+          price: '客製估價',
+          icon: 'fa-sun',
+          bg: 'linear-gradient(135deg, #fbf5ee 0%, #d49b99 100%)',
+          desc: '專為熱愛大地與自由的新人打造。打破傳統的對稱架構，採用蓬鬆的蒲公英、野生芒草、進口尤加利與暖橘、藕粉色系花材。佈置上多使用原木年輪、編織地毯與大地色遮陽帳，將加州陽光下的波希米亞草地音樂節氛圍，完美搬移至您的婚禮現場。',
+          tags: ['戶外草地', '自然野趣', '不規則流線'],
+          specs: [
+            '大地色系麻繩木架拱門背板佈置',
+            '野生芒草與粉橘色非洲菊結構點綴',
+            '美式戶外木質迎賓牌花藝架設',
+            '波希米亞風編織地毯與木紋道具租借'
+          ]
+        },
+        'modern-chic': {
+          title: 'Modern Chic 當代極簡',
+          price: '客製估價',
+          icon: 'fa-compass-drafting',
+          bg: 'linear-gradient(135deg, #e8dacf 0%, #c5a880 100%)',
+          desc: '適合追求獨立個性與藝術美感的都市新人。以極具張力的幾何線條鋼架、鐵鏽紅色澤木板為背景，主花材選用大片龜背竹、深大紅紅掌與尤加利葉。色彩高飽和度且對比強烈，在極簡的留白空間中勾勒出具有強烈視覺震撼的時尚大片質感。',
+          tags: ['都會極簡', '現代時尚', '強烈幾何'],
+          specs: [
+            '極簡黑色/銀色鋼製幾何背景背板',
+            '特選大紅色紅掌與高彩度尤加利葉佈置',
+            '當代藝術感極簡花器擺設',
+            '包含走道幾何線條花架擺設'
+          ]
+        },
+        // Packages
+        'ritual': {
+          title: '精緻捧花儀式組',
+          price: 'NT$ 9,800 起',
+          icon: 'fa-star',
+          bg: 'linear-gradient(135deg, #fbf5ee 0%, #e8dacf 100%)',
+          desc: '此方案專為簡約精緻的證婚儀式或登記新人們設計。包含由創意總監親自設計揉合的新娘手工捧花，採用當季頂級進口鮮花，綁帶選用純真絲絲帶。附帶新郎精緻胸花與主婚人胸花，並特別設計一款交換戒指的裝飾盆花，麻雀雖小、質感頂天。',
+          tags: ['精緻包套', '手作捧花', '新娘必選'],
+          specs: [
+            '進口真絲絲帶手工精緻捧花 × 1',
+            '新郎與伴郎專屬精緻胸花 × 2',
+            '雙方主婚人高級胸花 × 4',
+            '儀式交換戒指手枕裝飾花 × 1',
+            '專用精美保鮮盒包裝運送'
+          ]
+        },
+        'classic': {
+          title: '唯美宴會經典佈置',
+          price: 'NT$ 88,000 起',
+          icon: 'fa-heart',
+          bg: 'linear-gradient(135deg, #fbf5ee 0%, #d49b99 100%)',
+          desc: '最受台北新人歡迎的經典方案。涵蓋了整個婚禮宴會迎賓區域的完整佈置，包含拍照背板的客製圖樣印製、精細鮮花立體拱門點綴、迎賓相本展示區的層次道具桌花佈置。包含全套燈光照亮美化，大台北地區當日專人架設與徹場清潔，免除您的後顧之憂。',
+          tags: ['迎賓拍照', '高性價比', '全套含燈光'],
+          specs: [
+            '客製設計大拍照背板與鐵藝拱門佈置',
+            '背板 1.8 米半圓立體鮮花藝術造型',
+            '相本展示區精美道具與落地盆花擺設',
+            '大器收禮桌檯面盆花 × 2 組',
+            '包含當天大台北地區清晨架設與深夜撤場'
+          ]
+        },
+        'luxury': {
+          title: '全場花境奢華訂製',
+          price: 'NT$ 180,000 起',
+          icon: 'fa-crown',
+          bg: 'linear-gradient(135deg, #e8dacf 0%, #c5a880 100%)',
+          desc: '專為大型奢華婚宴與極致美感要求的新人們度身定制。打破空間界線，將迎賓拍照區、舞台主視覺區以及賓客席桌花進行整體的連貫性色調規劃。整場婚禮宛如浸潤於漫天鮮花編織的莊園幻境，展現出氣勢非凡、無懈可擊的婚禮美學盛宴。',
+          tags: ['全場包套', '至尊奢華', '全場桌花'],
+          specs: [
+            '拍照背板 + 舞台背板 雙視覺核心奢華佈置',
+            '婚禮走道精緻高立柱鮮花 × 8 組',
+            '宴會主桌大器盆花 × 2 組',
+            '客席特製精緻瓶花佈置 (最高 25 桌)',
+            '新娘訂製捧花及全套胸花 (免費贈送)',
+            '花藝總監親自帶隊，婚宴全程在場巡視修補'
+          ]
+        }
+      };
+
+      // Get parameter
+      const params = new URLSearchParams(window.location.search);
+      const styleKey = params.get('style');
+      const packageKey = params.get('package');
+      const itemKey = styleKey || packageKey || 'classic-white';
+
+      const data = detailData[itemKey] || detailData['classic-white'];
+
+      // Render
+      document.getElementById('page-banner-title').textContent = data.title;
+      document.getElementById('item-title').textContent = data.title;
+      document.getElementById('item-price').textContent = data.price;
+      document.getElementById('item-description').textContent = data.desc;
+      
+      // Icon and bg
+      document.getElementById('item-icon').className = `fa-solid ${data.icon}`;
+      const visualBox = document.getElementById('item-visual-box');
+      visualBox.style.background = data.bg;
+
+      // Render tags
+      const tagsContainer = document.getElementById('item-tags-container');
+      tagsContainer.innerHTML = '';
+      data.tags.forEach(t => {
+        const span = document.createElement('span');
+        span.className = 'btn btn-secondary';
+        span.style.padding = '4px 12px';
+        span.style.fontSize = '10px';
+        span.style.letterSpacing = '1px';
+        span.style.marginRight = '8px';
+        span.style.pointerEvents = 'none';
+        span.textContent = t;
+        tagsContainer.appendChild(span);
+      });
+
+      // Render specs
+      const specList = document.getElementById('item-spec-list');
+      specList.innerHTML = '';
+      data.specs.forEach(s => {
+        const li = document.createElement('li');
+        li.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${s}`;
+        specList.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>

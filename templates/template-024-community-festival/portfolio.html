@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>市集圖鑑 | 草地生活節 Grassland Life Festival</title>
+  <meta name="description" content="瀏覽草地生活節特色文創市集圖鑑！嚴選在地手作、文創工藝、有機小農與特色原風美食攤位。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .filter-btn-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px 0 50px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    
+    .portfolio-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .portfolio-card.hidden {
+      display: none;
+    }
+    
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .portfolio-img-wrap {
+      height: 200px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 44px;
+      position: relative;
+    }
+    
+    .portfolio-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: rgba(46, 37, 32, 0.85);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    
+    .portfolio-info {
+      padding: 25px;
+    }
+    
+    .portfolio-info h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    
+    .portfolio-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    
+    .portfolio-meta {
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    
+    .portfolio-meta span i {
+      color: var(--accent-color);
+      margin-right: 5px;
+    }
+
+    @media (max-width: 992px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Mobile Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GRASSLAND FESTIVAL</span>
+          <span class="logo-sub">草地生活節</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="service-detail.html">手作細節</a></li>
+        <li><a href="portfolio.html" class="active">市集圖鑑</a></li>
+        <li><a href="process.html">籌備幕後</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: var(--text-primary); padding: 8px 20px; font-size: 13px; display: inline-block;">立即報名</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- subpage banner -->
+  <section class="subpage-banner" style="background: radial-gradient(circle at 10% 20%, rgba(56, 142, 60, 0.1) 0%, rgba(230, 74, 25, 0.05) 90%); padding: 80px 0; border-bottom: 1px solid var(--border-color); text-align: center;">
+    <div class="container">
+      <h1>草地市集，<span>攤位全指南</span></h1>
+      <p>嚴選 50 家在地小農、獨立文創與特色風味攤位，讓您吃喝玩樂一次滿足！</p>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section-padding">
+    <div class="container">
+      <!-- Filter Buttons -->
+      <div class="filter-btn-wrap">
+        <button class="filter-btn active" data-filter="all">全部攤位</button>
+        <button class="filter-btn" data-filter="craft">文創工藝</button>
+        <button class="filter-btn" data-filter="food">特色美食</button>
+        <button class="filter-btn" data-filter="agri">在地小農</button>
+      </div>
+      
+      <!-- Portfolio Cards Grid -->
+      <div class="portfolio-grid">
+        <!-- Stall 1 -->
+        <div class="portfolio-card" data-category="craft">
+          <div class="portfolio-img-wrap">
+            <span class="portfolio-tag">文創工藝</span>
+            <i class="fa-solid fa-scissors" style="color: var(--primary-color);"></i>
+          </div>
+          <div class="portfolio-info">
+            <h3>山野草木織：手工籐編籃</h3>
+            <p>傳承新竹尖石鄉耆老的传统竹篾藤條工法，現場展示各類收納提籃與日常家居器皿，帶有竹木清香。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-location-dot"></i> 攤位編號: A-08</span>
+              <span><i class="fa-solid fa-star"></i> 4.9 (42則評價)</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Stall 2 -->
+        <div class="portfolio-card" data-category="food">
+          <div class="portfolio-img-wrap">
+            <span class="portfolio-tag">特色美食</span>
+            <i class="fa-solid fa-bowl-food" style="color: var(--accent-color);"></i>
+          </div>
+          <div class="portfolio-info">
+            <h3>馬告柴燒烤豬肉捲</h3>
+            <p>精選花蓮特產馬告山胡椒，现场炭火烤製五花豬肉，外皮酥脆內裡多汁，香氣獨特，讓人食指大動。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-location-dot"></i> 攤位編號: B-12</span>
+              <span><i class="fa-solid fa-star"></i> 4.8 (89則評價)</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Stall 3 -->
+        <div class="portfolio-card" data-category="agri">
+          <div class="portfolio-img-wrap">
+            <span class="portfolio-tag">在地小農</span>
+            <i class="fa-solid fa-wheat-awn" style="color: var(--secondary-color);"></i>
+          </div>
+          <div class="portfolio-info">
+            <h3>貓空正宗鐵觀音冷泡茶</h3>
+            <p>木柵在地小農直送，遵循傳統炭焙工序，清爽回甘，消暑解膩的首選。另有手作茶粿點心販售。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-location-dot"></i> 攤位編號: C-03</span>
+              <span><i class="fa-solid fa-star"></i> 4.9 (61則評價)</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Stall 4 -->
+        <div class="portfolio-card" data-category="craft">
+          <div class="portfolio-img-wrap">
+            <span class="portfolio-tag">文創工藝</span>
+            <i class="fa-solid fa-fingerprint" style="color: var(--primary-color);"></i>
+          </div>
+          <div class="portfolio-info">
+            <h3>森呼吸：多肉微景觀手作</h3>
+            <p>精選北部野生青苔、石礫及多肉植物，封裝入密封玻璃瓶中。現場提供微縮配件，可現場DIY小布景。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-location-dot"></i> 攤位編號: A-15</span>
+              <span><i class="fa-solid fa-star"></i> 4.7 (35則評價)</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Stall 5 -->
+        <div class="portfolio-card" data-category="food">
+          <div class="portfolio-img-wrap">
+            <span class="portfolio-tag">特色美食</span>
+            <i class="fa-solid fa-cookie-bite" style="color: var(--accent-color);"></i>
+          </div>
+          <div class="portfolio-info">
+            <h3>古法石杵小米麻糬</h3>
+            <p>由部落青年現場以大型石臼和木槌舂打，熱騰騰的小米麻糬裹上現磨花生粉或純百花蜜，軟糯有彈性。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-location-dot"></i> 攤位編號: B-05</span>
+              <span><i class="fa-solid fa-star"></i> 4.9 (110則評價)</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Stall 6 -->
+        <div class="portfolio-card" data-category="agri">
+          <div class="portfolio-img-wrap">
+            <span class="portfolio-tag">在地小農</span>
+            <i class="fa-solid fa-seedling" style="color: var(--secondary-color);"></i>
+          </div>
+          <div class="portfolio-info">
+            <h3>禾光有機生態蜂園</h3>
+            <p>陽明山脈保護區的野生百花蜜、冬蜜與新鮮花粉。現場展示微型蜂箱，讓孩子親密認識小蜜蜂的勞作。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-location-dot"></i> 攤位編號: C-07</span>
+              <span><i class="fa-solid fa-star"></i> 4.8 (28則評價)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GRASSLAND FESTIVAL</div>
+          <div class="logo-sub">草地生活節</div>
+          <p>大安森林公園年度大型社區文創節慶。匯聚在地市集、民俗手作、草地音樂會，致力於傳承在地文化與社區融合。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">市集圖鑑</a></li>
+            <li><a href="process.html">籌備幕後</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員與招商</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大會資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安森林公園中央大草坪</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2735-8899</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@grasslandfestival.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Grassland Life Festival. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">節慶小助手</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與手作課程預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到草地生活節！我是您的線上節慶小助手。今天想了解關於「手作工作坊預約」、「市集攤商招募申請」、「音樂會時程表」還是「大會地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Client-side category filtering
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.portfolio-card');
+      
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          // Remove active class from all
+          filterBtns.forEach(b => b.classList.remove('active'));
+          // Add active class to clicked
+          this.classList.add('active');
+          
+          const filterValue = this.getAttribute('data-filter');
+          
+          cards.forEach(card => {
+            if (filterValue === 'all') {
+              card.classList.remove('hidden');
+            } else {
+              const cardCat = card.getAttribute('data-category');
+              if (cardCat === filterValue) {
+                card.classList.remove('hidden');
+              } else {
+                card.classList.add('hidden');
+              }
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

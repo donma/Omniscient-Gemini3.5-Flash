@@ -1,0 +1,268 @@
+/* Fitness Coach Custom Style Sheet */
+
+:root {
+    --fit-bg: #0d0d0f;
+    --fit-panel: #16161a;
+    --fit-panel-border: rgba(204, 255, 0, 0.15);
+    --fit-primary: #ccff00; /* Neon Lime Green */
+    --fit-text: #f3f4f6;
+    --fit-text-muted: #9ca3af;
+    --font-impact: 'Oswald', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.text-muted {
+    color: var(--fit-text-muted) !important;
+}
+
+body {
+    background-color: var(--fit-bg);
+    color: var(--fit-text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+.font-impact {
+    font-family: var(--font-impact);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Floating Glassmorphic Nav */
+.fit-navbar {
+    background: rgba(13, 13, 15, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+.fit-logo {
+    font-family: var(--font-impact);
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--fit-primary);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+.fit-nav-link {
+    font-family: var(--font-impact);
+    color: var(--fit-text-muted);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+}
+.fit-nav-link:hover, .fit-nav-link.active {
+    color: var(--fit-primary);
+}
+
+.hamburger-toggle {
+    background: none;
+    border: 1px solid var(--fit-primary);
+    color: var(--fit-primary);
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1.4rem;
+}
+.hamburger-toggle:hover {
+    background: rgba(204, 255, 0, 0.1);
+}
+
+/* Mobile Drawer */
+.fit-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.fit-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.fit-drawer {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background: var(--fit-bg);
+    border-left: 2px solid var(--fit-primary);
+    z-index: 1050;
+    transition: right 0.3s ease;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.fit-drawer.open {
+    right: 0;
+}
+.fit-drawer .fit-nav-link {
+    font-size: 1.2rem;
+    padding: 0.6rem 0;
+}
+
+/* Hero Section (Split Dynamic Coach Hero) */
+.fit-hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 80px 0;
+}
+.fit-hero-img-col {
+    position: relative;
+}
+.fit-hero-img-card {
+    border: 4px solid var(--fit-primary);
+    padding: 10px;
+    background: var(--fit-panel);
+}
+
+/* Program Cards */
+.fit-card {
+    background: var(--fit-panel);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+.fit-card:hover {
+    border-color: var(--fit-primary);
+    box-shadow: 0 10px 25px rgba(204, 255, 0, 0.1);
+}
+
+/* Before / After Transformation Layout */
+.transformation-card {
+    background: var(--fit-panel);
+    border: 1px solid var(--fit-panel-border);
+    padding: 1rem;
+    border-radius: 6px;
+}
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: relative;
+}
+.comparison-label {
+    position: absolute;
+    bottom: 10px;
+    background: var(--fit-primary);
+    color: #000;
+    font-family: var(--font-impact);
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    font-weight: bold;
+}
+.comparison-label.before {
+    left: 10px;
+    background: #e11d48;
+    color: #fff;
+}
+.comparison-label.after {
+    right: 10px;
+}
+
+/* Buttons */
+.fit-btn {
+    font-family: var(--font-impact);
+    letter-spacing: 1px;
+    padding: 0.8rem 2.2rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    text-align: center;
+}
+.fit-btn-neon {
+    background: var(--fit-primary);
+    color: #000;
+    border: 2px solid var(--fit-primary);
+}
+.fit-btn-neon:hover {
+    background: transparent;
+    color: var(--fit-primary);
+}
+.fit-btn-outline {
+    background: transparent;
+    color: var(--fit-primary);
+    border: 2px solid var(--fit-primary);
+}
+.fit-btn-outline:hover {
+    background: var(--fit-primary);
+    color: #000;
+}
+
+/* Forms */
+.fit-input {
+    background: #1c1c22 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+}
+.fit-input:focus {
+    background: #24242b !important;
+    border-color: var(--fit-primary) !important;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.2);
+    color: #ffffff !important;
+    outline: none;
+}
+.fit-input option {
+    background-color: #1c1c22 !important;
+    color: #ffffff !important;
+}
+.form-label {
+    color: #ffffff !important;
+}
+::placeholder {
+    color: #888888 !important;
+}
+
+/* Accordion */
+.fit-accordion-question {
+    cursor: pointer;
+    background: var(--fit-panel);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    padding: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.fit-accordion-question:hover {
+    border-color: var(--fit-primary);
+    color: var(--fit-primary);
+}
+.fit-accordion-answer {
+    padding: 1.2rem;
+    background: rgba(22, 22, 26, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: none;
+    display: none;
+}
+
+/* Breadcrumb */
+.fit-breadcrumb {
+    font-family: var(--font-impact);
+    font-size: 0.85rem;
+    color: var(--fit-text-muted);
+    margin-bottom: 2rem;
+}
+.fit-breadcrumb a {
+    color: var(--fit-primary);
+    text-decoration: none;
+}
+.fit-breadcrumb span {
+    color: var(--fit-text-muted);
+}

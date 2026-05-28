@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>門診項目 | 溫馨家庭診所</title>
+    <meta name="description" content="溫馨家庭診所門診項目一覽：家庭醫學、兒科、婦女健康、慢性病管理、預防接種、健康檢查、老年醫學、旅遊醫學。">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <header class="clinic-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="clinic-logo"><i class="bi bi-heart-pulse-fill me-2" style="color:var(--clinic-secondary);"></i>溫馨<span>家庭診所</span></a>
+            <nav class="d-none d-lg-flex align-items-center gap-1">
+                <a href="index.html" class="clinic-nav-link">首頁</a>
+                <a href="about.html" class="clinic-nav-link">關於診所</a>
+                <a href="services.html" class="clinic-nav-link active">門診項目</a>
+                <a href="portfolio.html" class="clinic-nav-link">醫師團隊</a>
+                <a href="reviews.html" class="clinic-nav-link">病患回饋</a>
+                <a href="faq.html" class="clinic-nav-link">常見問題</a>
+                <a href="booking.html" class="clinic-nav-link">線上掛號</a>
+                <a href="process.html" class="clinic-nav-link">看診流程</a>
+                <a href="blog.html" class="clinic-nav-link">健康知識</a>
+                <a href="contact.html" class="clinic-nav-link">聯絡我們</a>
+                <a href="booking.html" class="clinic-btn clinic-btn-accent ms-3" style="padding:0.5rem 1.2rem; font-size:0.8rem;">立即掛號</a>
+            </nav>
+            <button class="clinic-hamburger d-lg-none" id="clinic-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+    <div class="clinic-overlay" id="clinic-overlay"></div>
+    <div class="clinic-drawer" id="clinic-drawer">
+        <button class="btn-close ms-auto mb-2" id="clinic-drawer-close"></button>
+        <a href="index.html" class="clinic-nav-link">首頁</a>
+        <a href="about.html" class="clinic-nav-link">關於診所</a>
+        <a href="services.html" class="clinic-nav-link active">門診項目</a>
+        <a href="portfolio.html" class="clinic-nav-link">醫師團隊</a>
+        <a href="reviews.html" class="clinic-nav-link">病患回饋</a>
+        <a href="faq.html" class="clinic-nav-link">常見問題</a>
+        <a href="booking.html" class="clinic-nav-link">線上掛號</a>
+        <a href="process.html" class="clinic-nav-link">看診流程</a>
+        <a href="blog.html" class="clinic-nav-link">健康知識</a>
+        <a href="contact.html" class="clinic-nav-link">聯絡我們</a>
+    </div>
+
+    <main>
+        <!-- Hero Banner -->
+        <section class="clinic-bg-light py-5" style="border-bottom:2px solid var(--clinic-border); min-height:36vh; display:flex; align-items:center;">
+            <div class="container">
+                <div class="clinic-breadcrumb"><a href="index.html">首頁</a> / 門診項目</div>
+                <span class="clinic-label">// Our Medical Services</span>
+                <h1 class="clinic-serif fw-bold" style="font-size:2.4rem; color:var(--clinic-text);">全齡整合門診項目</h1>
+                <p style="color:var(--clinic-text-muted); max-width:540px; margin-top:0.75rem;">從嬰兒出生到銀髮族的長期照護，溫馨診所涵蓋家庭生命週期中每個階段的醫療需求。</p>
+            </div>
+        </section>
+
+        <!-- Services Grid - Primary -->
+        <section class="py-5" style="background:#fff;">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="clinic-label">// 主要門診 Core Services</span>
+                    <h2 class="clinic-serif fw-bold" style="font-size:1.8rem; color:var(--clinic-text);">核心診療項目</h2>
+                </div>
+                <div class="row g-4">
+                    <!-- 家庭醫學 -->
+                    <div class="col-lg-6">
+                        <div class="clinic-card d-flex gap-4 h-100">
+                            <div class="clinic-icon-badge flex-shrink-0" style="background:#eaf4fb; width:64px; height:64px;">
+                                <i class="bi bi-people-fill fs-3" style="color:var(--clinic-primary);"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size:1.15rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.5rem;">家庭醫學科</h3>
+                                <p style="color:var(--clinic-text-muted); font-size:0.88rem; line-height:1.7; margin-bottom:0.75rem;">以家庭為單位提供持續性、整合性的初級醫療照護。不論急性感染、慢性病追蹤或健康諮詢，家庭醫師是您最重要的第一線夥伴。</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="specialty-tag">慢性病管理</span>
+                                    <span class="specialty-tag">健康風險評估</span>
+                                    <span class="specialty-tag">急性感染</span>
+                                    <span class="specialty-tag">轉診協調</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 兒科 -->
+                    <div class="col-lg-6">
+                        <div class="clinic-card d-flex gap-4 h-100">
+                            <div class="clinic-icon-badge flex-shrink-0" style="background:#e8f9f6; width:64px; height:64px;">
+                                <i class="bi bi-emoji-smile-fill fs-3" style="color:var(--clinic-secondary);"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size:1.15rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.5rem;">兒科門診</h3>
+                                <p style="color:var(--clinic-text-muted); font-size:0.88rem; line-height:1.7; margin-bottom:0.75rem;">由兒科專科醫師提供嬰幼兒與青少年的全方位照護，包含生長發育評估、新生兒健康訪視、預防接種計畫及兒童常見疾病診治。</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="specialty-tag">新生兒照護</span>
+                                    <span class="specialty-tag">生長發育評估</span>
+                                    <span class="specialty-tag">兒童預防接種</span>
+                                    <span class="specialty-tag">過敏氣喘</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 婦女健康 -->
+                    <div class="col-lg-6">
+                        <div class="clinic-card d-flex gap-4 h-100">
+                            <div class="clinic-icon-badge flex-shrink-0" style="background:#fff4ec; width:64px; height:64px;">
+                                <i class="bi bi-heart-fill fs-3" style="color:var(--clinic-accent);"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size:1.15rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.5rem;">婦女健康門診</h3>
+                                <p style="color:var(--clinic-text-muted); font-size:0.88rem; line-height:1.7; margin-bottom:0.75rem;">專為女性各生命階段的健康需求設計：青春期到更年期的賀爾蒙變化追蹤、婦癌篩檢、骨質疏鬆預防及更年期症狀管理。</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="specialty-tag">子宮頸抹片</span>
+                                    <span class="specialty-tag">乳房攝影諮詢</span>
+                                    <span class="specialty-tag">更年期照護</span>
+                                    <span class="specialty-tag">骨質密度評估</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 慢性病 -->
+                    <div class="col-lg-6">
+                        <div class="clinic-card d-flex gap-4 h-100">
+                            <div class="clinic-icon-badge flex-shrink-0" style="background:#eaf4fb; width:64px; height:64px;">
+                                <i class="bi bi-activity fs-3" style="color:var(--clinic-primary);"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size:1.15rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.5rem;">慢性病整合管理</h3>
+                                <p style="color:var(--clinic-text-muted); font-size:0.88rem; line-height:1.7; margin-bottom:0.75rem;">以系統化方法長期追蹤高血壓、糖尿病、高血脂及代謝症候群，結合用藥管理、生活型態調整與定期監測，有效降低心血管風險。</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="specialty-tag">高血壓</span>
+                                    <span class="specialty-tag">糖尿病</span>
+                                    <span class="specialty-tag">高血脂</span>
+                                    <span class="specialty-tag">代謝症候群</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secondary Services -->
+        <section class="py-5 clinic-bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="clinic-label">// 附加服務 Additional Services</span>
+                    <h2 class="clinic-serif fw-bold" style="font-size:1.8rem; color:var(--clinic-text);">其他專項醫療服務</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="clinic-card h-100 text-center">
+                            <i class="bi bi-clipboard2-pulse-fill fs-2 mb-3" style="color:var(--clinic-primary);"></i>
+                            <h3 style="font-size:1rem; font-weight:700; color:var(--clinic-text);">成人健康檢查</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.82rem;">政府公費成人健檢、自費精密健檢套組、勞工健檢及職業體格檢查。</p>
+                            <a href="service-detail.html" style="color:var(--clinic-primary); font-size:0.8rem; font-weight:700;">查看方案 →</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="clinic-card h-100 text-center">
+                            <i class="bi bi-shield-plus-fill fs-2 mb-3" style="color:var(--clinic-secondary);"></i>
+                            <h3 style="font-size:1rem; font-weight:700; color:var(--clinic-text);">預防接種</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.82rem;">公費接種計畫執行、流感疫苗、帶狀皰疹疫苗、肺炎鏈球菌、HPV 疫苗。</p>
+                            <a href="service-detail.html" style="color:var(--clinic-primary); font-size:0.8rem; font-weight:700;">查看方案 →</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="clinic-card h-100 text-center">
+                            <i class="bi bi-person-hearts fs-2 mb-3" style="color:var(--clinic-accent);"></i>
+                            <h3 style="font-size:1rem; font-weight:700; color:var(--clinic-text);">老年醫學照護</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.82rem;">銀髮族多重用藥審查、失智早期篩查、衰弱症評估與長期照護計畫。</p>
+                            <a href="service-detail.html" style="color:var(--clinic-primary); font-size:0.8rem; font-weight:700;">查看方案 →</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="clinic-card h-100 text-center">
+                            <i class="bi bi-airplane-engines-fill fs-2 mb-3" style="color:var(--clinic-primary);"></i>
+                            <h3 style="font-size:1rem; font-weight:700; color:var(--clinic-text);">旅遊醫學門診</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.82rem;">出國前的疫苗諮詢接種、瘧疾預防藥物、高山症預防與急救準備包。</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="clinic-card h-100 text-center">
+                            <i class="bi bi-lungs-fill fs-2 mb-3" style="color:var(--clinic-secondary);"></i>
+                            <h3 style="font-size:1rem; font-weight:700; color:var(--clinic-text);">菸癮戒治門診</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.82rem;">尼古丁依賴評估、戒菸藥物處方、行為介入諮詢，健保全額補助12週療程。</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="clinic-card h-100 text-center">
+                            <i class="bi bi-bandaid-fill fs-2 mb-3" style="color:var(--clinic-accent);"></i>
+                            <h3 style="font-size:1rem; font-weight:700; color:var(--clinic-text);">小外科處置</h3>
+                            <p style="color:var(--clinic-text-muted); font-size:0.82rem;">傷口縫合、拆線、囊腫切除、甲溝炎處置及日常外科需求一次搞定。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health Insurance Info -->
+        <section class="py-5" style="background:#fff;">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <span class="clinic-label">// Insurance & Fees</span>
+                        <h2 class="clinic-serif fw-bold mb-4" style="font-size:1.8rem; color:var(--clinic-text);">健保與費用說明</h2>
+                        <p style="color:var(--clinic-text-muted); line-height:1.8; margin-bottom:1rem;">溫馨家庭診所為<strong style="color:var(--clinic-primary);">全民健保特約診所</strong>，絕大多數診療項目均可使用健保給付。</p>
+                        <table class="clinic-table">
+                            <tr>
+                                <td style="color:var(--clinic-text-muted);">一般診察費</td>
+                                <td style="color:var(--clinic-text); font-weight:700;">健保給付（部分負擔 NT$80–150）</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--clinic-text-muted);">慢性病連續處方</td>
+                                <td style="color:var(--clinic-text); font-weight:700;">健保給付（3個月一次開立）</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--clinic-text-muted);">成人預防保健</td>
+                                <td style="color:var(--clinic-text); font-weight:700;">公費（40歲以上每3年一次）</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--clinic-text-muted);">自費精密健檢</td>
+                                <td style="color:var(--clinic-text); font-weight:700;">NT$3,800 – 12,000（依套組）</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?w=600" alt="Doctor reviewing patient health chart" class="img-fluid rounded-4" style="box-shadow:0 12px 30px rgba(42,123,181,0.1); max-height:360px; object-fit:cover; width:100%;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Strip -->
+        <section class="py-4 text-center" style="background:var(--clinic-primary);">
+            <div class="container">
+                <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap">
+                    <div class="text-white fw-700 fs-5">不確定該看哪個門診？聯絡我們，護理師為您導引。</div>
+                    <a href="booking.html" class="clinic-btn" style="background:#fff; color:var(--clinic-primary) !important; font-weight:800;">立即掛號</a>
+                    <a href="contact.html" class="clinic-btn" style="background:transparent; border:2px solid #fff; color:#fff !important; font-weight:700;">聯絡診所</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-5" style="background:var(--clinic-text); color:#fff;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="fw-800 fs-5 mb-2" style="font-weight:800;"><i class="bi bi-heart-pulse-fill me-2" style="color:var(--clinic-secondary);"></i>溫馨家庭診所</div>
+                    <p style="color:rgba(255,255,255,0.65); font-size:0.85rem;">全家人的一站式基層醫療照護夥伴。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <p style="color:rgba(255,255,255,0.65); font-size:0.85rem; line-height:1.8;">台北市信義區仁愛路四段 320 號<br>02-2740-8866 ／ 週一至五 08:30–17:30</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p style="color:rgba(255,255,255,0.5); font-size:0.8rem;">&copy; 2026 溫馨家庭診所. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

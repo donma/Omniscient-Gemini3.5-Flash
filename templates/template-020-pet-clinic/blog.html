@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>衛教專欄 | 溫馨寵物醫院 Warm Pet Clinic</title>
+  <meta name="description" content="瀏覽溫馨寵物醫院的寵物衛教專欄，分享貓狗日常保養、疫苗接種時間表、牙齒保健指南及急症自救知識。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Blog Layout */
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 2.8fr 1.2fr;
+      gap: 50px;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .blog-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: var(--transition);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+
+    .blog-img-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, #198754 0%, #ffc107 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .blog-img-placeholder i {
+      font-size: 50px;
+      opacity: 0.9;
+    }
+
+    .blog-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--accent-color);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .blog-content {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .blog-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .blog-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .blog-excerpt {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .blog-more-btn {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sidebar Widgets */
+    .sidebar-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .widget-title {
+      font-size: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-color);
+      position: relative;
+    }
+
+    .widget-title::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background-color: var(--primary-color);
+    }
+
+    .category-list {
+      list-style: none;
+    }
+
+    .category-list li {
+      margin-bottom: 12px;
+    }
+
+    .category-list a {
+      color: var(--text-primary);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .category-list a:hover {
+      color: var(--primary-color);
+      padding-left: 5px;
+    }
+
+    .category-count {
+      background-color: var(--bg-darker);
+      color: var(--primary-color);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .recent-post-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .recent-post-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ecf3ee 0%, #dbe5dd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .recent-post-thumb i {
+      font-size: 20px;
+      color: var(--primary-color);
+    }
+
+    .recent-post-title {
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .recent-post-title a {
+      color: var(--text-primary);
+    }
+
+    .recent-post-title a:hover {
+      color: var(--primary-color);
+    }
+
+    .recent-post-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-link {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .tag-link:hover {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .page-num {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .page-num.active {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    @media (max-width: 992px) {
+      .blog-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <span>🚨 夜間急診綠色通道專線：(02) 2362-9988（每日 21:30 - 翌日 08:30）</span>
+      <a href="contact.html">查看交通指引 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</span>
+          <span class="logo-sub">溫馨寵物醫院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">醫療項目</a></li>
+        <li><a href="portfolio.html">康復案例</a></li>
+        <li><a href="process.html">看診流程</a></li>
+        <li><a href="reviews.html">飼主好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="blog.html" class="active">衛教專欄</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">預約掛號</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">VET HEALTH JOURNAL</span>
+      <h1 class="hero-title">溫馨寵物衛教專欄</h1>
+      <p class="hero-description">分享小動物日常疾病預防、營養與照護科學心法，當個稱職快樂的毛孩守護者。</p>
+    </div>
+  </section>
+
+  <!-- Main Content Layout -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="blog-layout">
+        
+        <!-- Left: Blog Grid -->
+        <div>
+          <div class="blog-grid">
+            <!-- Post 1 -->
+            <div class="blog-card">
+              <div class="blog-img-placeholder">
+                <span class="blog-tag">貓咪保健</span>
+                <i class="fa-solid fa-syringe"></i>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fa-solid fa-calendar"></i> 2026-05-24</span>
+                  <span><i class="fa-solid fa-user"></i> 林院長</span>
+                </div>
+                <h2 class="blog-title">貓咪預防針施打全攻略：無佐劑三合一疫苗好在哪？</h2>
+                <p class="blog-excerpt">貓咪打預防針容易有腫瘤風險？林院長為您解析含有「佐劑」的傳統疫苗如何誘發貓咪局部惡性肉瘤，以及為什麼無佐劑疫苗是更安全的就診選擇。</p>
+                <a href="blog-detail.html" class="blog-more-btn">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="blog-card">
+              <div class="blog-img-placeholder">
+                <span class="blog-tag">牙齒保健</span>
+                <i class="fa-solid fa-tooth"></i>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fa-solid fa-calendar"></i> 2026-05-19</span>
+                  <span><i class="fa-solid fa-user"></i> 牙科醫療組</span>
+                </div>
+                <h2 class="blog-title">口臭不是小問題！這 3 個徵兆代表毛孩該安排洗牙了</h2>
+                <p class="blog-excerpt">毛孩口臭常被誤認是消化問題。事實上，90%老年毛孩都患有牙周病，嚴重者甚至會侵蝕齒槽骨導致下巴骨折。快來看看這三大口腔警報指標！</p>
+                <a href="blog-detail.html" class="blog-more-btn">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Post 3 -->
+            <div class="blog-card">
+              <div class="blog-img-placeholder">
+                <span class="blog-tag">老年照護</span>
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fa-solid fa-calendar"></i> 2026-05-12</span>
+                  <span><i class="fa-solid fa-user"></i> 老年專科組</span>
+                </div>
+                <h2 class="blog-title">老年犬貓居家照顧：如何打造無障礙安全生活空間？</h2>
+                <p class="blog-excerpt">當狗狗關節退化、貓咪視力變差，原有的家居佈置可能會成為隱形殺手。提供防滑墊鋪設、樓梯防護欄及適配碗盤高度的三大調整細節。</p>
+                <a href="blog-detail.html" class="blog-more-btn">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Post 4 -->
+            <div class="blog-card">
+              <div class="blog-img-placeholder">
+                <span class="blog-tag">日常安全</span>
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fa-solid fa-calendar"></i> 2026-05-06</span>
+                  <span><i class="fa-solid fa-user"></i> 急診值班組</span>
+                </div>
+                <h2 class="blog-title">巧克力、洋蔥不能碰！10 個最常見的毛孩居家中毒地雷</h2>
+                <p class="blog-excerpt">許多日常中對人類無害的食物，如百合花、木糖醇口香糖、葡萄與洋蔥，對毛孩都有致命毒性。本文整理了急診最常碰到的居家有毒物質清單。</p>
+                <a href="blog-detail.html" class="blog-more-btn">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <a href="#" class="page-num active">1</a>
+            <a href="#" class="page-num">2</a>
+            <a href="#" class="page-num"><i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Right: Sidebar -->
+        <aside>
+          <!-- Categories -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">專欄分類</h3>
+            <ul class="category-list">
+              <li><a href="#">貓咪保健 <span class="category-count">14</span></a></li>
+              <li><a href="#">狗狗照護 <span class="category-count">9</span></a></li>
+              <li><a href="#">日常安全與急診 <span class="category-count">6</span></a></li>
+              <li><a href="#">老年慢性病管理 <span class="category-count">11</span></a></li>
+            </ul>
+          </div>
+
+          <!-- Recent Posts -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">最新文章</h3>
+            <div class="recent-post-item">
+              <div class="recent-post-thumb"><i class="fa-solid fa-syringe"></i></div>
+              <div>
+                <h4 class="recent-post-title"><a href="blog-detail.html">貓咪預防針施打全攻略：無佐劑三合一疫苗優勢</a></h4>
+                <span class="recent-post-date">2026-05-24</span>
+              </div>
+            </div>
+            <div class="recent-post-item">
+              <div class="recent-post-thumb"><i class="fa-solid fa-tooth"></i></div>
+              <div>
+                <h4 class="recent-post-title"><a href="blog-detail.html">口臭不是小問題！這3個徵兆代表毛孩該安排洗牙了</a></h4>
+                <span class="recent-post-date">2026-05-19</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Tags -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">熱門標籤</h3>
+            <div class="tag-cloud">
+              <a href="#" class="tag-link">無佐劑疫苗</a>
+              <a href="#" class="tag-link">心臟健檢</a>
+              <a href="#" class="tag-link">口臭洗牙</a>
+              <a href="#" class="tag-link">貓友善</a>
+              <a href="#" class="tag-link">禁食須知</a>
+              <a href="#" class="tag-link">急症處理</a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</div>
+          <div class="logo-sub">溫馨寵物醫院</div>
+          <p>以溫馨親切色彩與貓友善ISFM專業認證為基礎，提供大安區居民高成效、透明化的小動物與貓科全方位醫療照護服務。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">核心醫療</a></li>
+            <li><a href="portfolio.html">康復案例</a></li>
+            <li><a href="process.html">看診流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>飼主專區</h3>
+          <ul>
+            <li><a href="reviews.html">飼主好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約掛號</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>分校資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 120 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> care@warmvet.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Warm Vet Clinic. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">溫馨醫療小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與急診綠色通道指示</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到溫馨寵物醫院！我是您的線上健康小管家。今天想了解關於「預防針施打規定」、「洗牙與全套健檢費用」還是「夜間緊急送診流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>品牌故事 | 晨光漫步早午餐 Linger Cafe & Brunch</title>
+  <meta name="description" content="深入了解晨光漫步 Linger Cafe & Brunch 的慢食理念、創辦故事，以及我們對在地小農、天然食材與精品手沖咖啡的初心與堅持。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .about-story-section {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .about-img-box {
+      height: 250px;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .about-img-box.color1 {
+      background: linear-gradient(135deg, #faedcd 0%, #d4a373 100%);
+    }
+    .about-img-box.color2 {
+      background: linear-gradient(135deg, #fefae0 0%, #faedcd 100%);
+    }
+    .about-img-box.color3 {
+      background: linear-gradient(135deg, #e9d8b3 0%, #8b5a2b 100%);
+      color: var(--bg-color);
+    }
+    .about-img-box.color3 h4 {
+      color: var(--bg-color);
+    }
+    .about-img-box.color4 {
+      background: linear-gradient(135deg, #faedcd 0%, #c97a7a 100%);
+      color: var(--bg-color);
+    }
+    .about-img-box.color4 h4 {
+      color: var(--bg-color);
+    }
+    .about-img-box h4 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .about-img-box p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .milestone-section {
+      background-color: var(--bg-color);
+    }
+    .milestone-timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 50px auto 0;
+      padding: 20px 0;
+    }
+    .milestone-timeline::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      background-color: var(--primary-color);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -1px;
+    }
+    .milestone-container {
+      padding: 10px 40px;
+      position: relative;
+      background-color: inherit;
+      width: 50%;
+    }
+    .milestone-container::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      right: -8px;
+      background-color: var(--bg-color);
+      border: 3px solid var(--accent-color);
+      top: 15px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .left-milestone {
+      left: 0;
+    }
+    .right-milestone {
+      left: 50%;
+    }
+    .right-milestone::after {
+      left: -8px;
+    }
+    .milestone-content {
+      padding: 24px;
+      background-color: var(--bg-card);
+      position: relative;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .milestone-year {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+    .milestone-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .milestone-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-images {
+        margin-top: 40px;
+      }
+      .milestone-timeline::after {
+        left: 31px;
+      }
+      .milestone-container {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      .milestone-container::after {
+        left: 22px;
+      }
+      .left-milestone {
+        left: 0;
+      }
+      .right-milestone {
+        left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links left-links" id="left-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">美味菜單</a></li>
+        <li><a href="portfolio.html">日光空間</a></li>
+      </ul>
+      <div class="logo">
+        <a href="index.html">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+        </a>
+      </div>
+      <ul class="nav-links right-links" id="right-links">
+        <li><a href="process.html">小農溯源</a></li>
+        <li><a href="reviews.html">饕客評價</a></li>
+        <li><a href="blog.html">晨光手札</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">ABOUT LINGER</span>
+      <h1 class="hero-title">晨光漫步的 Slow Living 理念</h1>
+      <p class="hero-description">回歸食物的最初純粹，把匆忙的都市節奏留在門外，給自己一頓溫暖悠閒的早午餐時光。</p>
+    </div>
+  </section>
+
+  <!-- Brand Story Section -->
+  <section class="section-padding about-story-section">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <span class="hero-subtitle" style="display: block; margin-bottom: 12px;">OUR ORIGINS</span>
+          <h2 style="font-size: 36px; margin-bottom: 24px;">從一粒麥子與一杯咖啡開始</h2>
+          <p style="margin-bottom: 20px;">晨光漫步 (Linger Cafe & Brunch) 的創辦人是一對熱愛旅行與美食的夫婦。在無數次漫步於歐洲小鎮咖啡館的清晨，他們被那種「慢下來享受早餐」的生活步調所深深吸引。回國後，身處匆忙的大台北，他們決心打造一個能讓人「心安理得地浪費時光」的角落。</p>
+          <p style="margin-bottom: 20px;">我們不盲目追求翻桌率，而是致力於為您奉上暖心的餐點。從店內隨處可見的日光植物綠意，到特別定製的溫潤木質餐桌椅，每一個細節都旨在創造放鬆的居家氛圍。這裡不只是一家咖啡廳，更是一座提供心靈養分的溫室。</p>
+          <a href="booking.html" class="btn btn-primary" style="margin-top: 15px;">立即預約慢活座位</a>
+        </div>
+        <div class="about-images">
+          <div class="about-img-box color1">
+            <i class="fa-solid fa-cloud-sun" style="font-size: 28px; color: var(--primary-color); margin-bottom: 10px;"></i>
+            <h4>暖陽沐浴</h4>
+            <p>全景落地窗引入自然日光，享受微風與綠意</p>
+          </div>
+          <div class="about-img-box color2">
+            <i class="fa-solid fa-wheat-awn" style="font-size: 28px; color: var(--primary-color); margin-bottom: 10px;"></i>
+            <h4>手作烘焙</h4>
+            <p>堅持每日使用天然酵母與無添加麵粉烘烤麵包</p>
+          </div>
+          <div class="about-img-box color3">
+            <i class="fa-solid fa-mug-hot" style="font-size: 28px; margin-bottom: 10px;"></i>
+            <h4>精品手沖</h4>
+            <p>專業咖啡師精選單一產區豆，現磨現沖</p>
+          </div>
+          <div class="about-img-box color4">
+            <i class="fa-solid fa-heart" style="font-size: 28px; margin-bottom: 10px;"></i>
+            <h4>友善小農</h4>
+            <p>採用契作小農的新鮮無毒蔬果，支持永續農業</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="section-padding milestone-section">
+    <div class="container">
+      <div class="page-intro">
+        <h2>成長里程碑 Milestones</h2>
+        <p>記錄我們一路走來的溫暖足跡，與您分享每一個重要時刻。</p>
+      </div>
+
+      <div class="milestone-timeline">
+        <!-- Milestone 1 -->
+        <div class="milestone-container left-milestone">
+          <div class="milestone-content">
+            <div class="milestone-year">2024</div>
+            <div class="milestone-title">晨光發芽與初心</div>
+            <p class="milestone-desc">晨光漫步工作室成立，創辦人夫婦開始拜訪全台友善農耕小農，敲定首批產地直供合作名單。</p>
+          </div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="milestone-container right-milestone">
+          <div class="milestone-content">
+            <div class="milestone-year">2025</div>
+            <div class="milestone-title">大安店暖心開幕</div>
+            <p class="milestone-desc">於台北大安區正式創立實體店面。憑藉陽光滿溢的綠意植物設計與招牌酸種麵包早午餐，迅速成為台北熱門咖啡廳。</p>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="milestone-container left-milestone">
+          <div class="milestone-content">
+            <div class="milestone-year">2026</div>
+            <div class="milestone-title">綠色餐飲永續標章</div>
+            <p class="milestone-desc">獲得綠色餐飲指南推薦，實行低碳食材採購政策與零剩食計畫，成為一家與環境共好的永續早午餐品牌。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+          <p>嚴選小農契作食材與精品手沖咖啡，在台北大安區提供一處充滿日光與慢活節奏的早午餐棲所。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">美味菜單</a></li>
+            <li><a href="portfolio.html">日光空間</a></li>
+            <li><a href="process.html">小農溯源</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>美味專區</h3>
+          <ul>
+            <li><a href="reviews.html">饕客評價</a></li>
+            <li><a href="blog.html">晨光手札</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂位</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>聯絡資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區新生南路三段 108 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9988</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> hello@lingercafe.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Linger Cafe & Brunch. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Toggle & Window -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">晨光助理 Linger Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與訂位說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎光臨晨光漫步早午餐！我是您的晨光AI管家，今天想了解店內的「低消規定」、「營業時間」還是「推薦菜單」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

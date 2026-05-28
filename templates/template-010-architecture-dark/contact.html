@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聯絡我們與工坊位置 | STUDIO NOIR</title>
+    <meta name="description" content="聯絡 STUDIO NOIR。查詢工坊營業時間、地圖導航位置與設計項目諮詢信箱。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="arch-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="arch-logo">STUDIO<span>.</span>NOIR</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="arch-nav-link">首頁</a>
+                <a href="about.html" class="arch-nav-link">工坊理念</a>
+                <a href="services.html" class="arch-nav-link">建案目錄</a>
+                <a href="portfolio.html" class="arch-nav-link">完工相簿</a>
+                <a href="reviews.html" class="arch-nav-link">業主反饋</a>
+                <a href="faq.html" class="arch-nav-link">常見問題</a>
+                <a href="booking.html" class="arch-nav-link">預約設計</a>
+                <a href="process.html" class="arch-nav-link">委託流程</a>
+                <a href="blog.html" class="arch-nav-link">前衛專欄</a>
+                <a href="contact.html" class="arch-nav-link active">聯絡工坊</a>
+            </nav>
+
+            <button class="arch-hamburger d-lg-none" id="arch-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="arch-overlay" id="arch-overlay"></div>
+    <div class="arch-drawer" id="arch-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="arch-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="arch-nav-link">首頁</a>
+        <a href="about.html" class="arch-nav-link">工坊理念</a>
+        <a href="services.html" class="arch-nav-link">建案目錄</a>
+        <a href="portfolio.html" class="arch-nav-link">完工相簿</a>
+        <a href="reviews.html" class="arch-nav-link">業主反饋</a>
+        <a href="faq.html" class="arch-nav-link">常見問題</a>
+        <a href="booking.html" class="arch-nav-link">預約設計</a>
+        <a href="process.html" class="arch-nav-link">委託流程</a>
+        <a href="blog.html" class="arch-nav-link">前衛專欄</a>
+        <a href="contact.html" class="arch-nav-link active">聯絡工坊</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="arch-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>聯絡工坊</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--arch-primary);">// Studio Coordinates</span>
+                <h1 class="font-display text-white mt-2 mb-3">與工坊取得連繫</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">歡迎來訪我們的清水模設計沙龍，或填寫以下表單與我們的專案經理取得連繫。</p>
+            </div>
+
+            <div class="row g-5">
+                <!-- info -->
+                <div class="col-lg-5">
+                    <div class="arch-box mb-4">
+                        <h3 class="font-display text-white h5 mb-4">// STUDIO HQ //</h3>
+                        
+                        <div class="mb-4">
+                            <h4 class="text-warning font-serif h6 mb-1">地址 Address</h4>
+                            <p class="text-muted small">台北市大安區敦化南路二段XXX號 (極簡設計概念館)</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="text-warning font-serif h6 mb-1">專案熱線 Phone</h4>
+                            <p class="text-muted small">02-2550-9999 (每日 09:30 - 18:30)</p>
+                        </div>
+
+                        <div class="mb-0">
+                            <h4 class="text-warning font-serif h6 mb-1">對外開放 Hours</h4>
+                            <ul class="list-unstyled text-muted small mb-0">
+                                <li>週一至週五：09:30 - 18:30</li>
+                                <li>週六至週日：採預約制 (僅接待已預約專案業主)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Map Simulation -->
+                    <div class="p-2 border border-secondary" style="background: #000;">
+                        <div style="background: #111114; height: 220px; position: relative;" class="d-flex flex-column align-items-center justify-content-center text-center">
+                            <i class="bi bi-geo-alt-fill text-warning fs-1 mb-2"></i>
+                            <h5 class="text-white font-display mb-1">INTERACTIVE MAP NAVIGATION</h5>
+                            <p class="text-muted small mb-0">遠企中心旁極簡清水模概念展館</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="col-lg-7">
+                    <div id="arch-contact-feedback"></div>
+
+                    <div class="arch-box h-100">
+                        <h3 class="font-display text-white h5 mb-4">// 線上諮詢留言 //</h3>
+                        <form id="arch-contact-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="contact-name" class="form-label font-display small text-white">貴賓姓名 Name *</label>
+                                    <input type="text" class="form-control arch-input" id="contact-name" placeholder="例如：蔡小姐" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contact-email" class="form-label font-display small text-white">電子信箱 Email *</label>
+                                    <input type="email" class="form-control arch-input" id="contact-email" placeholder="例如::example@studionoir.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contact-subject" class="form-label font-display small text-white">諮詢主旨 Subject *</label>
+                                    <select class="form-select arch-input" id="contact-subject" required>
+                                        <option value="bespoke" style="color:#fff;" selected>自建案或老屋翻新項目諮詢</option>
+                                        <option value="supplier" style="color:#fff;">營造商/材料供應商合作提案</option>
+                                        <option value="careers" style="color:#fff;">建築師/室內設計師求職加入</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contact-message" class="form-label font-display small text-white">留言內容 Message *</label>
+                                    <textarea class="form-control arch-input" id="contact-message" rows="6" placeholder="請填寫您的具體諮詢內容，我們的專案助理將於工作日內儘速回覆您。" required></textarea>
+                                </div>
+                                <div class="col-12 text-end mt-4">
+                                    <button type="submit" class="arch-btn arch-btn-primary">送出留言</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #040405; border-top: 1px solid var(--arch-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="arch-logo fs-4">STUDIO<span>.</span>NOIR</a>
+                    <p class="text-muted small mt-2">提供高端清水模自建、豪華住宅規劃與極簡主義室內空間設計之全案委託服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">STUDIO INQUIRIES</h5>
+                    <p class="text-muted small">專案洽談登記專線：<br><span class="text-white">02-2550-9999</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 STUDIO NOIR. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

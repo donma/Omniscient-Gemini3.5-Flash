@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安全防禦導入流程 | CYBER SHIELD</title>
+    <meta name="description" content="了解我們的資安防禦體系導入五步驟：從初期環境稽核到 24/7 動態主控中心監測。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="cyber-navbar navbar navbar-expand-lg py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="cyber-logo">CYBER_SHIELD</a>
+            
+            <nav class="d-none d-lg-flex gap-1">
+                <a href="index.html" class="cyber-nav-link">主控台</a>
+                <a href="about.html" class="cyber-nav-link">防禦中心</a>
+                <a href="services.html" class="cyber-nav-link">安全服務</a>
+                <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+                <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+                <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+                <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+                <a href="process.html" class="cyber-nav-link active">導入流程</a>
+                <a href="blog.html" class="cyber-nav-link">威脅情報</a>
+                <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+            </nav>
+
+            <button class="hamburger-toggle" id="cyber-burger-btn"><i class="bi bi-cpu"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="cyber-overlay" id="cyber-overlay"></div>
+    <div class="cyber-drawer" id="cyber-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="cyber-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="cyber-nav-link">主控台</a>
+        <a href="about.html" class="cyber-nav-link">防禦中心</a>
+        <a href="services.html" class="cyber-nav-link">安全服務</a>
+        <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+        <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+        <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+        <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+        <a href="process.html" class="cyber-nav-link active">導入流程</a>
+        <a href="blog.html" class="cyber-nav-link">威脅情報</a>
+        <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+    </div>
+
+    <!-- Main -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="cyber-breadcrumb">
+                <a href="index.html">控制台</a> &gt; <span>防禦導入流程</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <h1 class="text-white fw-bold mb-3" style="font-family: var(--font-mono);">安全防線五部曲</h1>
+                <p class="text-muted mx-auto" style="max-width: 600px;">我們採取結構化、系統化的導入程序，確保不遺漏任何潛在漏洞，以最快速度建立防線。</p>
+            </div>
+
+            <!-- Process Roadmap -->
+            <div class="row g-4 justify-content-center">
+                <!-- Step 1 -->
+                <div class="col-lg-8">
+                    <div class="cyber-panel">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="fs-3 fw-bold text-info" style="font-family: var(--font-mono);">01</span>
+                            <h3 class="h5 text-white mb-0">邊界與內部權限稽核 (Audit)</h3>
+                        </div>
+                        <p class="text-muted mb-0 small">
+                            盤點企業現有數位資產，使用靜態代碼分析工具以及 VPC 連線檢測，識別不必要的對外暴露 Port 與 IAM 權限配置。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="col-lg-8">
+                    <div class="cyber-panel">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="fs-3 fw-bold text-info" style="font-family: var(--font-mono);">02</span>
+                            <h3 class="h5 text-white mb-0">弱點修補與核心配置強化 (Hardening)</h3>
+                        </div>
+                        <p class="text-muted mb-0 small">
+                            根據第一階段產出的弱點清單，為作業系統套用最新修補程式，關閉無用網絡通訊協定，並設定高強度傳輸層 TLS 加密演算法。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="col-lg-8">
+                    <div class="cyber-panel">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="fs-3 fw-bold text-info" style="font-family: var(--font-mono);">03</span>
+                            <h3 class="h5 text-white mb-0">端點偵測代理部署 (EDR Agent Deploy)</h3>
+                        </div>
+                        <p class="text-muted mb-0 small">
+                            派送輕量化 EDR 端點探針至伺服器、內部員工電腦，收集進程特徵與啟發式核心呼叫行為，即時回傳主控中心。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="col-lg-8">
+                    <div class="cyber-panel">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="fs-3 fw-bold text-info" style="font-family: var(--font-mono);">04</span>
+                            <h3 class="h5 text-white mb-0">24/7 SOC 聯防監控啟動 (Monitoring)</h3>
+                        </div>
+                        <p class="text-muted mb-0 small">
+                            連線至我們的安全營運中心 (SOC)，資安警報事件經由機器學習與分析專家交叉驗證，過濾假陽性，保證真實威脅的通報時效。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="col-lg-8">
+                    <div class="cyber-panel">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="fs-3 fw-bold text-info" style="font-family: var(--font-mono);">05</span>
+                            <h3 class="h5 text-white mb-0">應變演練與合規追蹤 (Compliance Review)</h3>
+                        </div>
+                        <p class="text-muted mb-0 small">
+                            定期模擬釣魚郵件防護與勒索病毒圍堵演練。每月提供安全態勢分析報告，並協助追蹤 ISO 27001 與 SOC 2 安規稽核的持續有效性。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #02040a; border-top: 2px solid var(--cyber-primary);">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="cyber-logo fs-4">CYBER_SHIELD</a>
+                    <p class="text-muted mt-2 small">我們深知安全是一切價值的基石。守護企業資產、防禦境外威脅，是我們不變的使命。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white" style="font-family: var(--font-mono);">SECURITY REPORT</h5>
+                    <p class="text-muted small">緊急漏洞阻堵 (Incident) 24/7 熱線：<br><span style="color: var(--cyber-danger);">0800-999-666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 CYBER SHIELD. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

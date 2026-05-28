@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見問題 FAQ | 晨光漫步早午餐 Linger Cafe & Brunch</title>
+  <meta name="description" content="了解晨光漫步的用餐規範：最低消費、寵物友善規範、假日用餐限時、無麩質與全素飲食提供等常見問答。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* FAQ Specific Accordion Styles */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .faq-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-header-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+    }
+    .faq-header-btn i {
+      font-size: 16px;
+      color: var(--primary-color);
+      transition: var(--transition);
+    }
+    .faq-content {
+      padding: 0 24px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .faq-item.active {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item.active .faq-header-btn i {
+      transform: rotate(180deg);
+      color: var(--accent-color);
+    }
+    .faq-item.active .faq-content {
+      padding: 0 24px 24px 24px;
+      max-height: 200px; /* arbitrary height to slide down */
+    }
+
+    /* Sidebar info card */
+    .faq-sidebar-card {
+      background-color: var(--bg-darker);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      text-align: center;
+      height: fit-content;
+      position: sticky;
+      top: 120px;
+    }
+    .faq-sidebar-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .faq-sidebar-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .faq-sidebar-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links left-links" id="left-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">美味菜單</a></li>
+        <li><a href="portfolio.html">日光空間</a></li>
+      </ul>
+      <div class="logo">
+        <a href="index.html">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+        </a>
+      </div>
+      <ul class="nav-links right-links" id="right-links">
+        <li><a href="process.html">小農溯源</a></li>
+        <li><a href="reviews.html">饕客評價</a></li>
+        <li><a href="blog.html">晨光手札</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">FAQ</span>
+      <h1 class="hero-title">用餐貼心問答</h1>
+      <p class="hero-description">為您整理店內常見規範與飲食指南，幫助您獲得最舒適的用餐時光。</p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="faq-layout">
+        <!-- Accordion Side -->
+        <div class="faq-accordion">
+          <!-- Item 1 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q1. 店內的基本消費與服務費如何計算？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              店內最低消費為每人一杯飲品或一份主餐（不含烘焙小甜點）。基於對服務品質與永續經營的堅持，我們會酌收 10% 服務費。
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q2. 是否有時間限制？平日可以工作看書嗎？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              為了保障每位顧客的權益，週末與例假日用餐時間限制為 120 分鐘。平日若現場無候位，我們非常歡迎您在陽光下工作或閱讀，沒有限時喔！
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q3. 店內可以帶寵物一起用餐嗎？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              晨光漫步是寵物友善空間！為了店內其他客人的用餐舒適度，攜帶寵物入店需牽繩，或放置於寵物提袋、推車內，並請勿讓毛孩直接接觸餐具與餐桌。
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q4. 飲食上有提供全素 (Vegan) 或無麩質選項嗎？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              有的！我們的美味菜單有專屬的「全素友善」與「無麩質」標籤，您可以在「美味菜單」頁面直接使用篩選器，若有嚴重的過敏源（如堅果、花生），點餐時也請告知服務人員。
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q5. 最晚可以提前多久預約？接受現場候位嗎？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              您可以透過「線上訂位」功能預約未來 30 天內的席位。為確保現場流暢，預約座位將保留 10 分鐘，部分位置也開放現場候位，客滿時會於門口排隊登記。
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q6. 是否提供包場租借或客製餐飲服務？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              我們提供平日/假日包場租借服務，非常適合舉辦小型發表會、植物美學工作坊、求婚派對或生日聚餐。歡迎撥打服務專線 02-2362-9988 或透過 E-mail 與專人聯絡。
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Info Side -->
+        <div class="faq-sidebar-card">
+          <i class="fa-solid fa-clock" style="font-size: 40px; color: var(--primary-color); margin-bottom: 20px;"></i>
+          <h3>還需要其他協助？</h3>
+          <p>不論是特殊的飲食需求，還是需要變更已預約的座位，我們都樂意為您解答。</p>
+          <a href="contact.html" class="btn btn-primary" style="width: 100%;">聯絡我們 Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+          <p>嚴選小農契作食材與精品手沖咖啡，在台北大安區提供一處充滿日光與慢活節奏的早午餐棲所。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">美味菜單</a></li>
+            <li><a href="portfolio.html">日光空間</a></li>
+            <li><a href="process.html">小農溯源</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>美味專區</h3>
+          <ul>
+            <li><a href="reviews.html">饕客評價</a></li>
+            <li><a href="blog.html">晨光手札</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂位</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>聯絡資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區新生南路三段 108 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9988</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> hello@lingercafe.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Linger Cafe & Brunch. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Toggle & Window -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">晨光助理 Linger Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與訂位說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎光臨晨光漫步早午餐！我是您的晨光AI管家，今天想了解店內的「低消規定」、「營業時間」還是「推薦菜單」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const items = document.querySelectorAll('.faq-item');
+
+      items.forEach(item => {
+        const btn = item.querySelector('.faq-header-btn');
+        btn.addEventListener('click', function() {
+          const isActive = item.classList.contains('active');
+          
+          // Collapse others
+          items.forEach(i => i.classList.remove('active'));
+
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

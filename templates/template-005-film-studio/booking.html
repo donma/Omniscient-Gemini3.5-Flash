@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>預約影片拍攝檔期與腳本洽談 | AURA FILM</title>
+    <meta name="description" content="填寫您的製片預算與影片類型需求，預約 AURA FILM 導演團隊首次概念大綱諮詢與拍攝檔期排程。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Film Header -->
+    <header class="film-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="film-logo">AURA<span>.</span>FILM</a>
+            <button class="menu-trigger-btn" id="film-menu-trigger"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+        </div>
+    </header>
+
+    <!-- Fullscreen Overlay Menu -->
+    <div class="fullscreen-menu-overlay" id="film-menu-overlay">
+        <button class="fullscreen-menu-close" id="film-menu-close"><i class="bi bi-x"></i></button>
+        <div class="fullscreen-menu-links">
+            <a href="index.html" class="fullscreen-nav-link">首頁</a>
+            <a href="about.html" class="fullscreen-nav-link">導演理念</a>
+            <a href="services.html" class="fullscreen-nav-link">攝製服務</a>
+            <a href="portfolio.html" class="fullscreen-nav-link">作品畫冊</a>
+            <a href="reviews.html" class="fullscreen-nav-link">故事</a>
+            <a href="faq.html" class="fullscreen-nav-link">常見問題</a>
+            <a href="booking.html" class="fullscreen-nav-link active">預約檔期</a>
+            <a href="process.html" class="fullscreen-nav-link">製作流程</a>
+            <a href="blog.html" class="fullscreen-nav-link">創作專欄</a>
+            <a href="contact.html" class="fullscreen-nav-link">聯絡工坊</a>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="py-5">
+        <div class="container" style="max-width: 800px;">
+            <nav class="film-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>預約檔期</span>
+            </nav>
+
+            <div class="p-5 border border-secondary" style="background: var(--film-panel);">
+                <div class="text-center mb-4">
+                    <h1 class="font-mono text-white h2">// 影片攝製預約申請</h1>
+                    <p class="text-muted small">請填寫您的影片基礎資訊，我們會為您指派對應風格的導演，並於 24 小時內與您聯繫。</p>
+                </div>
+
+                <div id="film-booking-feedback"></div>
+
+                <form id="film-booking-form" class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">委託品牌 / 公司名稱</label>
+                        <input type="text" id="booking-company" class="form-control film-input" required placeholder="例如：赫茲時尚有限公司">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">聯絡電話</label>
+                        <input type="tel" class="form-control film-input" required placeholder="09xx-xxx-xxx">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">預期開拍日期</label>
+                        <input type="date" class="form-control film-input" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">影片類型</label>
+                        <select id="booking-type" class="form-select film-input" required>
+                            <option value="商業精品廣告">商業精品廣告 (Commercial)</option>
+                            <option value="品牌形象紀錄短片">品牌形象紀錄短片 (Documentary)</option>
+                            <option value="音樂錄影帶 MV">音樂錄影帶 MV (Music Video)</option>
+                            <option value="電影長片後期合作">電影長片後期合作 (Color/Post)</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted small">創意大綱概念或預期參考風格 (選填)</label>
+                        <textarea class="form-control film-input" rows="4" placeholder="例如：希望呈現極簡膠捲色調、北歐冷峻風格..."></textarea>
+                    </div>
+                    <div class="col-12 mt-5 text-center">
+                        <button type="submit" class="film-btn film-btn-accent w-100 py-3">遞交製片合作申請</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #020202; border-top: 1px solid var(--film-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="film-logo fs-4">AURA<span>.</span>FILM</a>
+                    <p class="text-muted small mt-2">獨立電影、紀實攝影與高質感商業廣告攝製工坊。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-mono">CONTACT ATELIER</h5>
+                    <p class="text-muted small">拍攝檔期洽談專線：<br><span class="text-white">02-2550-1111</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 AURA FILM. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

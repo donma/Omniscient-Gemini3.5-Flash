@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全職設計視角 | 24 套作品級網頁樣板展示大廳</title>
+    <meta name="description" content="全職設計視角是由頂尖網頁設計大師打造的輕量化靜態網頁樣板展示系統。包含 24 套原創設計樣板，每套均提供完整的 12 個網頁頁面，支援 RWD 與繁體中文選單。">
+    
+    <!-- Meta OG -->
+    <meta property="og:title" content="全職設計視角 | 24 套作品級網頁樣板展示大廳">
+    <meta property="og:description" content="提供餐飲、科技、美容、零售等 24 套大師級客製化完整靜態網站樣板，每套包含 12 頁精美設計。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/img/og-preview.jpg">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/gallery.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="navbar-brand">
+                <i class="bi bi-layers-half me-2"></i>全職設計視角
+            </a>
+            <nav class="d-none d-md-flex align-items-center gap-4">
+                <a href="index.html" class="nav-link active">首頁大廳</a>
+                <a href="#templates-section" class="nav-link">瀏覽樣板</a>
+                <a href="README.md" class="nav-link" target="_blank">使用說明</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Header -->
+        <section class="hero-section text-center">
+            <div class="container">
+                <h1 class="hero-title">全職設計視角：<span>作品級樣板大廳</span></h1>
+                <p class="hero-subtitle">
+                    我們拒絕量產的垃圾版型。這裡的每一套樣板均由「獲獎網頁設計大師」視角手工雕琢，專為高要求的設計師、接案者與品牌團隊打造。
+                </p>
+                
+                <!-- Stats Indicators -->
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                    <div class="stat-tag">
+                        <i class="bi bi-collection"></i> <span>24 套精緻模板</span>
+                    </div>
+                    <div class="stat-tag">
+                        <i class="bi bi-file-earmark-code"></i> <span>總計 <span id="total-pages-count">288</span> 個 HTML 頁面</span>
+                    </div>
+                    <div class="stat-tag">
+                        <i class="bi bi-moon-stars-fill"></i> <span><span id="total-dark-count">12</span> 套深色風格</span>
+                    </div>
+                    <div class="stat-tag">
+                        <i class="bi bi-sun-fill"></i> <span><span id="total-light-count">12</span> 套淺色風格</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="container pb-5" id="templates-section">
+            <!-- Search & Controls row -->
+            <div class="row g-3 align-items-center justify-content-between mb-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="search-icon-wrapper">
+                        <input type="text" id="search-input" class="form-control search-control" placeholder="搜尋產業、風格、版型、標籤...">
+                        <i class="bi bi-search"></i>
+                    </div>
+                </div>
+                <div class="col-md-auto d-flex gap-2 justify-content-end">
+                    <button class="control-btn active" id="view-grid-btn" title="網格檢視">
+                        <i class="bi bi-grid-3x3-gap-fill"></i>
+                    </button>
+                    <button class="control-btn" id="view-list-btn" title="列表檢視">
+                        <i class="bi bi-list-task"></i>
+                    </button>
+                    <button class="control-btn btn-secondary-custom" onclick="resetFilters()" title="清除篩選">
+                        <i class="bi bi-arrow-counterclockwise"></i> 重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- Workspace Layout -->
+            <div class="gallery-layout">
+                <!-- Sidebar Filters -->
+                <aside>
+                    <div class="filter-sidebar">
+                        <!-- Industry Group -->
+                        <div class="filter-group">
+                            <h4 class="filter-group-title"><i class="bi bi-grid-fill"></i> 產業分類</h4>
+                            <div id="filter-industry-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Dark/Light Mode Group -->
+                        <div class="filter-group">
+                            <h4 class="filter-group-title"><i class="bi bi-palette-fill"></i> 視覺色彩</h4>
+                            <div id="filter-background-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Layout Types Group -->
+                        <div class="filter-group">
+                            <h4 class="filter-group-title"><i class="bi bi-layout-wtf"></i> 版型架構</h4>
+                            <div id="filter-layout-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Cards Grid -->
+                <section>
+                    <div id="templates-container" class="template-grid">
+                        <!-- Card elements populated dynamically by gallery.js -->
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-2 fw-bold text-light">全職設計視角 | 24 套輕量化 AI 施工文件樣板系統</p>
+            <p class="mb-3 text-muted" style="font-size: 0.85rem;">本專案使用純 HTML5 / CSS3 / JavaScript 開發，無任何編譯工具阻礙，設計師可直接開箱修改原始碼。</p>
+            <div class="d-flex justify-content-center gap-3" style="font-size: 0.85rem;">
+                <a href="README.md" target="_blank">專案 README</a>
+                <span class="text-muted">|</span>
+                <a href="data/templates.json" target="_blank">資料源 templates.json</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/gallery.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initGallery();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+/* Music Festival Cyber & Neon Theme Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;800&display=swap');
+
+:root {
+    --fest-bg: #050406;
+    --fest-panel: #110c17;
+    --fest-border: rgba(168, 85, 247, 0.15);
+    --fest-border-light: rgba(168, 85, 247, 0.4);
+    --fest-primary: #a855f7; /* Psychedelic Techno Purple */
+    --fest-secondary: #84cc16; /* Neon Lime Green */
+    --fest-text: #fafafa;
+    --fest-text-muted: #e4e4e7; /* Zinc 200 for maximum readability */
+    --font-display: 'Orbitron', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: var(--fest-bg);
+    color: var(--fest-text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    letter-spacing: 0.05em;
+}
+
+.text-muted {
+    color: var(--fest-text-muted) !important;
+}
+
+.font-display {
+    font-family: var(--font-display);
+    letter-spacing: 2px;
+}
+
+/* Header & Nav */
+.fest-header {
+    background: rgba(5, 4, 6, 0.95);
+    border-bottom: 1px solid var(--fest-border);
+    backdrop-filter: blur(15px);
+}
+.fest-logo {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #ffffff !important;
+    text-decoration: none;
+}
+.fest-logo span {
+    color: var(--fest-secondary);
+}
+.fest-nav-link {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    color: var(--fest-text-muted) !important;
+    padding: 0.5rem 0.8rem !important;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+.fest-nav-link:hover, .fest-nav-link.active {
+    color: var(--fest-secondary) !important;
+    text-shadow: 0 0 8px rgba(132, 204, 22, 0.6);
+}
+
+/* Hamburger */
+.fest-hamburger {
+    background: none;
+    border: 1px solid var(--fest-primary);
+    color: var(--fest-primary);
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1.3rem;
+    border-radius: 4px;
+}
+
+/* Mobile Drawer */
+.fest-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(5px);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.fest-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.fest-drawer {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background: var(--fest-panel);
+    border-left: 2px solid var(--fest-primary);
+    z-index: 1050;
+    transition: right 0.3s ease;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.fest-drawer.open {
+    right: 0;
+}
+.fest-drawer .fest-nav-link {
+    font-size: 1.1rem;
+    padding: 0.6rem 0 !important;
+}
+
+/* Hero Section */
+.fest-hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 80px 0;
+    background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.08) 0%, rgba(5, 4, 6, 1) 75%);
+}
+
+/* Cyber Glass Card */
+.fest-card {
+    background: var(--fest-panel);
+    border: 1px solid var(--fest-border);
+    padding: 2.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.fest-card:hover {
+    border-color: var(--fest-secondary);
+    box-shadow: 0 10px 25px rgba(132, 204, 22, 0.08);
+}
+.fest-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--fest-primary);
+}
+.fest-card:hover::before {
+    background: var(--fest-secondary);
+}
+
+/* Buttons */
+.fest-btn {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 1rem 2.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+.fest-btn-primary {
+    background: var(--fest-secondary);
+    color: #000000 !important;
+}
+.fest-btn-primary:hover {
+    background: #65a30d;
+    box-shadow: 0 0 15px rgba(132, 204, 22, 0.5);
+}
+.fest-btn-outline {
+    background: transparent;
+    color: var(--fest-secondary) !important;
+    border: 1px solid rgba(132, 204, 22, 0.4);
+}
+.fest-btn-outline:hover {
+    background: rgba(132, 204, 22, 0.05);
+    border-color: var(--fest-secondary);
+}
+
+/* Forms */
+.fest-input {
+    background: #0b0710 !important;
+    border: 1px solid var(--fest-border) !important;
+    color: #ffffff !important;
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+}
+.fest-input:focus {
+    border-color: var(--fest-secondary) !important;
+    box-shadow: 0 0 8px rgba(132, 204, 22, 0.25) !important;
+    background: #120c1a !important;
+}
+.fest-input option {
+    background-color: #0b0710 !important;
+    color: #ffffff !important;
+}
+
+/* Timetable list */
+.time-row {
+    background: var(--fest-panel);
+    border: 1px solid var(--fest-border);
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+}
+.time-row:hover {
+    border-color: var(--fest-secondary);
+    transform: translateX(5px);
+}
+.time-cell {
+    padding: 1.2rem;
+}
+
+/* FAQ Accordion */
+.fest-faq-q {
+    cursor: pointer;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--fest-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-family: var(--font-display);
+}
+.fest-faq-a {
+    padding: 1rem 0;
+    color: var(--fest-text-muted);
+    border-bottom: 1px solid var(--fest-border);
+    display: none;
+}
+
+/* Breadcrumbs */
+.fest-breadcrumb {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--fest-text-muted);
+    margin-bottom: 2rem;
+}
+.fest-breadcrumb a {
+    color: var(--fest-text-muted);
+    text-decoration: none;
+}
+.fest-breadcrumb a:hover {
+    color: var(--fest-secondary);
+}

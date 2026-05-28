@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>線上訂位 | 晨光漫步早午餐 Linger Cafe & Brunch</title>
+  <meta name="description" content="立即線上預約晨光漫步早午餐座位。在大安區溫馨的日光溫室中，為您保留一處放鬆品嚐美食與咖啡的慢活角落。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Booking Page Custom Layout */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+    .booking-rules {
+      background-color: var(--bg-darker);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 36px;
+      height: fit-content;
+    }
+    .booking-rules h3 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+    .rule-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .rule-item i {
+      font-size: 20px;
+      color: var(--accent-color);
+      margin-top: 2px;
+    }
+    .booking-form-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .form-control {
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-control:focus {
+      border-color: var(--primary-color);
+      background-color: var(--bg-card);
+    }
+    .form-checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .form-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .form-checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-color);
+    }
+
+    /* Receipt Confirmation Overlay */
+    .receipt-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(61, 48, 35, 0.7);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .receipt-overlay.active {
+      display: flex;
+    }
+    .receipt-box {
+      background-color: #faf7f0;
+      border: 1.5px solid var(--primary-color);
+      border-radius: 4px;
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      background-image: linear-gradient(rgba(139, 90, 43, 0.03) 1px, transparent 1px);
+      background-size: 100% 20px;
+    }
+    .receipt-decor-top {
+      border-top: 4px dashed var(--primary-color);
+      margin-top: 15px;
+      padding-top: 15px;
+    }
+    .receipt-decor-bottom {
+      border-bottom: 4px dashed var(--primary-color);
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+    }
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .receipt-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-color);
+      letter-spacing: 1px;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      border-bottom: 1px dotted var(--border-color);
+      padding-bottom: 6px;
+    }
+    .receipt-row span:first-child {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .receipt-row span:last-child {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    
+    @media (max-width: 768px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links left-links" id="left-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">美味菜單</a></li>
+        <li><a href="portfolio.html">日光空間</a></li>
+      </ul>
+      <div class="logo">
+        <a href="index.html">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+        </a>
+      </div>
+      <ul class="nav-links right-links" id="right-links">
+        <li><a href="process.html">小農溯源</a></li>
+        <li><a href="reviews.html">饕客評價</a></li>
+        <li><a href="blog.html">晨光手札</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">RESERVATION</span>
+      <h1 class="hero-title">線上訂位系統</h1>
+      <p class="hero-description">為自己預約一場陽光充足的美味饗宴，體驗有溫度的慢活食光。</p>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="booking-grid">
+        <!-- Guidelines Column -->
+        <div class="booking-rules">
+          <h3>訂位與用餐須知</h3>
+          
+          <div class="rule-item">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <strong>座位保留規範</strong>
+              <p>我們將為您保留座位 10 分鐘，逾時將釋出給現場候位的顧客。若需變更或延後時間，請撥打服務專線告知。</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <i class="fa-solid fa-hourglass-half"></i>
+            <div>
+              <strong>用餐時間限制</strong>
+              <p>平日不設時間限制；週末與例假日用餐限時 120 分鐘（自訂位時間起算）。</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <i class="fa-solid fa-paw"></i>
+            <div>
+              <strong>毛孩入店規範</strong>
+              <p>我們非常歡迎寵物入內用餐。請您在預約時備註攜帶毛孩，我們將盡量為您安排角落或較寬敞的靠窗座位。</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <i class="fa-solid fa-users"></i>
+            <div>
+              <strong>多人團體包場</strong>
+              <p>6 人（含）以上的大型團體聚餐或商業包場，不開放線上系統預約，請致電由專人為您安排客製化服務。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="booking-form-box">
+          <h3 style="font-size: 26px; margin-bottom: 30px; text-align: center;">預約慢食時光</h3>
+          
+          <form id="booking-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="book-diners">用餐人數 *</label>
+                <select id="book-diners" class="form-control" required>
+                  <option value="1">1 位</option>
+                  <option value="2" selected>2 位</option>
+                  <option value="3">3 位</option>
+                  <option value="4">4 位</option>
+                  <option value="5">5 位</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="book-date">用餐日期 *</label>
+                <input type="date" id="book-date" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="book-time">預約時段 *</label>
+                <select id="book-time" class="form-control" required>
+                  <option value="">選擇用餐時段</option>
+                  <option value="09:00">09:00 (早餐)</option>
+                  <option value="10:30">10:30 (早午餐)</option>
+                  <option value="12:00">12:00 (午餐)</option>
+                  <option value="13:30">13:30 (下午茶)</option>
+                  <option value="15:00">15:00 (下午茶)</option>
+                  <option value="16:30">16:30 (最後點餐)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="book-area">座位喜好</label>
+                <select id="book-area" class="form-control">
+                  <option value="隨機分配">現場隨機分配</option>
+                  <option value="日光溫室區">日光玻璃溫室區 (超人氣)</option>
+                  <option value="手沖吧台區">手沖咖啡吧台區</option>
+                  <option value="沙發休閒區">慵懶沙發休閒區</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>飲食偏好與備註（可多選）</label>
+              <div class="form-checkbox-group">
+                <label class="form-checkbox-label">
+                  <input type="checkbox" id="book-vegan" value="全素"> 全素 (Vegan)
+                </label>
+                <label class="form-checkbox-label">
+                  <input type="checkbox" id="book-gf" value="無麩質"> 無麩質 (GF)
+                </label>
+                <label class="form-checkbox-label">
+                  <input type="checkbox" id="book-pet" value="攜帶毛孩"> 攜帶毛孩 (需安排友善桌位)
+                </label>
+              </div>
+            </div>
+
+            <div class="form-grid-2" style="border-top: 1px dashed var(--border-color); padding-top: 20px; margin-top: 10px;">
+              <div class="form-group">
+                <label for="book-name">聯絡姓名 *</label>
+                <input type="text" id="book-name" class="form-control" placeholder="請輸入大名" required>
+              </div>
+              <div class="form-group">
+                <label for="book-phone">電話號碼 *</label>
+                <input type="tel" id="book-phone" class="form-control" placeholder="0912-345678" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="book-email">電子信箱 *</label>
+              <input type="email" id="book-email" class="form-control" placeholder="hello@example.com" required>
+            </div>
+
+            <div class="text-center" style="margin-top: 20px;">
+              <button type="submit" class="btn btn-primary" style="padding: 14px 40px;">確認預約 Confirm Reservation</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Receipt overlay -->
+  <div class="receipt-overlay" id="receipt-overlay">
+    <div class="receipt-box">
+      <div class="receipt-header">
+        <div class="receipt-title">LINGER RECEIPT</div>
+        <div style="font-size: 11px; letter-spacing: 2px; color: var(--text-secondary);">訂位確認單</div>
+      </div>
+
+      <div class="receipt-decor-top"></div>
+
+      <div class="receipt-row">
+        <span>訂位狀態</span>
+        <span style="color: #2e7d32 !important;">預約成功 CONFIRMED</span>
+      </div>
+      <div class="receipt-row">
+        <span>顧客姓名</span>
+        <span id="rec-name">-</span>
+      </div>
+      <div class="receipt-row">
+        <span>聯絡電話</span>
+        <span id="rec-phone">-</span>
+      </div>
+      <div class="receipt-row">
+        <span>預約日期</span>
+        <span id="rec-date">-</span>
+      </div>
+      <div class="receipt-row">
+        <span>預約時段</span>
+        <span id="rec-time">-</span>
+      </div>
+      <div class="receipt-row">
+        <span>用餐人數</span>
+        <span id="rec-diners">-</span>
+      </div>
+      <div class="receipt-row">
+        <span>安排區域</span>
+        <span id="rec-area">-</span>
+      </div>
+      <div class="receipt-row">
+        <span>特殊備註</span>
+        <span id="rec-notes">-</span>
+      </div>
+
+      <div class="receipt-decor-bottom"></div>
+
+      <div style="text-align: center; font-size: 11px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
+        感謝您預約晨光漫步早午餐！<br>我們已將訂位明細與地圖連結寄送至您的信箱。<br>座位將為您保留 10 分鐘，期待與您相見。
+      </div>
+
+      <div class="text-center">
+        <button class="btn btn-primary" id="receipt-close-btn" style="width: 100%;">我知道了 OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+          <p>嚴選小農契作食材與精品手沖咖啡，在台北大安區提供一處充滿日光與慢活節奏的早午餐棲所。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">美味菜單</a></li>
+            <li><a href="portfolio.html">日光空間</a></li>
+            <li><a href="process.html">小農溯源</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>美味專區</h3>
+          <ul>
+            <li><a href="reviews.html">饕客評價</a></li>
+            <li><a href="blog.html">晨光手札</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂位</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>聯絡資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區新生南路三段 108 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9988</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> hello@lingercafe.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Linger Cafe & Brunch. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Toggle & Window -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">晨光助理 Linger Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與訂位說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎光臨晨光漫步早午餐！我是您的晨光AI管家，今天想了解店內的「低消規定」、「營業時間」還是「推薦菜單」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set min date of date input to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('book-date').min = today;
+      document.getElementById('book-date').value = today;
+
+      const form = document.getElementById('booking-form');
+      const overlay = document.getElementById('receipt-overlay');
+      const closeBtn = document.getElementById('receipt-close-btn');
+
+      if (form && overlay) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          // Get fields
+          const name = document.getElementById('book-name').value.trim();
+          const phone = document.getElementById('book-phone').value.trim();
+          const date = document.getElementById('book-date').value;
+          const time = document.getElementById('book-time').value;
+          const diners = document.getElementById('book-diners').value;
+          const area = document.getElementById('book-area').value;
+          
+          // Gather notes
+          let notes = [];
+          if (document.getElementById('book-vegan').checked) notes.push("全素");
+          if (document.getElementById('book-gf').checked) notes.push("無麩質");
+          if (document.getElementById('book-pet').checked) notes.push("攜帶毛孩");
+          const notesStr = notes.length > 0 ? notes.join(', ') : "無特殊備註";
+
+          // Set receipt fields
+          document.getElementById('rec-name').textContent = name;
+          document.getElementById('rec-phone').textContent = phone;
+          document.getElementById('rec-date').textContent = date;
+          document.getElementById('rec-time').textContent = time;
+          document.getElementById('rec-diners').textContent = diners + " 位";
+          document.getElementById('rec-area').textContent = area;
+          document.getElementById('rec-notes').textContent = notesStr;
+
+          // Trigger toast
+          if (typeof showToast === 'function') {
+            showToast("預約成功！我們已將訂位確認信件寄送至您的電子信箱。");
+          }
+
+          // Show receipt
+          overlay.classList.add('active');
+        });
+
+        // Close receipt
+        closeBtn.addEventListener('click', function() {
+          overlay.classList.remove('active');
+          form.reset();
+          document.getElementById('book-date').value = today;
+        });
+      }
+    });
+  </script>
+</body>
+</html>

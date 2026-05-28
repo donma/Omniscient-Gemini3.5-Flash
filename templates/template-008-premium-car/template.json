@@ -1,0 +1,21 @@
+{
+  "id": "template-008",
+  "name": "Premium Car - 頂級奢華跑車與豪華智能座駕",
+  "slug": "premium-car",
+  "description": "專為奢華進口超跑、頂級純電座駕展示中心打造的黑金曜石風展示網站。包含車款全景規格切換、互動式配備計算機與賽道試駕預約系統。",
+  "category": "汽車與交通",
+  "tags": ["超跑", "電動車", "精品展示", "曜石黑", "性能美學"],
+  "backgroundMode": "dark",
+  "layoutType": "Product Catalog / 產品展示型",
+  "themeColor": "#e11d48",
+  "features": [
+    "曜石黑極簡奢華跑車動態展牆",
+    "互動式車款動力規格與配備切換",
+    "頂級車款專屬定製選配估價器",
+    "尊榮一對一賽道試駕線上預約系統"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

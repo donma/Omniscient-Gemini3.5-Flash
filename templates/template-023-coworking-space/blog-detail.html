@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 台北夏季新創融資對接會 | 社群動態 | 聚光空間 Focus Space</title>
+  <meta name="description" content="瀏覽聚光空間主辦的2026台北夏季新創融資對接會大綱、邀請的天使基金合夥人名單、一對一對接時間安排及線上預約報名指引。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Blog Detail layout */
+    .blog-detail-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr;
+      gap: 50px;
+      align-items: start;
+    }
+    
+    .blog-post-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .blog-breadcrumbs {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 25px;
+    }
+    
+    .blog-breadcrumbs a {
+      color: var(--text-secondary);
+    }
+    
+    .blog-breadcrumbs a:hover {
+      color: var(--primary-color);
+    }
+    
+    .post-header-meta {
+      margin-bottom: 30px;
+    }
+    
+    .post-header-meta h1 {
+      font-size: 28px;
+      line-height: 1.4;
+      margin-bottom: 15px;
+      color: var(--text-primary);
+    }
+    
+    .post-meta-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    
+    .post-banner-placeholder {
+      height: 320px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      border-radius: var(--border-radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 72px;
+      margin-bottom: 35px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .post-banner-placeholder span {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 15px;
+      color: var(--text-secondary);
+    }
+    
+    .post-body-content {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      text-align: justify;
+    }
+    
+    .post-body-content p {
+      margin-bottom: 24px;
+    }
+    
+    .post-body-content h2 {
+      font-size: 20px;
+      color: var(--primary-color);
+      margin: 35px 0 15px;
+      font-weight: 700;
+    }
+    
+    .post-body-content blockquote {
+      border-left: 5px solid var(--primary-color);
+      padding: 15px 25px;
+      background-color: var(--bg-darker);
+      border-radius: 0 var(--border-radius) var(--border-radius) 0;
+      font-style: italic;
+      color: var(--text-primary);
+      margin: 30px 0;
+      font-weight: 500;
+    }
+    
+    .sidebar-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 30px;
+    }
+    
+    .widget-title {
+      font-size: 18px;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+      font-weight: 700;
+    }
+    
+    .recent-posts-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .recent-post-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    
+    .recent-post-item a {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    
+    .recent-post-item a:hover {
+      color: var(--primary-color);
+    }
+    
+    .recent-post-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    /* Comments */
+    .comments-section {
+      margin-top: 50px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 40px;
+    }
+    
+    .comment-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .comment-item {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .comment-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 18px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+    }
+    
+    .comment-bubble {
+      background-color: var(--bg-color);
+      border-radius: var(--border-radius);
+      padding: 20px 25px;
+      flex: 1;
+      border: 1px solid var(--border-color);
+      border-top-left-radius: 4px;
+    }
+    
+    .comment-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    
+    .comment-meta h4 {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .comment-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    .form-control-booking {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">FOCUS SPACE</span>
+          <span class="logo-sub">聚光空間</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html">共享座位</a></li>
+        <li><a href="service-detail.html">會議室</a></li>
+        <li><a href="portfolio.html">空間實景</a></li>
+        <li><a href="process.html">入駐旅程</a></li>
+        <li><a href="reviews.html">會員好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">一日體驗</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Content Section -->
+  <section class="section-padding" style="padding-top: 40px;">
+    <div class="container">
+      <div class="blog-breadcrumbs">
+        <a href="index.html">首頁</a> &gt; <a href="blog.html">社群動態</a> &gt; <span>融資對接會</span>
+      </div>
+
+      <div class="blog-detail-grid">
+        
+        <!-- Post Content Column -->
+        <article class="blog-post-card">
+          <div class="post-header-meta">
+            <span class="season-badge" style="background-color: var(--primary-color);">社群活動</span>
+            <h1 style="margin-top: 10px;">【活動預告】2026 台北夏季新創融資對接會 @ 聚光空間</h1>
+            <div class="post-meta-icons">
+              <span><i class="fa-regular fa-calendar"></i> 2026-05-22</span>
+              <span><i class="fa-regular fa-user"></i> 社群組長</span>
+              <span><i class="fa-regular fa-comment"></i> 2條評論</span>
+            </div>
+          </div>
+
+          <div class="post-banner-placeholder">
+            <i class="fa-solid fa-bolt"></i>
+            <span>STARTUP ROADSHOW</span>
+          </div>
+
+          <div class="post-body-content">
+            <p>對於絕大多數處於種子期或天使輪階段的硬體及軟體新創團隊來說，尋求早期的發展資金始終是一道難以逾越的坎。主動給創投投遞簡歷往往石沉大海，而高昂的融資對接路演門票也讓早期團隊望而卻步。聚光空間自創立以來，不僅致力於提供信義區最高效的辦公工位，更期盼能為創客社群鋪設起對接商務市場的綠色通道。</p>
+            
+            <p>下週五（2026-05-29）晚上 19:00，我們非常榮幸將在聚光基地二樓的露天創客露台及沙龍室，主辦年度核心社群活動——「2026 台北夏季新創融資對接會」。這是一場完全免費、專為聚光會員及台北優秀新創團隊量身打造的早期融資路演交流會。</p>
+
+            <blockquote>
+              「新創的成功不只靠寫代碼的日夜，更需要精準的資本放大器。聚光空間為您提供與資本零距離對話的實體大本營。」
+            </blockquote>
+
+            <h2>本期邀請的天使基金合夥人名單</h2>
+            <p>本次對接會，我們邀請到了大台北地區活躍的五家新創投資機構：</p>
+            <p>1. <strong>藍海資本 (Blue Ocean Ventures)：</strong>主要關注 AI SaaS 工具、大數據與物聯網早期項目。<br>
+            2. <strong>極客天使 (Geek Angels)：</strong>專門投資軟體外包、獨立遊戲、開源工具等極客團隊。<br>
+            3. <strong>信義創投 (Xinyi Ventures)：</strong>主要偏向跨境電商、大健康與地產科技應用。<br>
+            4. <strong>達盈資本 (Darwin Venture)：</strong>專注台灣早期生技醫療與硬體智能化新創。</p>
+
+            <h2>活動流程與一對一對接環節</h2>
+            <p><strong>第一階段 (19:00 - 20:00)：</strong>新創閃電路演。5 個精選的入駐團隊進行 8 分鐘的現場 Pitch 大賽，由投資合夥人現場提問點評。</p>
+            <p><strong>第二階段 (20:00 - 21:30)：</strong>戶外露台冷餐會與一對一自由對接。每位投資合夥人將在露台的專屬桌椅前落座，所有參會的新創團隊負責人均可攜帶簡報，前來進行 10 分鐘的面對面項目展示與諮詢諮詢。這是一個最直接、最中肯獲取創投實時反饋的黃金機會。</p>
+
+            <h2>報名方式與席位限制</h2>
+            <p>活動完全免費。聚光月租會員可享有前排預留座與一對一優先排隊權利。非會員的新創團隊亦開放限量 15 個參會名額（需在線上預約頁面選定「會議室及活動預約」，大綱備註您的項目簡介與融資階段）。歡迎每一位有夢想、有產品的創客報名參會，讓我們在信義區共同聚光起航。</p>
+          </div>
+
+          <!-- Comments Section -->
+          <div class="comments-section">
+            <h3 style="font-size: 20px; color: var(--primary-color); margin-bottom: 25px;">文章評論 (2)</h3>
+            <ul class="comment-list" id="comments-container">
+              <!-- Comment 1 -->
+              <li class="comment-item">
+                <div class="comment-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="comment-bubble">
+                  <div class="comment-meta">
+                    <h4>王創始人</h4>
+                    <span style="color: var(--text-secondary); font-size: 11px;">2026-05-23 10:20</span>
+                  </div>
+                  <p class="comment-text">非常棒的社群活動！我們上個月剛搬進來固定桌，沒想到這麼快就有機會直接跟藍海資本一對一對接。我們已經準備好 Pitch 簡報了，週五見！</p>
+                </div>
+              </li>
+              <!-- Comment 2 -->
+              <li class="comment-item">
+                <div class="comment-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                <div class="comment-bubble">
+                  <div class="comment-meta">
+                    <h4>劉開發者</h4>
+                    <span style="color: var(--text-secondary); font-size: 11px;">2026-05-23 14:45</span>
+                  </div>
+                  <p class="comment-text">非會員可以報名圍觀學習嗎？剛和幾個朋友在研發一款開源雲原生工具，想去現場聽聽投資人對技術項目的關切點在哪裡。</p>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Add Comment Form -->
+            <div style="background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 30px;">
+              <h3 style="font-size: 18px; margin-bottom: 20px;">發表您的想法</h3>
+              <form id="comment-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                  <input type="text" id="comment-name" class="form-control-booking" placeholder="您的姓名 / 暱稱" required>
+                  <input type="email" id="comment-email" class="form-control-booking" placeholder="您的電子信箱" required>
+                </div>
+                <div style="margin-bottom: 20px;">
+                  <textarea id="comment-msg" class="form-control-booking" rows="4" placeholder="請輸入您想說的話，支持理性創業交流..." style="width: 100%;" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">送出留言</button>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sidebar Widgets Column -->
+        <aside>
+          <!-- Search Widget -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">動態搜尋</h3>
+            <div style="display: flex; gap: 10px;">
+              <input type="text" class="form-control-booking" placeholder="輸入關鍵字..." style="flex: 1;" id="search-input">
+              <button class="btn btn-primary" style="padding: 12px 20px;" onclick="window.showToast('正在為您搜尋社群動態...')"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+          </div>
+
+          <!-- Recent Posts Widget -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">最新動態</h3>
+            <ul class="recent-posts-list">
+              <li class="recent-post-item">
+                <a href="blog-detail.html">2026 台北夏季新創融資對接會 @ 聚光空間</a>
+                <span class="recent-post-date">2026-05-22 | 社群活動</span>
+              </li>
+              <li class="recent-post-item">
+                <a href="blog-detail.html">如何利用 AI 自動化工具重構您的自由職業工作流</a>
+                <span class="recent-post-date">2026-05-12 | 技術沙龍</span>
+              </li>
+              <li class="recent-post-item">
+                <a href="blog-detail.html">擺脫咖啡館宣囂：台北共享空間的深度選位指南</a>
+                <span class="recent-post-date">2026-05-01 | 辦公指南</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Tags Widget -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">熱門標籤</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <span class="season-badge" style="background-color: var(--bg-darker); color: var(--primary-color); cursor: pointer;" onclick="window.showToast('過濾標籤：天使融資')">天使融資</span>
+              <span class="season-badge" style="background-color: var(--bg-darker); color: var(--primary-color); cursor: pointer;" onclick="window.showToast('過濾標籤：SaaS工具')">SaaS工具</span>
+              <span class="season-badge" style="background-color: var(--bg-darker); color: var(--primary-color); cursor: pointer;" onclick="window.showToast('過濾標籤：商業登記')">商業登記</span>
+              <span class="season-badge" style="background-color: var(--bg-darker); color: var(--primary-color); cursor: pointer;" onclick="window.showToast('過濾標籤：市政府站')">市政府站</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FOCUS SPACE</div>
+          <div class="logo-sub">聚光空間</div>
+          <p>座落於台北信義區核心，專為高效創作者、新創團隊與自由職人設計的高彈性現代共享辦公空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">共享座位</a></li>
+            <li><a href="service-detail.html">會議室</a></li>
+            <li><a href="portfolio.html">空間實景</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">會員好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>空間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市信義區基隆路一段 100 號 4 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2766-3300</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@focusspace.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Focus Space. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">社群管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與一日座位預約服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到聚光空間！我是您的線上社群管家。今天想了解關於「共享座位月租方案」、「一日體驗預約」、「會議室包場收費」還是「空間地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Comment submission logic
+    const commentForm = document.getElementById('comment-form');
+    const commentsContainer = document.getElementById('comments-container');
+
+    commentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('comment-name').value.trim();
+      const msg = document.getElementById('comment-msg').value.trim();
+      
+      if (!name || !msg) return;
+
+      const li = document.createElement('li');
+      li.classList.add('comment-item');
+
+      const now = new Date();
+      const dateStr = now.toISOString().split('T')[0] + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+      li.innerHTML = `
+        <div class="comment-avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="comment-bubble">
+          <div class="comment-meta">
+            <h4>${name}</h4>
+            <span style="color: var(--text-secondary); font-size: 11px;">${dateStr}</span>
+          </div>
+          <p class="comment-text">${msg}</p>
+        </div>
+      `;
+
+      commentsContainer.appendChild(li);
+      commentForm.reset();
+
+      if (window.showToast) {
+        window.showToast('評論發表成功！謝謝您的參與。');
+      }
+    });
+  </script>
+</body>
+</html>

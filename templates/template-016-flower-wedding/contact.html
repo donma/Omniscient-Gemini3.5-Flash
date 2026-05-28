@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聯絡我們 | 花樣約定婚禮花藝 Flora Promise</title>
+  <meta name="description" content="獲取花樣約定工作室的聯絡電話、店址、營業時間與詳細交通指引。為保障隱私與諮詢品質，門市採完全預約制。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Contact customized layouts */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-top: 40px;
+      margin-bottom: 60px;
+    }
+    .contact-info-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .info-card-small {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-card-small i {
+      font-size: 28px;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+    }
+    .info-card-small h4 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .info-card-small p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    .transport-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-top: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .transport-box h4 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: var(--primary-color);
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 8px;
+    }
+    .transport-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .transport-list li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      display: flex;
+      gap: 10px;
+    }
+    .transport-list li i {
+      color: var(--accent-color);
+      margin-top: 3px;
+    }
+
+    /* Map Card */
+    .map-placeholder-card {
+      background: linear-gradient(135deg, #e8dacf 0%, #c5a880 100%);
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 350px;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-canvas-visual {
+      border: 1px dashed var(--primary-color);
+      width: 100%;
+      height: 100%;
+      min-height: 310px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      background-color: rgba(255, 251, 247, 0.95);
+      color: var(--text-primary);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .form-control {
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-control:focus {
+      border-color: var(--primary-color);
+      background-color: var(--bg-card);
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .contact-info-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">FLORA PROMISE</span>
+          <span class="logo-sub">Wedding Flowers</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌精神</a></li>
+        <li><a href="services.html">服務方案</a></li>
+        <li><a href="portfolio.html">主題相簿</a></li>
+        <li><a href="process.html">籌備流程</a></li>
+        <li><a href="reviews.html">幸福見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">GET IN TOUCH</span>
+      <h1 class="hero-title">抵達我們的花藝展間</h1>
+      <p class="hero-description">隱身於信義區繁華一隅的預約制花境，靜候每位新人前來勾勒浪漫未來。</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Info Column -->
+        <div>
+          <div class="contact-info-cards">
+            <!-- C1 -->
+            <div class="info-card-small">
+              <i class="fa-solid fa-phone"></i>
+              <h4>服務專線</h4>
+              <p>02-2766-5588</p>
+            </div>
+            <!-- C2 -->
+            <div class="info-card-small">
+              <i class="fa-solid fa-location-dot"></i>
+              <h4>展間地址</h4>
+              <p>台北市信義區忠孝東路五段 280 號 3 樓 (預約制)</p>
+            </div>
+            <!-- C3 -->
+            <div class="info-card-small">
+              <i class="fa-solid fa-clock"></i>
+              <h4>營業時間</h4>
+              <p>週二至週日 10:00 - 19:00 (每週一公休)</p>
+            </div>
+            <!-- C4 -->
+            <div class="info-card-small">
+              <i class="fa-solid fa-envelope"></i>
+              <h4>聯絡信箱</h4>
+              <p>info@florapromise.com</p>
+            </div>
+          </div>
+
+          <!-- Transport -->
+          <div class="transport-box">
+            <h4>詳細交通指引 Transportation</h4>
+            <ul class="transport-list">
+              <li>
+                <i class="fa-solid fa-train"></i>
+                <div>
+                  <strong>搭乘捷運 (MRT)</strong>
+                  <p>捷運永春站 2 號出口出站，步行約 3 分鐘即可抵達；或捷運市政府站 3 號出口，沿忠孝東路步行約 8 分鐘。</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-bus"></i>
+                <div>
+                  <strong>搭乘公車 (Bus)</strong>
+                  <p>搭乘至「松山工農站」或「捷運永春站」下車，步行 1 分鐘內即可達本展間樓下。</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-car"></i>
+                <div>
+                  <strong>自行開車與停車 (Parking)</strong>
+                  <p>建議停放至「信義微風地下停車場」或周邊公有路邊收費車格。出車庫步行約 4 分鐘抵達展間。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Map Column -->
+        <div class="map-placeholder-card">
+          <div class="map-canvas-visual">
+            <i class="fa-solid fa-map-location-dot" style="font-size: 54px; color: var(--primary-color); margin-bottom: 20px;"></i>
+            <h3 style="font-family: var(--font-display); font-size: 22px; color: var(--primary-color); margin-bottom: 8px;">Flora Promise Map</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
+              信義區忠孝東路五段 280 號 3 樓<br>
+              (近松山工農旁，捷運永春站2號出口旁)
+            </p>
+            <div style="display: flex; gap: 10px; justify-content: center; width: 100%;">
+              <button class="btn btn-secondary" onclick="showToast('正在開啟 Google Map 導航連結...')" style="padding: 8px 16px; font-size: 13px;"><i class="fa-solid fa-location-arrow"></i> 開啟地圖導航</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Inquiry Form -->
+      <div class="card" style="max-width: 700px; margin: 0 auto; background-color: var(--bg-darker);">
+        <h3 style="font-size: 26px; text-align: center; margin-bottom: 24px; font-family: var(--font-display);">商務合作與活動諮詢</h3>
+        <form id="contact-form">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="con-name">聯絡大名 *</label>
+              <input type="text" id="con-name" class="form-control" placeholder="請輸入姓名" required>
+            </div>
+            <div class="form-group">
+              <label for="con-email">電子信箱 *</label>
+              <input type="email" id="con-email" class="form-control" placeholder="yourname@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="con-subject">諮詢主題 *</label>
+            <select id="con-subject" class="form-control" required>
+              <option value="">選擇諮詢主題</option>
+              <option value="商務活動花藝">商業活動與精品專櫃花藝展示</option>
+              <option value="品牌合作">品牌跨界聯名與媒體採訪提案</option>
+              <option value="加盟諮詢">加盟與師資培训合作</option>
+              <option value="其它合作">其它合作事項</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label for="con-message">諮詢說明內容 *</label>
+            <textarea id="con-message" class="form-control" rows="5" placeholder="請詳細敘述您的諮詢合作內容與期望時間，我們將由專人於24小時內回覆您..." required></textarea>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary" style="padding: 12px 36px;">送出諮詢訊息 Send Inquiry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FLORA PROMISE</div>
+          <div class="logo-sub">Wedding Flowers</div>
+          <p>高端客製化婚禮花藝會場設計，為每對新人締造夢想中的婚宴舞台，留下永恆的雋永瞬間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌精神</a></li>
+            <li><a href="services.html">服務方案</a></li>
+            <li><a href="portfolio.html">主題相簿</a></li>
+            <li><a href="process.html">籌備流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>顧客服務</h3>
+          <ul>
+            <li><a href="reviews.html">幸福見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>展間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary-color); margin-right: 8px;"></i> 台北市信義區忠孝東路五段 280 號 3 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--primary-color); margin-right: 8px;"></i> 02-2766-5588</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary-color); margin-right: 8px;"></i> info@florapromise.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flora Promise. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">花藝秘書 Flora Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        您好，我是花樣約定的線上花藝小秘書。很高興為您服務！請問您今天想了解「諮詢預約流程」、「低消預算」還是「婚禮設計風格」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('contact-form');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (typeof showToast === 'function') {
+            showToast("聯絡訊息已成功送出！花藝顧問將會於 24 小時內與您聯繫並安排展間諮詢時段。");
+          }
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

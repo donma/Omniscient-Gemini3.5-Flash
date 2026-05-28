@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常見問題 | STUDIO NOIR GALLERY 當代藝術畫廊</title>
+    <meta name="description" content="STUDIO NOIR GALLERY 常見問題：開放時間、票價、導覽預約、停車、無障礙設施及展品拍照規定一次解答。">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="gallery-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="gallery-logo">NOIR<span>.</span>GALLERY</a>
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="gallery-nav-link">首頁</a>
+                <a href="about.html" class="gallery-nav-link">展館理念</a>
+                <a href="services.html" class="gallery-nav-link">展覽目錄</a>
+                <a href="portfolio.html" class="gallery-nav-link">展品畫廊</a>
+                <a href="reviews.html" class="gallery-nav-link">藝評反饋</a>
+                <a href="faq.html" class="gallery-nav-link active">常見問題</a>
+                <a href="booking.html" class="gallery-nav-link">預約導覽</a>
+                <a href="process.html" class="gallery-nav-link">參觀動線</a>
+                <a href="blog.html" class="gallery-nav-link">藝評專欄</a>
+                <a href="contact.html" class="gallery-nav-link">聯絡我們</a>
+            </nav>
+            <button class="gallery-hamburger d-lg-none" id="gallery-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <div class="gallery-overlay" id="gallery-overlay"></div>
+    <div class="gallery-drawer" id="gallery-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="gallery-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="gallery-nav-link">首頁</a>
+        <a href="about.html" class="gallery-nav-link">展館理念</a>
+        <a href="services.html" class="gallery-nav-link">展覽目錄</a>
+        <a href="portfolio.html" class="gallery-nav-link">展品畫廊</a>
+        <a href="reviews.html" class="gallery-nav-link">藝評反饋</a>
+        <a href="faq.html" class="gallery-nav-link active">常見問題</a>
+        <a href="booking.html" class="gallery-nav-link">預約導覽</a>
+        <a href="process.html" class="gallery-nav-link">參觀動線</a>
+        <a href="blog.html" class="gallery-nav-link">藝評專欄</a>
+        <a href="contact.html" class="gallery-nav-link">聯絡我們</a>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section class="py-5" style="background:radial-gradient(circle at top left, rgba(249,115,22,0.07) 0%, #060608 60%); border-bottom:1px solid var(--gallery-border); min-height:36vh; display:flex; align-items:center;">
+            <div class="container">
+                <div class="gallery-breadcrumb"><a href="index.html">首頁</a> / 常見問題</div>
+                <span class="small text-uppercase font-display" style="color:var(--gallery-primary);">// FAQ</span>
+                <h1 class="font-serif text-white display-5 mt-2 mb-3">常見問題</h1>
+                <p class="text-muted" style="max-width:560px;">參觀前您可能想知道的一切——從票務到展覽規定，我們提供完整解答。</p>
+            </div>
+        </section>
+
+        <!-- FAQ Categories -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-8">
+
+                        <!-- Category 1 -->
+                        <h2 class="font-display text-white mb-4" style="font-size:0.85rem; letter-spacing:0.15em; color:var(--gallery-primary) !important;">// 票務與開放時間</h2>
+
+                        <div class="gallery-faq-q" data-faq="1">
+                            開放時間是什麼？
+                            <i class="bi bi-plus fs-5" id="faq-icon-1"></i>
+                        </div>
+                        <div class="gallery-faq-a" id="faq-1">
+                            <strong class="text-white">週二至週日 10:00 — 20:00，最後入場 19:30。</strong>週一固定休館。特殊展覽開幕夜（VIP 開幕沙龍）另行公告時間，請關注官方社群或訂閱電子報。
+                        </div>
+
+                        <div class="gallery-faq-q" data-faq="2">
+                            票價如何？有學生優惠嗎？
+                            <i class="bi bi-plus fs-5" id="faq-icon-2"></i>
+                        </div>
+                        <div class="gallery-faq-a" id="faq-2">
+                            <ul class="mb-0 ps-3">
+                                <li class="mb-1"><strong class="text-white">常設展</strong>：一般票 NT$ 300 ／ 學生票（憑學生證）NT$ 180</li>
+                                <li class="mb-1"><strong class="text-white">特展（如無聲之境）</strong>：一般票 NT$ 450 ／ 學生票 NT$ 280</li>
+                                <li class="mb-1"><strong class="text-white">VIP 開幕夜票</strong>：NT$ 1,500（含餐飲、策展人導讀）</li>
+                                <li><strong class="text-white">語音導覽耳機</strong>：加購 NT$ 150（含中英雙語）</li>
+                            </ul>
+                        </div>
+
+                        <div class="gallery-faq-q" data-faq="3">
+                            我可以在現場直接購票嗎？
+                            <i class="bi bi-plus fs-5" id="faq-icon-3"></i>
+                        </div>
+                        <div class="gallery-faq-a" id="faq-3">
+                            可以，現場設有售票窗口。但特展期間（如「無聲之境」）因 Echo Void 暗房採一人限時制，建議事先於官網預購，以保留優先入場時段。VIP 專場導覽與包場則必須事先於網路預約。
+                        </div>
+
+                        <!-- Category 2 -->
+                        <h2 class="font-display text-white mb-4 mt-5" style="font-size:0.85rem; letter-spacing:0.15em; color:var(--gallery-primary) !important;">// 展覽規定</h2>
+
+                        <div class="gallery-faq-q" data-faq="4">
+                            館內可以拍照攝影嗎？
+                            <i class="bi bi-plus fs-5" id="faq-icon-4"></i>
+                        </div>
+                        <div class="gallery-faq-a" id="faq-4">
+                            一般展區允許個人拍照（請關閉閃光燈）。但部分互動裝置區（包括 Echo Void 暗房及心率光場區）禁止拍照或錄影，以維護其他觀者的沈浸體驗。請遵從現場工作人員指示。商業攝影需事先申請授權，請聯繫 pr@studionoir.com.tw。
+                        </div>
+
+                        <div class="gallery-faq-q" data-faq="5">
+                            可以攜帶飲食入館嗎？
+                            <i class="bi bi-plus fs-5" id="faq-icon-5"></i>
+                        </div>
+                        <div class="gallery-faq-a" id="faq-5">
+                            館內展覽區不開放飲食。館內設有藝術咖啡輕食吧（NOIR CAFÉ），提供精選單品咖啡與展覽主題甜點，位於一樓入口大廳。VIP 包場服務可安排展間內的藝術晚宴，需事先協調。
+                        </div>
+
+                        <!-- Category 3 -->
+                        <h2 class="font-display text-white mb-4 mt-5" style="font-size:0.85rem; letter-spacing:0.15em; color:var(--gallery-primary) !important;">// 無障礙與交通</h2>
+
+                        <div class="gallery-faq-q" data-faq="6">
+                            展館是否提供無障礙設施？
+                            <i class="bi bi-plus fs-5" id="faq-icon-6"></i>
+                        </div>
+                        <div class="gallery-faq-a" id="faq-6">
+                            是的。全館設有無障礙坡道、電梯（可達各展層），並提供輪椅借用服務（須押金 NT$ 500，離館歸還退還）。部分沉浸裝置（Echo Void 暗房）有場地限制，建議行動不便者事先來電詢問工作人員協助。手語導覽服務請提前 3 天預約。
+                        </div>
+
+                        <div class="gallery-faq-q" data-faq="7">
+                            如何前往展館？停車方便嗎？
+                            <i class="bi bi-plus fs-5" id="faq-icon-7"></i>
+                        </div>
+                        <div class="gallery-faq-a" id="faq-7">
+                            <strong class="text-white">大眾運輸：</strong>捷運信義安和站 3 號出口步行 8 分鐘，或搭乘 306 路公車至「信義路五段」站。<br>
+                            <strong class="text-white">停車：</strong>附近為信義區商業地段，建議停至附近百貨地下停車場。展館本身不設停車位。<br>
+                            <strong class="text-white">計程車 / Uber：</strong>可直接導航至「信義區基隆路一段 STUDIO NOIR GALLERY」。
+                        </div>
+
+                        <!-- Category 4 -->
+                        <h2 class="font-display text-white mb-4 mt-5" style="font-size:0.85rem; letter-spacing:0.15em; color:var(--gallery-primary) !important;">// 導覽與特殊服務</h2>
+
+                        <div class="gallery-faq-q" data-faq="8">
+                            VIP 專屬包場導覽如何申請？
+                            <i class="bi bi-plus fs-5" id="faq-icon-8"></i>
+                        </div>
+                        <div class="gallery-faq-a" id="faq-8">
+                            VIP 包場服務提供整館封館、首席策展人親自導讀、藝術晚宴搭配，適合企業招待、藝術收藏家私聚或特殊周年紀念。最低預訂人數 8 人，需至少提前 7 天預約。請至<a href="booking.html" style="color:var(--gallery-primary);">預約導覽頁面</a>填寫需求，或直接致電 02-2550-7777 諮詢。
+                        </div>
+
+                    </div>
+                    <!-- Right Sidebar -->
+                    <div class="col-lg-4">
+                        <div class="gallery-box mb-4 sticky-top" style="top:90px;">
+                            <h3 class="font-display text-white fs-6 mb-3">快速資訊</h3>
+                            <table class="gallery-table">
+                                <tr><td class="text-muted small">開放時間</td><td class="text-white small">週二–日 10:00–20:00</td></tr>
+                                <tr><td class="text-muted small">休館日</td><td class="text-white small">週一（及特殊換展期）</td></tr>
+                                <tr><td class="text-muted small">一般票價</td><td class="text-white small">NT$ 300 – 450</td></tr>
+                                <tr><td class="text-muted small">VIP 導覽</td><td class="text-white small">NT$ 1,500 起</td></tr>
+                                <tr><td class="text-muted small">客服電話</td><td class="text-white small">02-2550-7777</td></tr>
+                                <tr><td class="text-muted small">Email</td><td class="text-white small">info@studionoir.com.tw</td></tr>
+                            </table>
+                            <div class="mt-3">
+                                <a href="booking.html" class="gallery-btn gallery-btn-primary w-100">立即預約</a>
+                                <a href="contact.html" class="gallery-btn gallery-btn-outline w-100 mt-2">聯絡客服</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background:#040405; border-top:1px solid var(--gallery-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="gallery-logo fs-4">NOIR<span>.</span>GALLERY</a>
+                    <p class="text-muted small mt-2">提供高端當代藝術展覽、新媒體數位裝置策劃、以及藝術品VIP投資收藏評估服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">GALLERY OFFICE</h5>
+                    <p class="text-muted small">貴賓策展預約專線：<br><span class="text-white">02-2550-7777</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 STUDIO NOIR GALLERY. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.querySelectorAll('.gallery-faq-q').forEach(q => {
+            q.addEventListener('click', function() {
+                const id = this.dataset.faq;
+                const ans = document.getElementById('faq-' + id);
+                const icon = document.getElementById('faq-icon-' + id);
+                const isOpen = ans.style.display === 'block';
+                ans.style.display = isOpen ? 'none' : 'block';
+                icon.className = isOpen ? 'bi bi-plus fs-5' : 'bi bi-dash fs-5';
+            });
+        });
+    </script>
+</body>
+</html>

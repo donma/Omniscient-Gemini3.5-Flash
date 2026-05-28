@@ -1,0 +1,64 @@
+/* Responsive Styles for Luxury Bar */
+
+@media (max-width: 991px) {
+    .bar-nav-menu {
+        display: none !important;
+    }
+    
+    .hamburger-toggle {
+        display: block;
+    }
+    
+    .hero-title {
+        font-size: 3.2rem;
+    }
+    
+    .section-padding {
+        padding: 70px 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    /* Force grids to single columns */
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .bar-hero {
+        min-height: 550px;
+    }
+    
+    .btn-gold, .btn-outline-gold {
+        padding: 12px 25px;
+        font-size: 0.8rem;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    
+    .review-bubble {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+}

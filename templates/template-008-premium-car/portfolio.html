@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>車款英姿與交車尊榮相簿 | APEX MOTORS</title>
+    <meta name="description" content="瀏覽 APEX MOTORS 旗下超跑的賽道英姿、極速風采與奢華車主交車記錄相簿。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="car-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="car-logo">APEX<span>.</span>MOTORS</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="car-nav-link">首頁</a>
+                <a href="about.html" class="car-nav-link">品牌傳奇</a>
+                <a href="services.html" class="car-nav-link">車款目錄</a>
+                <a href="portfolio.html" class="car-nav-link active">尊榮相簿</a>
+                <a href="reviews.html" class="car-nav-link">車主體驗</a>
+                <a href="faq.html" class="car-nav-link">常見問題</a>
+                <a href="booking.html" class="car-nav-link">預約試駕</a>
+                <a href="process.html" class="car-nav-link">購車流程</a>
+                <a href="blog.html" class="car-nav-link">品牌動態</a>
+                <a href="contact.html" class="car-nav-link">聯絡展間</a>
+            </nav>
+
+            <button class="car-hamburger d-lg-none" id="car-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="car-overlay" id="car-overlay"></div>
+    <div class="car-drawer" id="car-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="car-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="car-nav-link">首頁</a>
+        <a href="about.html" class="car-nav-link">品牌傳奇</a>
+        <a href="services.html" class="car-nav-link">車款目錄</a>
+        <a href="portfolio.html" class="car-nav-link active">尊榮相簿</a>
+        <a href="reviews.html" class="car-nav-link">車主體驗</a>
+        <a href="faq.html" class="car-nav-link">常見問題</a>
+        <a href="booking.html" class="car-nav-link">預約試駕</a>
+        <a href="process.html" class="car-nav-link">購車流程</a>
+        <a href="blog.html" class="car-nav-link">品牌動態</a>
+        <a href="contact.html" class="car-nav-link">聯絡展間</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="car-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>尊榮相簿</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="text-danger small font-display">// Visual Chronicles</span>
+                <h1 class="font-display text-white mt-2 mb-3">APEX 速度光影</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">捕捉超跑馳騁賽道與公路的動態瞬間，以及每位車主接過鑰匙時的尊榮里程碑。</p>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=500" alt="Supercar on Track" class="img-fluid w-100">
+                        <div class="p-3">
+                            <span class="text-danger small font-display">Track Day // 麗寶國際賽道</span>
+                            <h4 class="text-white h6 mt-1 mb-0">APEX V8 賽道單圈測時</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500" alt="Porsche on Road" class="img-fluid w-100">
+                        <div class="p-3">
+                            <span class="text-danger small font-display">Grand Tour // 蘇花公路巡航</span>
+                            <h4 class="text-white h6 mt-1 mb-0">APEX GT 舒適壯遊巡禮</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=500" alt="EV charging" class="img-fluid w-100">
+                        <div class="p-3">
+                            <span class="text-danger small font-display">Technology // 超充旗艦展間</span>
+                            <h4 class="text-white h6 mt-1 mb-0">APEX EV 液冷超充功率展示</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050507; border-top: 1px solid var(--car-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="car-logo fs-4">APEX<span>.</span>MOTORS</a>
+                    <p class="text-muted small mt-2">提供頂級超跑、性能房車與未來純電智能座駕之引進與客製選配服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">GLOBAL HEADQUARTERS</h5>
+                    <p class="text-muted small">尊榮賞車熱線：<br><span class="text-white">02-2550-8888</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 APEX MOTORS. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

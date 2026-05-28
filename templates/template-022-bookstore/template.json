@@ -1,0 +1,43 @@
+{
+  "id": "template-022",
+  "name": "時光書屋",
+  "category": "local-brand",
+  "industry": "bookstore",
+  "theme": "knowledge-hub-paper-brown",
+  "colorScheme": {
+    "primary": "#5d4037",
+    "secondary": "#8d6e63",
+    "accent": "#bf360c",
+    "background": "#fdfbf7",
+    "text": "#2d241e"
+  },
+  "fonts": {
+    "body": "Noto Sans TC",
+    "display": "Outfit"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "minimalist-center-logo-nav",
+    "antique-bookshelves-reading-nook-hero",
+    "editor-picks-events-genres-cafe-info",
+    "book-club-interactive-booking",
+    "reader-journal-blog",
+    "custom-paper-style"
+  ],
+  "targetAudience": "readers-students-intellectuals-creatives",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

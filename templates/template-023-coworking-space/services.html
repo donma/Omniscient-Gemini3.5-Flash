@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>共享座位與方案 | 聚光空間 Focus Space</title>
+  <meta name="description" content="瀏覽聚光空間多元的共享座位與方案，包含一日自由桌體驗券、月租流動共享座位、專屬固定辦公桌以及適合創業團隊的隱私獨立辦公室。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Services Layout */
+    .services-grid-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    
+    .service-item-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+    }
+    
+    .service-item-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .service-item-card.popular {
+      border: 2px solid var(--primary-color);
+    }
+    
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--primary-color);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 15px;
+      border-radius: 12px;
+    }
+    
+    .service-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 22px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .service-item-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    
+    .service-item-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      height: 60px;
+      overflow: hidden;
+    }
+    
+    .service-price-tag {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent-color);
+      margin-bottom: 20px;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 15px;
+    }
+    
+    .service-price-tag span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+    
+    .service-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 25px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+    }
+    
+    .service-features-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .service-features-list i {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 992px) {
+      .services-grid-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .services-grid-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">FOCUS SPACE</span>
+          <span class="logo-sub">聚光空間</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html" class="active">共享座位</a></li>
+        <li><a href="service-detail.html">會議室</a></li>
+        <li><a href="portfolio.html">空間實景</a></li>
+        <li><a href="process.html">入駐旅程</a></li>
+        <li><a href="reviews.html">會員好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">一日體驗</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">WORKSPACE PLANS</span>
+      <h1 class="hero-title">靈活彈性的<span>共享座位與包月方案</span></h1>
+      <p class="hero-description">不論是需要一日自由桌體驗、包月流動共享座位、專屬獨立辦公桌，還是團隊微型獨立辦公室，在此皆能彈性選擇。</p>
+    </div>
+  </section>
+
+  <!-- Services Grid Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="services-grid-list">
+        
+        <!-- Plan 1 -->
+        <div class="service-item-card">
+          <div>
+            <div class="service-icon-box"><i class="fa-solid fa-ticket"></i></div>
+            <h3>自由共享桌一日券</h3>
+            <p>適合偶爾需要專注工作一整天、或是臨時來台北信義區出差的遠端工作者。</p>
+            <div class="service-price-tag">NT$ 300 <span>/ 一日券</span></div>
+            <ul class="service-features-list">
+              <li><i class="fa-solid fa-check"></i> 開放式共享座位</li>
+              <li><i class="fa-solid fa-check"></i> 1Gbps 極速光纖 Wi-Fi</li>
+              <li><i class="fa-solid fa-check"></i> 免費不限量精品咖啡</li>
+              <li><i class="fa-solid fa-check"></i> 隔音電話亭使用權限</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-secondary" style="width: 100%; text-align: center;">立即預約體驗</a>
+        </div>
+
+        <!-- Plan 2 -->
+        <div class="service-item-card popular">
+          <div class="popular-badge">最熱門推薦</div>
+          <div>
+            <div class="service-icon-box"><i class="fa-solid fa-laptop"></i></div>
+            <h3>靈活共享桌月租方案</h3>
+            <p>最受自由職人與獨立開發者歡迎。享有 24 小時自由進出基隆路基地的權利。</p>
+            <div class="service-price-tag">NT$ 4,500 <span>/ 每月</span></div>
+            <ul class="service-features-list">
+              <li><i class="fa-solid fa-check"></i> 24/7 智能卡指紋進出</li>
+              <li><i class="fa-solid fa-check"></i> 享有二樓全靜音專注座</li>
+              <li><i class="fa-solid fa-check"></i> 每月送 8 小時會議室點數</li>
+              <li><i class="fa-solid fa-check"></i> 郵件信箱代收服務</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-primary" style="width: 100%; text-align: center;">立即報名入駐</a>
+        </div>
+
+        <!-- Plan 3 -->
+        <div class="service-item-card">
+          <div>
+            <div class="service-icon-box"><i class="fa-solid fa-chair"></i></div>
+            <h3>專屬固定桌月租方案</h3>
+            <p>擁有專屬的固定工位、個人抽屜收納櫃及人體工學椅。適合有固定工作習慣的人。</p>
+            <div class="service-price-tag">NT$ 6,500 <span>/ 每月</span></div>
+            <ul class="service-features-list">
+              <li><i class="fa-solid fa-check"></i> 專屬個人固定位置</li>
+              <li><i class="fa-solid fa-check"></i> 獨立密碼鎖收納櫃</li>
+              <li><i class="fa-solid fa-check"></i> 每月送 15 小時會議室點數</li>
+              <li><i class="fa-solid fa-check"></i> 公司商業登記地址</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-secondary" style="width: 100%; text-align: center;">立即預約保留</a>
+        </div>
+
+        <!-- Plan 4 -->
+        <div class="service-item-card">
+          <div>
+            <div class="service-icon-box"><i class="fa-solid fa-people-roof"></i></div>
+            <h3>微型獨立團隊辦公室</h3>
+            <p>適合 3-8 人快速成長的新創團隊。擁有完全獨立隔音的隱私門禁辦公室。</p>
+            <div class="service-price-tag">NT$ 12,000 <span>/ 月起</span></div>
+            <ul class="service-features-list">
+              <li><i class="fa-solid fa-check"></i> 完全隔音隱私辦公室</li>
+              <li><i class="fa-solid fa-check"></i> 團隊專屬門禁人臉識別</li>
+              <li><i class="fa-solid fa-check"></i> 不限時使用中型會議室</li>
+              <li><i class="fa-solid fa-check"></i> 免費黑白/彩色影印</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-secondary" style="width: 100%; text-align: center;">申請現場參觀</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FOCUS SPACE</div>
+          <div class="logo-sub">聚光空間</div>
+          <p>座落於台北信義區核心，專為高效創作者、新創團隊與自由職人設計的高彈性現代共享辦公空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">共享座位</a></li>
+            <li><a href="service-detail.html">會議室</a></li>
+            <li><a href="portfolio.html">空間實景</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">會員好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>空間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市信義區基隆路一段 100 號 4 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2766-3300</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@focusspace.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Focus Space. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">社群管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與一日座位預約服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到聚光空間！我是您的線上社群管家。今天想了解關於「共享座位月租方案」、「一日體驗預約」、「會議室包場收費」還是「空間地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

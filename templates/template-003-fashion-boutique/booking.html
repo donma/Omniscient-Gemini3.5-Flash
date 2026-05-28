@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>預約私人沙龍與試衣 | MAISON MINIMAL</title>
+    <meta name="description" content="線上預約 MAISON MINIMAL 旗艦店一對一私人試衣服務、高級手工量身訂製或新季發表沙龍。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Minimalist Center-Logo Nav -->
+    <header class="fashion-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Left links -->
+            <nav class="d-none d-lg-flex gap-2">
+                <a href="index.html" class="fashion-nav-link">首頁</a>
+                <a href="about.html" class="fashion-nav-link">概念</a>
+                <a href="services.html" class="fashion-nav-link">系列</a>
+                <a href="portfolio.html" class="fashion-nav-link">畫冊</a>
+                <a href="reviews.html" class="fashion-nav-link">故事</a>
+            </nav>
+
+            <a href="index.html" class="fashion-logo">M_M</a>
+
+            <!-- Right links -->
+            <nav class="d-none d-lg-flex gap-2">
+                <a href="faq.html" class="fashion-nav-link">問答</a>
+                <a href="booking.html" class="fashion-nav-link active">預約</a>
+                <a href="process.html" class="fashion-nav-link">流程</a>
+                <a href="blog.html" class="fashion-nav-link">專欄</a>
+                <a href="contact.html" class="fashion-nav-link">展間</a>
+            </nav>
+
+            <button class="hamburger-toggle" id="fashion-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="fashion-overlay" id="fashion-overlay"></div>
+    <div class="fashion-drawer" id="fashion-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="fashion-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="fashion-nav-link">首頁</a>
+        <a href="about.html" class="fashion-nav-link">概念</a>
+        <a href="services.html" class="fashion-nav-link">系列</a>
+        <a href="portfolio.html" class="fashion-nav-link">畫冊</a>
+        <a href="reviews.html" class="fashion-nav-link">故事</a>
+        <a href="faq.html" class="fashion-nav-link">問答</a>
+        <a href="booking.html" class="fashion-nav-link active">預約</a>
+        <a href="process.html" class="fashion-nav-link">流程</a>
+        <a href="blog.html" class="fashion-nav-link">專欄</a>
+        <a href="contact.html" class="fashion-nav-link">展間</a>
+    </div>
+
+    <!-- Main -->
+    <main class="fashion-section">
+        <div class="container" style="max-width: 700px;">
+            <nav class="fashion-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>預約服務</span>
+            </nav>
+
+            <div class="p-5 border border-secondary" style="background: var(--fashion-panel);">
+                <div class="text-center mb-4">
+                    <h1 class="font-serif display-6 text-white">私人試衣沙龍預約</h1>
+                    <p class="text-muted small">為了保障您的隱私與舒適度，我們的實體展間採完全預約制。我們將在時段內為您封館提供一對一顧問諮詢。</p>
+                </div>
+
+                <div id="fashion-booking-feedback"></div>
+
+                <form id="fashion-booking-form" class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">姓名</label>
+                        <input type="text" id="booking-name" class="form-control fashion-input" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">聯絡電話</label>
+                        <input type="tel" class="form-control fashion-input" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">期望試衣日期</label>
+                        <input type="date" id="booking-date" class="form-control fashion-input" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small">預期服務項目</label>
+                        <select class="form-select fashion-input" required style="background: black;">
+                            <option value="春夏成衣選購">春夏成衣選購與穿搭</option>
+                            <option value="Bespoke 高級訂製面談">Bespoke 高級手工訂製面談</option>
+                            <option value="大典禮服手工量身">大典禮服手工量身與諮詢</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted small">個人穿衣尺寸與風格需求 (選填)</label>
+                        <textarea class="form-control fashion-input" rows="3" placeholder="例如：身高 168cm / 平時穿 M 號 / 偏好極簡黑色洋裝..."></textarea>
+                    </div>
+                    <div class="col-12 mt-5 text-center">
+                        <button type="submit" class="fashion-btn fashion-btn-white w-100 py-3">遞交預約申請</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050505; border-top: 1px solid var(--fashion-border);">
+        <div class="container">
+            <div class="row g-4 text-center text-md-start">
+                <div class="col-md-4">
+                    <a href="index.html" class="fashion-logo fs-4">MAISON MINIMAL</a>
+                    <p class="text-muted small mt-2">極簡留白，演繹純粹線條的美學大師。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-serif">SHOWROOM</h5>
+                    <p class="text-muted small mb-1">台北市大安區敦化南路一段 200 號</p>
+                    <p class="text-muted small">預約專線：02-2555-9999</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 MAISON MINIMAL. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

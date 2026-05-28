@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見問題 FAQ | 綠脈有機生鮮 Green Vein</title>
+  <meta name="description" content="了解綠脈有機生鮮超市的配送政策、免運門檻、無包裝裸賣規範、有機食材雙重安心認證等常見問答。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* FAQ accordion styling */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .faq-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-header-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+    }
+    .faq-header-btn i {
+      font-size: 16px;
+      color: var(--primary-color);
+      transition: var(--transition);
+    }
+    .faq-content {
+      padding: 0 24px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .faq-item.active {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item.active .faq-header-btn i {
+      transform: rotate(180deg);
+      color: var(--accent-color);
+    }
+    .faq-item.active .faq-content {
+      padding: 0 24px 24px 24px;
+      max-height: 200px;
+    }
+
+    /* Sidebar info */
+    .faq-sidebar-card {
+      background-color: var(--bg-darker);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      text-align: center;
+      height: fit-content;
+      position: sticky;
+      top: 120px;
+    }
+    .faq-sidebar-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .faq-sidebar-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .faq-sidebar-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">GREEN VEIN</span>
+          <span class="logo-sub">Organic Market</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">永續理念</a></li>
+        <li><a href="services.html">生鮮目錄</a></li>
+        <li><a href="portfolio.html">契作地圖</a></li>
+        <li><a href="process.html">配送流程</a></li>
+        <li><a href="reviews.html">大眾好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li style="position: relative; margin-left: 10px;">
+          <a href="booking.html" aria-label="Shopping Cart" style="display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-basket-shopping" style="font-size: 18px;"></i>
+            <span id="cart-count" style="display: none; background-color: var(--accent-color); color: white; font-size: 10px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; text-align: center; line-height: 18px; position: absolute; top: -5px; right: -12px;">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">FAQ</span>
+      <h1 class="hero-title">永續消費問答 FAQ</h1>
+      <p class="hero-description">為您解答關於生鮮配送、減塑裸賣與農藥快檢的常見疑問，開啟安心的健康之旅。</p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="faq-layout">
+        <!-- Accordion Side -->
+        <div class="faq-accordion">
+          <!-- Q1 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q1. 綠脈如何確保蔬菜完全沒有農藥殘留？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              我們實行「雙重把關機制」。首先，所有契作農地均具備國家有機驗證（如慈心有機驗證）。其次，每天清晨蔬菜直達超市後，我們的無毒檢測實驗室會隨機進行批次快檢，進行 381 項常見農藥殘留分析，檢驗結果完全零殘留後方可上架。
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q2. 宅配的配送範圍、運費及配送時段為何？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              我們目前提供大台北地區（台北市全區、新北市板橋、中永和、三重、新店、汐止等區）的低溫冷鏈宅配。訂單滿 NT$ 800 即享免運；未滿低消酌收 NT$ 150 冷藏配送費。可選擇早上時段（09:00 - 13:00）或下午時段（14:00 - 18:00）送達。
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q3. 無包裝裸賣專區有什麼限制？沒有容器怎麼辦？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              裸賣專區的藜麥、穀物與堅果無包裝販售。非常鼓勵您攜帶自家的乾淨玻璃罐、密封盒或環保布袋前來秤重。若您忘記攜帶，店內也提供「容器共享站」，您可以租借我們已高溫消毒的二手玻璃瓶，或是購買回收再利用的牛皮紙袋。
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q4. 自備容器裸賣商品，如何計算折扣？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              為推廣減塑生活，自備容器（不限材質，只要能重用即可）購買裸賣商品，每 100g 均享 NT$ 5 的綠色減碳折扣。結帳時收銀員會先扣除您瓶罐的皮重，並將折扣金額直接從總價中扣除。
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q5. 超市有販售一次性塑料購物袋嗎？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              綠脈是一家「減塑承諾超市」，我們不主動販售一次性塑料購物袋。若您臨時需要購物袋，我們提供「重用環保提袋租借服務」（押金 NT$ 20，下次歸還時退還全額押金），或是免費提供回收再利用的乾淨紙箱裝箱。
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q6. 是否提供線上訂購、門市自取服務？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              提供！您可直接在「線上訂購」頁面選購商品，配送方式選擇「門市自取」，並指定自取日期與時間。我們將為您免費打包（使用回收紙袋裝箱），自取不收任何服務費用。
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Side -->
+        <div class="faq-sidebar-card">
+          <i class="fa-solid fa-shield-heart" style="font-size: 40px; color: var(--primary-color); margin-bottom: 20px;"></i>
+          <h3>還需要其它解答？</h3>
+          <p>不論是特殊的低碳飲食搭配，還是對於配送時段有變更需求，我們都樂意在線為您解答。</p>
+          <a href="contact.html" class="btn btn-primary" style="width: 100%;">聯絡我們 Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GREEN VEIN</div>
+          <div class="logo-sub">Organic Market</div>
+          <p>嚴選契作小農生鮮食材，倡導零廢棄減塑裸賣生活，為台北居民帶來綠色無毒健康滋味。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">永續理念</a></li>
+            <li><a href="services.html">生鮮目錄</a></li>
+            <li><a href="portfolio.html">契作地圖</a></li>
+            <li><a href="process.html">配送流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">大眾好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂購</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>門市資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--bg-darker); margin-right: 8px;"></i> 台北市大安區和平東路二段 46 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--bg-darker); margin-right: 8px;"></i> 02-2368-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--bg-darker); margin-right: 8px;"></i> service@greenvein.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Green Vein Organic Market. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">健康管家 Green Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與宅配說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到綠脈有機生鮮！我是您的線上健康管家，今天想了解關於「免運配送門檻」、「自備容器裸賣折扣」還是「蔬菜有機認證」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const items = document.querySelectorAll('.faq-item');
+
+      items.forEach(item => {
+        const btn = item.querySelector('.faq-header-btn');
+        btn.addEventListener('click', function() {
+          const isActive = item.classList.contains('active');
+          
+          items.forEach(i => i.classList.remove('active'));
+
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

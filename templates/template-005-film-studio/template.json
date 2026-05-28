@@ -1,0 +1,21 @@
+{
+  "id": "template-005",
+  "name": "Film Studio - 獨立電影工作室與寬螢幕視覺畫冊",
+  "slug": "film-studio",
+  "description": "電影感純黑背景搭配紅點錄影指示燈（#ff3b30）視覺。採用 21:9 寬螢幕劇照作品牆與滿版全螢幕導航選單。適用於獨立導演、商業廣告攝影棚、後期製作團隊與影音工作室。",
+  "category": "創意設計",
+  "tags": ["影音工作室", "電影感", "純黑色", "作品牆", "全螢幕選單"],
+  "backgroundMode": "dark",
+  "layoutType": "Masonry / Portfolio 作品牆",
+  "themeColor": "#ff3b30",
+  "features": [
+    "滿版全螢幕覆蓋式導航選單 (Overlay Fullscreen Menu)",
+    "21:9 寬螢幕電影感劇照與影音 Reel 展示",
+    "動態影片播放彈窗模擬器",
+    "攝製器材清單與導演評估預約系統"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

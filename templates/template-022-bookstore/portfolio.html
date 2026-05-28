@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>店長選書 | 時光書屋 Time Bookstore</title>
+  <meta name="description" content="瀏覽時光書屋本季店長選書圖鑑。涵蓋西方哲學、地方文學、世界歷史及生活美學。支持深度閱讀，拒絕快餐碎片。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Portfolio Styling */
+    .filter-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 10px 24px;
+      font-weight: 700;
+      border-radius: var(--border-radius);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+    
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    
+    .portfolio-card {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .portfolio-img-wrap {
+      height: 240px;
+      background: linear-gradient(135deg, #f5f0e6 0%, #e8e2d5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--primary-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .portfolio-img-wrap i {
+      font-size: 56px;
+      margin-bottom: 12px;
+    }
+    
+    .portfolio-img-wrap span {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      opacity: 0.8;
+    }
+    
+    .portfolio-genre-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--accent-color);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .portfolio-info {
+      padding: 25px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .portfolio-info h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    
+    .portfolio-info .author {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 15px;
+    }
+    
+    .portfolio-info .rec-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      background-color: var(--bg-darker);
+      padding: 15px;
+      border-radius: 4px;
+      border-left: 3px solid var(--primary-color);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    
+    .portfolio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 15px;
+      font-size: 12px;
+      color: var(--secondary-color);
+      font-weight: 700;
+    }
+
+    @media (max-width: 992px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Centered Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">TIME BOOKSTORE</span>
+          <span class="logo-sub">時光書屋</span>
+        </a>
+      </div>
+      <div class="nav-row-links">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於宗旨</a></li>
+          <li><a href="services.html">沙龍講座</a></li>
+          <li><a href="portfolio.html" class="active">店長選書</a></li>
+          <li><a href="process.html">選書旅程</a></li>
+          <li><a href="reviews.html">讀者好評</a></li>
+          <li><a href="faq.html">常見問題</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+          <li>
+            <a href="booking.html" class="btn btn-accent" style="color: white; padding: 6px 18px; font-size: 13px; display: inline-block;">線上預約</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">EDITOR'S SELECTIONS</span>
+      <h1 class="hero-title">本季時光<span>主題選書圖鑑</span></h1>
+      <p class="hero-description">不賣無謂的排行榜暢銷書。每一本列在此處的作品，皆經過店長親自翻閱，認可其具有啟迪思維的永恆價值。</p>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="section-padding">
+    <div class="container">
+      <!-- Filter Controls -->
+      <div class="filter-wrap">
+        <button class="filter-btn active" data-filter="all">全部選書</button>
+        <button class="filter-btn" data-filter="philosophy">哲學思想</button>
+        <button class="filter-btn" data-filter="literature">台灣文學</button>
+        <button class="filter-btn" data-filter="history">歷史社會</button>
+        <button class="filter-btn" data-filter="lifestyle">生活美學</button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="portfolio-grid" id="portfolio-grid">
+        <!-- Book 1 -->
+        <div class="portfolio-card" data-genre="philosophy">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-book-open"></i>
+            <span>《時間的質地》</span>
+            <div class="portfolio-genre-badge">哲學思想</div>
+          </div>
+          <div class="portfolio-info">
+            <div>
+              <h3>《時間的質地》</h3>
+              <p class="author">徐明 著 / 時光出版</p>
+              <p class="rec-text">「梳理奧古斯丁到現象學的時間觀點。對抗快節奏碎片化時代，指引我們尋回個人心靈秩序的哲學好書。」</p>
+            </div>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-feather-pointed"></i> 店長徐明親筆薦</span>
+              <span>庫存：常備現貨</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book 2 -->
+        <div class="portfolio-card" data-genre="literature">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-pen-fancy"></i>
+            <span>《溫州街的暮色》</span>
+            <div class="portfolio-genre-badge">台灣文學</div>
+          </div>
+          <div class="portfolio-info">
+            <div>
+              <h3>《溫州街的暮色》</h3>
+              <p class="author">陳雅文 著 / 獨立發行</p>
+              <p class="rec-text">「書寫台北公館台大周邊的老屋、落葉與文人故事。筆觸極其細膩溫婉，是地方文藝愛好者必藏的作品。」</p>
+            </div>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-heart"></i> 文青讀者熱薦</span>
+              <span>庫存：限量珍本</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book 3 -->
+        <div class="portfolio-card" data-genre="history">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-landmark"></i>
+            <span>《紙張與人類文明》</span>
+            <div class="portfolio-genre-badge">歷史社會</div>
+          </div>
+          <div class="portfolio-info">
+            <div>
+              <h3>《紙張與人類文明》</h3>
+              <p class="author">約翰·米勒 著 / 譯林</p>
+              <p class="rec-text">「紙張是如何改變我們傳播思想的方式？從蔡倫造紙到電子時代，一部極其震撼的媒介技術文化演進史。」</p>
+            </div>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-earth-americas"></i> 媒介史經典</span>
+              <span>庫存：常備現貨</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book 4 -->
+        <div class="portfolio-card" data-genre="lifestyle">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-compass"></i>
+            <span>《極簡閱讀生活》</span>
+            <div class="portfolio-genre-badge">生活美學</div>
+          </div>
+          <div class="portfolio-info">
+            <div>
+              <h3>《極簡閱讀生活》</h3>
+              <p class="author">山下健二 著 / 悅讀</p>
+              <p class="rec-text">「教導我們如何在物慾橫流與垃圾信息充斥的年代，規劃個人極簡閱讀空間，尋回純粹求知欲的實操手册。」</p>
+            </div>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-wand-magic-sparkles"></i> 空間規劃指引</span>
+              <span>庫存：常備現貨</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book 5 -->
+        <div class="portfolio-card" data-genre="philosophy">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-brain"></i>
+            <span>《論語言與沉默》</span>
+            <div class="portfolio-genre-badge">哲學思想</div>
+          </div>
+          <div class="portfolio-info">
+            <div>
+              <h3>《論語言與沉默》</h3>
+              <p class="author">喬治·斯坦納 著 / 聯經</p>
+              <p class="rec-text">「探討二戰後文學、哲學與語言如何面對無法言說的黑暗。思想極其深沉，適合有一定人文背景的讀者深夜品讀。」</p>
+            </div>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-quote-left"></i> 深度思辨經典</span>
+              <span>庫存：二手良品</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book 6 -->
+        <div class="portfolio-card" data-genre="literature">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-tree"></i>
+            <span>《山丘上的青田街》</span>
+            <div class="portfolio-genre-badge">台灣文學</div>
+          </div>
+          <div class="portfolio-info">
+            <div>
+              <h3>《山丘上的青田街》</h3>
+              <p class="author">廖培安 著 / 漫步</p>
+              <p class="rec-text">「以台北日式木構造宿舍群為背景的中篇小說集。用溫潤的魔幻寫實筆法，寫下歷史洪流中個人的離合悲歡。」</p>
+            </div>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-tree"></i> 台北老屋意象</span>
+              <span>庫存：限量珍本</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">TIME BOOKSTORE</div>
+          <div class="logo-sub">時光書屋</div>
+          <p>座落於台北溫州街靜謐巷弄的人文角落，結合選書、獨立出版、學術沙龍與手沖咖啡的複合式閱讀空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">沙龍講座</a></li>
+            <li><a href="portfolio.html">店長選書</a></li>
+            <li><a href="process.html">選書旅程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">讀者好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>書屋資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區溫州街 48 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2365-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@timebookstore.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Time Bookstore. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">書房小助理</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與沙龍講座報名服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到時光書屋！我是您的線上書房小助理。今天想了解關於「近期沙龍講座報名」、「二樓讀書座預約」、「手沖咖啡菜單」還是「二手古舊書估價流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Filtering logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+    
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.getAttribute('data-filter');
+        
+        portfolioCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-genre') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

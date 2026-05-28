@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歷屆搖擺瞬間與震撼雷射相簿 | AURA MUSIC FESTIVAL</title>
+    <meta name="description" content="瀏覽 AURA 音樂祭歷年精采相簿。包含萬人舞台大合唱、深夜電子雷射秀與煙火盛典照片。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fest-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="fest-logo">AURA<span>.</span>FEST</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="fest-nav-link">首頁</a>
+                <a href="about.html" class="fest-nav-link">綠色永續</a>
+                <a href="services.html" class="fest-nav-link">舞台卡司</a>
+                <a href="portfolio.html" class="fest-nav-link active">歷屆相簿</a>
+                <a href="reviews.html" class="fest-nav-link">樂迷分享</a>
+                <a href="faq.html" class="fest-nav-link">常見問題</a>
+                <a href="booking.html" class="fest-nav-link">預約購票</a>
+                <a href="process.html" class="fest-nav-link">交通入場</a>
+                <a href="blog.html" class="fest-nav-link">最新動態</a>
+                <a href="contact.html" class="fest-nav-link">聯絡主辦</a>
+            </nav>
+
+            <button class="fest-hamburger d-lg-none" id="fest-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="fest-overlay" id="fest-overlay"></div>
+    <div class="fest-drawer" id="fest-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="fest-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="fest-nav-link">首頁</a>
+        <a href="about.html" class="fest-nav-link">綠色永續</a>
+        <a href="services.html" class="fest-nav-link">舞台卡司</a>
+        <a href="portfolio.html" class="fest-nav-link active">歷屆相簿</a>
+        <a href="reviews.html" class="fest-nav-link">樂迷分享</a>
+        <a href="faq.html" class="fest-nav-link">常見問題</a>
+        <a href="booking.html" class="fest-nav-link">預約購票</a>
+        <a href="process.html" class="fest-nav-link">交通入場</a>
+        <a href="blog.html" class="fest-nav-link">最新動態</a>
+        <a href="contact.html" class="fest-nav-link">聯絡主辦</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="fest-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>歷屆相簿</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--fest-secondary);">// Captured Resonance</span>
+                <h1 class="font-display text-white mt-2 mb-3">現場震撼瞬間</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">回顧萬人雙手揮舞、雷射縱橫夜空的魔幻光影，感受我們共同創造的超現實聲波記憶。</p>
+            </div>
+
+            <!-- Grid -->
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="p-2 border border-secondary" style="background: var(--fest-panel); border-radius: 8px;">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500" alt="Concert crowds" class="img-fluid w-100 rounded">
+                        <div class="p-3">
+                            <span class="small font-display" style="color: var(--fest-secondary);">Main Arena // 主舞台萬人海</span>
+                            <h4 class="text-white h6 mt-1 mb-0">週六深夜電子音樂壓軸大合唱</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="p-2 border border-secondary" style="background: var(--fest-panel); border-radius: 8px;">
+                        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=500" alt="Laser show" class="img-fluid w-100 rounded">
+                        <div class="p-3">
+                            <span class="small font-display" style="color: var(--fest-secondary);">Lasers & Vibe // 雷射交錯</span>
+                            <h4 class="text-white h6 mt-1 mb-0">3D 全彩霓虹光束夜空切割演出</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="p-2 border border-secondary" style="background: var(--fest-panel); border-radius: 8px;">
+                        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500" alt="Festival stage" class="img-fluid w-100 rounded">
+                        <div class="p-3">
+                            <span class="small font-display" style="color: var(--fest-secondary);">ECHO Stage // 獨立舞台</span>
+                            <h4 class="text-white h6 mt-1 mb-0">黃昏時分獨立樂團與草地樂迷</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #040306; border-top: 1px solid var(--fest-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="fest-logo fs-4">AURA<span>.</span>FEST</a>
+                    <p class="text-muted small mt-2">大型戶外音樂祭與獨立電音盛典，三天三夜極限搖擺。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">FESTIVAL OFFICE</h5>
+                    <p class="text-muted small">票務與招商服務熱線：<br><span class="text-white">02-2550-6666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 AURA FESTIVAL. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

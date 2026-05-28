@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於宗旨 | 禾光農場 Golden Ray Farm</title>
+  <meta name="description" content="深入了解禾光農場的自然草生農法耕作理念、大安示範園區環境設施、及我們如何守護生態多樣性。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom About page styling */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+    
+    .about-canvas-visual {
+      background: linear-gradient(135deg, #388e3c 0%, #8d6e63 100%);
+      border-radius: var(--border-radius);
+      height: 400px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .about-canvas-visual i {
+      font-size: 100px;
+      color: #ffffff;
+      opacity: 0.9;
+    }
+
+    .timeline-container {
+      position: relative;
+      max-width: 800px;
+      margin: 60px auto 0;
+      padding-left: 30px;
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -42px;
+      top: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      border: 4px solid var(--primary-color);
+    }
+
+    .timeline-year {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+
+    .timeline-content h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-content p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .campus-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .campus-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .campus-img-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, #e5ecd8 0%, #dbe5dd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .campus-img-placeholder i {
+      font-size: 48px;
+      color: var(--primary-color);
+      opacity: 0.7;
+    }
+
+    .campus-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .about-split {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .campus-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GOLDEN RAY</span>
+          <span class="logo-sub">禾光農場</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html" class="active">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="portfolio.html">四季圖鑑</a></li>
+        <li><a href="process.html">配送故事</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">線上預約</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">ABOUT GOLDEN RAY</span>
+      <h1 class="hero-title">讓都市家庭重新<span>擁抱泥土與收穫</span></h1>
+      <p class="hero-description">禾光農場成立於 2024 年，以「食農共學、土地永續」為使命，在城市邊緣搭建起大自然與家庭餐桌間最乾淨的橋樑。</p>
+    </div>
+  </section>
+
+  <!-- Core Story Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="about-split">
+        <div>
+          <span class="hero-subtitle">OUR PHILOSOPHY</span>
+          <h2 style="font-size: 32px; margin-bottom: 20px;">誠實對待土地，土地便會加倍回饋美味</h2>
+          <p style="margin-bottom: 20px;">現代高密度的溫室與農藥耕作，雖然縮短了作物的成熟週期，卻也讓食物失去了原本該有的濃郁風味與礦物質營養，更對土壤生態造成了長久的破壞。</p>
+          <p style="margin-bottom: 20px;">禾光農場秉持「無毒草生、生物多樣性」的自然理念。我們花費兩年時間進行大安示範區的土質改良，運用落葉堆肥取代化學氮肥，並保留田野雜草以維持根系微生態。我們拒絕使用任何基因重組防腐劑，保證所有配送至家庭的蔬菜箱，均為帶有泥土芬芳、清晨手工採摘的旬味生鮮，讓都市的下一代大膽赤腳走進田野，觸摸生命力的本源。</p>
+          <a href="services.html" class="btn btn-primary" style="margin-top: 15px;">前往查看體驗項目</a>
+        </div>
+        <div class="about-canvas-visual">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+      </div>
+
+      <!-- Campus Environment -->
+      <div class="page-intro" style="margin-top: 60px;">
+        <h2>臥龍街示範區<span>農場設施</span></h2>
+        <p>配置符合生態保育的雨水回收池、無毒網室及親子食農手作窯烤區。</p>
+      </div>
+
+      <div class="campus-gallery">
+        <div class="campus-card">
+          <div class="campus-img-placeholder"><i class="fa-solid fa-wheat-awn"></i></div>
+          <div class="campus-info">
+            <h3 style="font-size: 18px; margin-bottom: 8px;">防蟲透氣溫室區</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">配置細孔防蟲網防護罩，不需噴農藥，保護有機番茄及草莓免受果實蠅啃咬。</p>
+          </div>
+        </div>
+
+        <div class="campus-card">
+          <div class="campus-img-placeholder"><i class="fa-solid fa-cloud-rain"></i></div>
+          <div class="campus-info">
+            <h3 style="font-size: 18px; margin-bottom: 8px;">雨水收集滴灌系統</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">收集雨水並結合竹林山泉，透過地下滴灌管線精準給水，比傳統噴灌節水達 40%。</p>
+          </div>
+        </div>
+
+        <div class="campus-card">
+          <div class="campus-img-placeholder"><i class="fa-solid fa-fire"></i></div>
+          <div class="campus-info">
+            <h3 style="font-size: 18px; margin-bottom: 8px;">親子土窯柴燒區</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">使用農場修剪的荔枝木，週末提供窯烤披薩、烤地瓜等親子野炊食農體驗。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Timeline -->
+      <div class="page-intro" style="margin-top: 80px;">
+        <h2>我們的<span>生態足跡</span></h2>
+        <p>每一步我們都堅持與自然同行，將綠色永續深植於這片土地之中。</p>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-content">
+            <h3>禾光示範農區開創</h3>
+            <p>於台北市大安區臥龍街正式整地開張，進行落葉堆肥循環土質養護，推廣城市農園教育。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2025</div>
+          <div class="timeline-content">
+            <h3>推出每週「旬味蔬菜箱」配送</h3>
+            <p>與在地契作小農合作，全面實施381項農藥零殘留雙重檢驗，每週冷鏈直達台北市上百個家庭餐桌。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2026</div>
+          <div class="timeline-content">
+            <h3>食農共學計畫累計破萬人次</h3>
+            <p>獲得環保綠色推廣貢獻獎，成功舉辦數百場「一日農夫採果」與「落葉堆肥泥土課」，讓綠色種子在孩子心中萌芽。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GOLDEN RAY</div>
+          <div class="logo-sub">禾光農場</div>
+          <p>以質樸大地色調與長卷軸土地故事為基礎，倡導「地產地消、自然農法」，為台北家庭提供最安心新鮮的有機生鮮配送與親子食農教育。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">四季圖鑑</a></li>
+            <li><a href="process.html">配送故事</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>農場資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區臥龍街 188 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2732-5566</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@goldenrayfarm.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Ray Farm. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">田園小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與蔬菜箱訂閱說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到禾光農場！我是您的線上田園小管家。今天想了解關於「旬味有機蔬菜箱定價」、「本季草莓番茄採摘」還是「週末親子手作DIY體驗時間」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

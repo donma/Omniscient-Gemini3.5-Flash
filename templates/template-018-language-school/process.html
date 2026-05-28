@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學習路徑 | 啟航語文學院 Vanguard Language Academy</title>
+  <meta name="description" content="了解啟航語文學院的入學學習路徑。從AI程度分級、1對1諮詢、雙向互動課程到定期成效評估，四步驟確保高成效。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Process path layout */
+    .process-timeline {
+      position: relative;
+      margin: 40px 0;
+    }
+
+    .process-step-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 30px;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .process-step-item::after {
+      content: '';
+      position: absolute;
+      left: 40px;
+      top: 80px;
+      bottom: -60px;
+      width: 40px;
+      border-left: 4px dashed var(--border-color);
+      z-index: 1;
+    }
+
+    .process-step-item:last-child::after {
+      display: none;
+    }
+
+    .step-number-badge {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      z-index: 2;
+    }
+
+    .process-step-item:nth-child(even) .step-number-badge {
+      background-color: var(--secondary-color);
+      color: var(--text-primary);
+    }
+
+    .step-content-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 35px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .step-content-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-content-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .step-content-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .process-step-item {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+      }
+      .step-number-badge {
+        margin: 0 auto;
+      }
+      .process-step-item::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">VANGUARD</span>
+          <span class="logo-sub">啟航語文學院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">核心課程</a></li>
+        <li><a href="portfolio.html">學員佳績</a></li>
+        <li><a href="process.html" class="active">學習路徑</a></li>
+        <li><a href="reviews.html">好評見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">免費預約試聽</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">LEARNING JOURNEY</span>
+      <h1 class="hero-title">高效率四步<span>學習路徑</span></h1>
+      <p class="hero-description">以科學化測驗與雙軌合授課程為核心，我們制訂了清晰的四步驟路徑，陪伴您精準達成外語目標。</p>
+    </div>
+  </section>
+
+  <!-- Process Steps List -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="process-timeline">
+        
+        <!-- Step 1 -->
+        <div class="process-step-item">
+          <div class="step-number-badge">01</div>
+          <div class="step-content-card">
+            <h3>線上自測與免費預約</h3>
+            <p>使用啟航研發的 5 分鐘 AI 文法聽力自測，初步定位您的 CEFR 英語分級（A1-C2）。接著在線上預約 45 分鐘的「實體外籍師資體驗課」，挑選最方便前來大安分校的時段。</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="process-step-item">
+          <div class="step-number-badge">02</div>
+          <div class="step-content-card">
+            <h3>顧問一對一客製分析</h3>
+            <p>親臨大安分校參與 45 分鐘體驗課。課後由專業課程顧問提供一對一學習計畫分析，根據您的個人學習痛點（如口說打結、多益閱讀寫不完、雅思作文無架構）與預算規劃，媒合最適方案。</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="process-step-item">
+          <div class="step-number-badge">03</div>
+          <div class="step-content-card">
+            <h3>中外雙師沉浸式授課</h3>
+            <p>正式入學開課！外師口說引導建立大膽開口直覺，中師文法與檢定解題保證考分。搭配隨堂紙本教材與專屬線上影音回放系統，課後由一對一助教親自批改修正您的語音與文法作業。</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="process-step-item">
+          <div class="step-number-badge">04</div>
+          <div class="step-content-card">
+            <h3>定期模考與金色達標</h3>
+            <p>每季安排官方規格的多益/雅思仿真模擬考，精準評估進度。對於檢定保證班學員，我們承諾若模考不達標，將提供免費加堂輔導或下期免費重聽，全力守護您的金色證照目標！</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">VANGUARD</div>
+          <div class="logo-sub">啟航語文學院</div>
+          <p>明亮活力黃藍色彩對比、透明化學費方案，專注於提供真正高成效的兒童美語、出國留學檢定與成人商務英語培訓。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌故事</a></li>
+            <li><a href="services.html">核心課程</a></li>
+            <li><a href="portfolio.html">學員佳績</a></li>
+            <li><a href="process.html">學習路徑</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>學員服務</h3>
+          <ul>
+            <li><a href="reviews.html">好評見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約試聽</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大安旗艦分校</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 88 號 2 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> info@vanguard-language.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vanguard Language Academy. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">啟航課程顧問小助手</div>
+        <div class="chat-header-subtitle">在線即時回覆學費方案與試聽時段</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到啟航語文學院！我是您的線上課程顧問。想了解關於「學費方案對照」、「線上程度分班自測」還是「免費試聽體驗時段」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

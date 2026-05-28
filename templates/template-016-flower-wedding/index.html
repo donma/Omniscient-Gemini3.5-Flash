@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>花樣約定婚禮花藝 Flora Promise | 台北奢華高階婚禮會場佈置</title>
+  <meta name="description" content="花樣約定 Flora Promise 提供高階客製化婚禮花藝設計、美式戶外婚禮佈置、精緻手工新娘捧花與宴會道具租借。信義區預約制展間，為您締造浪漫永恆的誓言瞬間。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Home page specific styles */
+    .home-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fbf5ee 0%, #fffbf7 100%);
+      padding-top: 100px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-visual {
+      background: linear-gradient(135deg, #e8dacf 0%, #d49b99 100%);
+      border-radius: var(--border-radius);
+      height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      padding: 30px;
+      position: relative;
+    }
+    .hero-decor-frame {
+      border: 1px dashed rgba(255,255,255,0.6);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      color: white;
+    }
+    .hero-decor-frame h3 {
+      font-size: 32px;
+      color: white;
+      margin-bottom: 15px;
+    }
+    .hero-decor-frame p {
+      font-size: 14px;
+      opacity: 0.9;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    
+    /* Themes section */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 50px;
+    }
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .theme-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    .theme-card-img {
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .theme-card:nth-child(1) .theme-card-img { background: linear-gradient(135deg, #fbf5ee 0%, #e8dacf 100%); }
+    .theme-card:nth-child(2) .theme-card-img { background: linear-gradient(135deg, #fbf5ee 0%, #d49b99 100%); }
+    .theme-card:nth-child(3) .theme-card-img { background: linear-gradient(135deg, #e8dacf 0%, #c5a880 100%); }
+    
+    .theme-card-img i {
+      font-size: 64px;
+      color: var(--text-primary);
+      opacity: 0.8;
+      transition: var(--transition);
+    }
+    .theme-card:hover .theme-card-img i {
+      transform: scale(1.1);
+      color: var(--accent-color);
+    }
+    .theme-card-content {
+      padding: 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .theme-title {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .theme-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .theme-link {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Philosophy Section */
+    .philosophy-section {
+      background-color: var(--bg-darker);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .philosophy-quote {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-style: italic;
+      color: var(--accent-color);
+      border-left: 2px solid var(--primary-color);
+      padding-left: 24px;
+      margin: 30px 0;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+      .home-hero {
+        padding-top: 120px;
+      }
+      .hero-visual {
+        height: 300px;
+      }
+      .themes-grid {
+        grid-template-columns: 1fr;
+      }
+      .philosophy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">FLORA PROMISE</span>
+          <span class="logo-sub">Wedding Flowers</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌精神</a></li>
+        <li><a href="services.html">服務方案</a></li>
+        <li><a href="portfolio.html">主題相簿</a></li>
+        <li><a href="process.html">籌備流程</a></li>
+        <li><a href="reviews.html">幸福見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="home-hero">
+    <div class="container">
+      <div class="hero-split">
+        <div>
+          <span class="hero-subtitle">Bespoke Wedding Flowers</span>
+          <h1 class="hero-title">締造您夢想中的<br>唯美婚禮花境</h1>
+          <p class="hero-description">我們相信，花朵是愛情的無聲誓言。花樣約定為您量身規劃專屬主題花藝會場佈置，將法式優雅與美式自然的浪漫層次，完美展現於您神聖的誓約瞬間。</p>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="booking.html" class="btn btn-primary">預約免費諮詢 Booking</a>
+            <a href="services.html" class="btn btn-secondary">瀏覽方案與計價 Estimate</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-decor-frame">
+            <i class="fa-solid fa-heart" style="font-size: 32px; margin-bottom: 20px;"></i>
+            <h3>Flora Promise</h3>
+            <p>Romantic Custom Flowers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Themes Showcase Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>婚禮主題設計 Themes</h2>
+        <p>為不同風格的新人們，精心打造獨一無二的專屬浪漫色系與花材結構。</p>
+      </div>
+
+      <div class="themes-grid">
+        <!-- Theme 1 -->
+        <div class="theme-card">
+          <div class="theme-card-img">
+            <i class="fa-solid fa-gem"></i>
+          </div>
+          <div class="theme-card-content">
+            <div>
+              <h3 class="theme-title">Classic White 經典奢華</h3>
+              <p class="theme-desc">以純潔無瑕的白玫瑰、白桔梗與香檳金色系為基底，交織出精緻宏偉的法式室內宴會奢華風格。</p>
+            </div>
+            <a href="service-detail.html?style=classic-white" class="theme-link">查看風格細節 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Theme 2 -->
+        <div class="theme-card">
+          <div class="theme-card-img">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <div class="theme-card-content">
+            <div>
+              <h3 class="theme-title">Boho Garden 戶外自然</h3>
+              <p class="theme-desc">打破傳統對稱，採用蓬鬆的蒲公英、野生芒草與粉橘色調，烘托出輕鬆隨性、充滿陽光的草地野宴。</p>
+            </div>
+            <a href="service-detail.html?style=boho-garden" class="theme-link">查看風格細節 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Theme 3 -->
+        <div class="theme-card">
+          <div class="theme-card-img">
+            <i class="fa-solid fa-compass-drafting"></i>
+          </div>
+          <div class="theme-card-content">
+            <div>
+              <h3 class="theme-title">Modern Chic 當代極簡</h3>
+              <p class="theme-desc">運用強烈的幾何線條架構，搭配尤加利葉與大紅色/鐵鏽色花材，體現極具張力與時尚感的極簡美學。</p>
+            </div>
+            <a href="service-detail.html?style=modern-chic" class="theme-link">查看風格細節 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Philosophy Section -->
+  <section class="section-padding philosophy-section">
+    <div class="container">
+      <div class="philosophy-grid">
+        <div>
+          <span class="hero-subtitle">OUR VALUES</span>
+          <h2 style="font-size: 36px; margin-bottom: 24px;">我們對浪漫與品質的深刻執著</h2>
+          <p>在花樣約定，我們不只是擺放花朵，更是光影、材質與空間氛圍的造型師。我們的主顧問與設計師團隊每年親赴歐洲進修最新流派，並與優質鮮花進口商直接對接，保證花材的最佳新鮮度與稀有度。</p>
+          <div class="philosophy-quote">
+            「每一對新人都是無可替代的，因此我們堅持一對一訂製，婚禮當日一區僅服務一檔，將所有心血專注於您的完美大喜之日。」
+          </div>
+          <a href="about.html" class="btn btn-primary">關於品牌的故事與歷程</a>
+        </div>
+        <div class="card" style="background-color: var(--bg-card); display: flex; flex-direction: column; gap: 24px;">
+          <h3 style="font-size: 24px; color: var(--primary-color);">為什麼選擇花樣約定？</h3>
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <i class="fa-solid fa-circle-check" style="font-size: 20px; color: var(--accent-color); margin-top: 4px;"></i>
+            <div>
+              <strong>100% 專屬概念設計</strong>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">不做雷同複製品，根據新人的愛情故事與禮服特色設計花境色彩。</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <i class="fa-solid fa-circle-check" style="font-size: 20px; color: var(--accent-color); margin-top: 4px;"></i>
+            <div>
+              <strong>特選頂級空運進口花材</strong>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">選用肯亞大玫瑰、荷蘭風信子等罕見頂級花卉，色澤精準而花苞飽滿。</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <i class="fa-solid fa-circle-check" style="font-size: 20px; color: var(--accent-color); margin-top: 4px;"></i>
+            <div>
+              <strong>安心檔期承諾</strong>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">嚴格限制單日接單數量，確保當天所有首席設計師全權在場架設把關。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FLORA PROMISE</div>
+          <div class="logo-sub">Wedding Flowers</div>
+          <p>高端客製化婚禮花藝會場設計，為每對新人締造夢想中的婚宴舞台，留下永恆的雋永瞬間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌精神</a></li>
+            <li><a href="services.html">服務方案</a></li>
+            <li><a href="portfolio.html">主題相簿</a></li>
+            <li><a href="process.html">籌備流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>顧客服務</h3>
+          <ul>
+            <li><a href="reviews.html">幸福見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>展間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary-color); margin-right: 8px;"></i> 台北市信義區忠孝東路五段 280 號 3 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--primary-color); margin-right: 8px;"></i> 02-2766-5588</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary-color); margin-right: 8px;"></i> info@florapromise.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flora Promise. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">花藝秘書 Flora Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        您好，我是花樣約定的線上花藝小秘書。很高興為您服務！請問您今天想了解「諮詢預約流程」、「低消預算」還是「婚禮設計風格」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

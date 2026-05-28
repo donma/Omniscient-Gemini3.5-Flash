@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>如何抵禦時間的侵蝕？重讀徐明博士《時間的質地》 | 讀書札記 | 時光書屋 Time Bookstore</title>
+  <meta name="description" content="深入理解時光書屋編輯部對徐明博士哲學著作《時間的質地》的深度書評。在碎片化時代尋回專注力與個人時間感。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Blog Detail layout */
+    .blog-detail-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr;
+      gap: 50px;
+      align-items: start;
+    }
+    
+    .blog-post-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .blog-breadcrumbs {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 25px;
+    }
+    
+    .blog-breadcrumbs a {
+      color: var(--text-secondary);
+    }
+    
+    .blog-breadcrumbs a:hover {
+      color: var(--accent-color);
+    }
+    
+    .post-header-meta {
+      margin-bottom: 30px;
+    }
+    
+    .post-header-meta h1 {
+      font-size: 28px;
+      line-height: 1.4;
+      margin-bottom: 15px;
+      color: var(--text-primary);
+    }
+    
+    .post-meta-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    
+    .post-banner-placeholder {
+      height: 320px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      border-radius: var(--border-radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 72px;
+      margin-bottom: 35px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .post-banner-placeholder span {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 15px;
+      color: var(--text-secondary);
+    }
+    
+    .post-body-content {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      text-align: justify;
+    }
+    
+    .post-body-content p {
+      margin-bottom: 24px;
+    }
+    
+    .post-body-content h2 {
+      font-size: 20px;
+      color: var(--primary-color);
+      margin: 35px 0 15px;
+      font-weight: 700;
+    }
+    
+    .post-body-content blockquote {
+      border-left: 5px solid var(--primary-color);
+      padding: 15px 25px;
+      background-color: var(--bg-darker);
+      border-radius: 0 var(--border-radius) var(--border-radius) 0;
+      font-style: italic;
+      color: var(--text-primary);
+      margin: 30px 0;
+      font-weight: 500;
+    }
+    
+    .sidebar-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 30px;
+    }
+    
+    .widget-title {
+      font-size: 18px;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+      font-weight: 700;
+    }
+    
+    .recent-posts-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .recent-post-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    
+    .recent-post-item a {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    
+    .recent-post-item a:hover {
+      color: var(--accent-color);
+    }
+    
+    .recent-post-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    /* Comments */
+    .comments-section {
+      margin-top: 50px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 40px;
+    }
+    
+    .comment-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .comment-item {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .comment-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 18px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+    }
+    
+    .comment-bubble {
+      background-color: var(--bg-color);
+      border-radius: var(--border-radius);
+      padding: 20px 25px;
+      flex: 1;
+      border: 1px solid var(--border-color);
+      border-top-left-radius: 2px;
+    }
+    
+    .comment-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    
+    .comment-meta h4 {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .comment-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    .form-control-booking {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+    
+    .form-control-booking:focus {
+      border-color: var(--primary-color);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Centered Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">TIME BOOKSTORE</span>
+          <span class="logo-sub">時光書屋</span>
+        </a>
+      </div>
+      <div class="nav-row-links">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於宗旨</a></li>
+          <li><a href="services.html">沙龍講座</a></li>
+          <li><a href="portfolio.html">店長選書</a></li>
+          <li><a href="process.html">選書旅程</a></li>
+          <li><a href="reviews.html">讀者好評</a></li>
+          <li><a href="faq.html">常見問題</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+          <li>
+            <a href="booking.html" class="btn btn-accent" style="color: white; padding: 6px 18px; font-size: 13px; display: inline-block;">線上預約</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main section -->
+  <section class="section-padding" style="padding-top: 40px;">
+    <div class="container">
+      <div class="blog-breadcrumbs">
+        <a href="index.html">首頁</a> &gt; <a href="blog.html">讀書札記</a> &gt; <span>重讀《時間的質地》</span>
+      </div>
+
+      <div class="blog-detail-grid">
+        
+        <!-- Post content -->
+        <article class="blog-post-card">
+          <div class="post-header-meta">
+            <span class="season-badge" style="background-color: var(--primary-color);">深度書評</span>
+            <h1 style="margin-top: 10px;">如何抵禦時間的侵蝕？重讀徐明博士《時間的質地》</h1>
+            <div class="post-meta-icons">
+              <span><i class="fa-regular fa-calendar"></i> 2026-05-24</span>
+              <span><i class="fa-regular fa-user"></i> 店長阿光</span>
+              <span><i class="fa-regular fa-comment"></i> 2條評論</span>
+            </div>
+          </div>
+
+          <div class="post-banner-placeholder">
+            <i class="fa-solid fa-book-open"></i>
+            <span>THE QUALITY OF TIME</span>
+          </div>
+
+          <div class="post-body-content">
+            <p>在我們所處的這個高度數位化的年代，時間彷彿被壓縮成了無限細小的碎片。我們的手機屏幕每秒都在刷新，通知音效此起彼伏，我們每天看似獲取了海量的信息，但當深夜躺在床上閉上雙眼時，卻常常感到心靈一片空虛。時間究竟流逝到了哪裡？我們該如何抓牢生命的真實感？</p>
+            
+            <p>本週，時光書屋為讀者推薦並重讀了哲學博士徐明的最新著作《時間的質地》。這本書不是一本教你如何進行時間管理、提高工作績效的功利指南，而是一部從現象學出發，帶領我們重新認識時間本質的哲學沉思錄。</p>
+
+            <blockquote>
+              「時間不是客觀流逝的鐘錶刻度，而是我們靈魂對世界感知的深淺度。專注，是我們抵禦時間虛無的唯一武器。」
+            </blockquote>
+
+            <h2>現象學時間：客觀鐘錶與心理感受的斷裂</h2>
+            <p>作者在書中首先梳理了現象學大師胡塞爾關於「內在時間意識」的論述。徐博士指出，物理意義上的時間（客觀鐘錶）對每個人都是均勻的，但我們意識經歷的「心理時間」（現象學時間）卻具有截然不同的質地。滑手機、看短影音的兩小時，在客觀上流逝極快，但在大腦的記憶留存中卻是一片荒蕪、沒有痕跡，呈現出極其乾癟粗糙的質地。相反，當你點亮檯燈，專注閱讀一本有厚度的思想著作時，雖然翻頁緩慢，但在意識中積累下的思考卻飽滿且深刻，此時的時間質地是細膩且綿密的。</p>
+
+            <h2>碎片化危機：演算法如何摧毀我們深度思考的根基</h2>
+            <p>徐明博士在第二章中提出了尖銳的當代社會批判。他認為，以演算法推薦為核心的網路資訊流，正在通過不斷提供即時的多巴胺反饋，蓄意分割大眾的注意力。這種分割，本質上是在對我們的心理時間進行無情「碎屍」。當一個人失去持續關注某個複雜命題 30 分鐘以上的能力時，他的深度思考架構也就隨之瓦解。最終，我們淪為了演算法的數據飼料，失去了對生命時間的自主掌控權。</p>
+
+            <h2>重構秩序：如何在溫州街老洋房裡實踐「慢閱讀」</h2>
+            <p>面對時間被侵蝕的危機，我們該如何自救？書中給出了一個切實的實踐方案：建立一個物理上的「寂靜結界」。這也是時光書屋設計二樓深夜讀書角的初衷。主動關閉手機通知、調暗環境光線、以一盞檯燈聚焦於紙頁。這種「極簡慢閱讀」不僅是一種求知行為，更是一場心靈的禪修。當你專注於黑色的印刷油墨與紙張纖維時，時間的流速會自然放緩，靈魂也將在深度對話中獲得充實的安寧。</p>
+
+            <p>這本充滿洞見的著作，無疑是現代人應對數位焦慮的一劑良藥。本週五晚上 19:30，我們也非常榮幸邀請到徐明博士親臨二樓沙龍，展開一場線下的深入對話，歡迎所有愛書人一同前來交流思想。</p>
+          </div>
+
+          <!-- Comments section -->
+          <div class="comments-section">
+            <h3 style="font-size: 18px; color: var(--primary-color); margin-bottom: 25px;">讀者留言 (2)</h3>
+            <ul class="comment-list" id="comments-container">
+              <!-- Comment 1 -->
+              <li class="comment-item">
+                <div class="comment-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="comment-bubble">
+                  <div class="comment-meta">
+                    <h4>江讀者</h4>
+                    <span style="color: var(--text-secondary); font-size: 11px;">2026-05-25 09:12</span>
+                  </div>
+                  <p class="comment-text">這篇書評寫得太棒了。確實，每次滑完兩小時的社交媒體，心裡只有空虛和疲憊；但在書屋二樓安靜讀一下午的書，整個人都覺得被充實了。這就是時間質地的差異吧。</p>
+                </div>
+              </li>
+              <!-- Comment 2 -->
+              <li class="comment-item">
+                <div class="comment-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                <div class="comment-bubble">
+                  <div class="comment-meta">
+                    <h4>林大為</h4>
+                    <span style="color: var(--text-secondary); font-size: 11px;">2026-05-25 15:40</span>
+                  </div>
+                  <p class="comment-text">非常贊同！已報名這週五的沙龍講座，期待能現場跟徐博士交流關於數位時代如何保持專注力的方法。</p>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Form -->
+            <div style="background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 30px;">
+              <h3 style="font-size: 17px; margin-bottom: 20px;">發表您的讀書想法</h3>
+              <form id="comment-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                  <input type="text" id="comment-name" class="form-control-booking" placeholder="您的名字 / 筆名" required>
+                  <input type="email" id="comment-email" class="form-control-booking" placeholder="您的電子信箱" required>
+                </div>
+                <div style="margin-bottom: 20px;">
+                  <textarea id="comment-msg" class="form-control-booking" rows="4" placeholder="輸入您的評論內容，支持人文理性對話..." style="width: 100%;" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">發表留言</button>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside>
+          <!-- Search Widget -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">札記搜尋</h3>
+            <div style="display: flex; gap: 10px;">
+              <input type="text" class="form-control-booking" placeholder="輸入關鍵字..." style="flex: 1;">
+              <button class="btn btn-primary" style="padding: 12px 20px;" onclick="window.showToast('正在為您搜尋讀書札記...')"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+          </div>
+
+          <!-- Recent Posts -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">最新札記</h3>
+            <ul class="recent-posts-list">
+              <li class="recent-post-item">
+                <a href="blog-detail.html">如何抵禦時間的侵蝕？重讀徐明博士《時間的質地》</a>
+                <span class="recent-post-date">2026-05-24 | 深度書評</span>
+              </li>
+              <li class="recent-post-item">
+                <a href="blog-detail.html">溫州街的暮色與一杯手沖的溫度</a>
+                <span class="recent-post-date">2026-05-15 | 書屋日常</span>
+              </li>
+              <li class="recent-post-item">
+                <a href="blog-detail.html">在語言消失的地方：論斯坦納《語言與沉默》的當代意義</a>
+                <span class="recent-post-date">2026-05-03 | 學術思潮</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Tags -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">選書標籤</h3>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="season-badge" style="background-color: var(--bg-darker); color: var(--primary-color); cursor: pointer;" onclick="window.showToast('過濾標籤：哲學現象學')">哲學現象學</span>
+              <span class="season-badge" style="background-color: var(--bg-darker); color: var(--primary-color); cursor: pointer;" onclick="window.showToast('過濾標籤：慢閱讀')">慢閱讀</span>
+              <span class="season-badge" style="background-color: var(--bg-darker); color: var(--primary-color); cursor: pointer;" onclick="window.showToast('過濾標籤：獨立出版')">獨立出版</span>
+              <span class="season-badge" style="background-color: var(--bg-darker); color: var(--primary-color); cursor: pointer;" onclick="window.showToast('過濾標籤：溫州街人文')">溫州街人文</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">TIME BOOKSTORE</div>
+          <div class="logo-sub">時光書屋</div>
+          <p>座落於台北溫州街靜謐巷弄的人文角落，結合選書、獨立出版、學術沙龍與手沖咖啡的複合式閱讀空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">沙龍講座</a></li>
+            <li><a href="portfolio.html">店長選書</a></li>
+            <li><a href="process.html">選書旅程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">讀者好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>書屋資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區溫州街 48 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2365-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@timebookstore.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Time Bookstore. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">書房小助理</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與沙龍講座報名服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到時光書屋！我是您的線上書房小助理。今天想了解關於「近期沙龍講座報名」、「二樓讀書座預約」、「手沖咖啡菜單偏好」還是「二手古舊書估價流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Comment submit logic
+    const commentForm = document.getElementById('comment-form');
+    const commentsContainer = document.getElementById('comments-container');
+
+    commentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('comment-name').value.trim();
+      const msg = document.getElementById('comment-msg').value.trim();
+      
+      if (!name || !msg) return;
+
+      const li = document.createElement('li');
+      li.classList.add('comment-item');
+
+      const now = new Date();
+      const dateStr = now.toISOString().split('T')[0] + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+      li.innerHTML = `
+        <div class="comment-avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="comment-bubble">
+          <div class="comment-meta">
+            <h4>${name}</h4>
+            <span style="color: var(--text-secondary); font-size: 11px;">${dateStr}</span>
+          </div>
+          <p class="comment-text">${msg}</p>
+        </div>
+      `;
+
+      commentsContainer.appendChild(li);
+      commentForm.reset();
+
+      if (window.showToast) {
+        window.showToast('評論成功發布！謝謝您的分享。');
+      }
+    });
+  </script>
+</body>
+</html>

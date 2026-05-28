@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日光空間 | 晨光漫步早午餐 Linger Cafe & Brunch</title>
+  <meta name="description" content="瀏覽晨光漫步的日光溫室空間、手沖咖啡吧台與暖心用餐氛圍。這座隱身於台北大安區的都市植物溫室，靜候您的探訪。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Portfolio Custom Masonry-like Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .gallery-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .gallery-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    /* Asymmetric column widths */
+    .w-4 { grid-column: span 4; }
+    .w-6 { grid-column: span 6; }
+    .w-8 { grid-column: span 8; }
+    
+    .gallery-img-box {
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .gallery-card:nth-child(1) .gallery-img-box { background: linear-gradient(135deg, #faedcd 0%, #d4a373 100%); }
+    .gallery-card:nth-child(2) .gallery-img-box { background: linear-gradient(135deg, #fefae0 0%, #faedcd 100%); }
+    .gallery-card:nth-child(3) .gallery-img-box { background: linear-gradient(135deg, #faedcd 0%, #c97a7a 100%); }
+    .gallery-card:nth-child(4) .gallery-img-box { background: linear-gradient(135deg, #e9d8b3 0%, #8b5a2b 100%); }
+    .gallery-card:nth-child(5) .gallery-img-box { background: linear-gradient(135deg, #f5eedc 0%, #faedcd 100%); }
+    .gallery-card:nth-child(6) .gallery-img-box { background: linear-gradient(135deg, #faedcd 0%, #e9d8b3 60%); }
+
+    .gallery-img-box i {
+      font-size: 64px;
+      color: var(--primary-color);
+      opacity: 0.8;
+      transition: var(--transition);
+    }
+    .gallery-card:hover .gallery-img-box i {
+      transform: scale(1.15);
+      color: var(--accent-color);
+    }
+    .gallery-info {
+      padding: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+    .gallery-category {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-color);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .gallery-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .gallery-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(61, 48, 35, 0.95);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+    .lightbox-modal.active {
+      display: flex;
+    }
+    .lightbox-content {
+      max-width: 800px;
+      width: 100%;
+      background-color: var(--bg-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      border: 2px solid var(--primary-color);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 30px;
+      color: var(--text-primary);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .lightbox-body {
+      padding: 40px;
+      text-align: center;
+    }
+    .lightbox-icon-wrap {
+      font-size: 80px;
+      color: var(--primary-color);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .w-4, .w-6, .w-8 {
+        grid-column: span 1;
+      }
+      .gallery-img-box {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links left-links" id="left-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">美味菜單</a></li>
+        <li><a href="portfolio.html">日光空間</a></li>
+      </ul>
+      <div class="logo">
+        <a href="index.html">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+        </a>
+      </div>
+      <ul class="nav-links right-links" id="right-links">
+        <li><a href="process.html">小農溯源</a></li>
+        <li><a href="reviews.html">饕客評價</a></li>
+        <li><a href="blog.html">晨光手札</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">LINGER SPACES</span>
+      <h1 class="hero-title">日光植物美學空間</h1>
+      <p class="hero-description">一處與陽光、植物和精品咖啡溫暖對話的安靜棲所。</p>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>空間與細節巡禮 Gallery</h2>
+        <p>點擊下方任一相框，沉浸於晨光漫步的慢活美學角落。</p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Card 1 -->
+        <div class="gallery-card w-8" data-title="日光玻璃溫室" data-category="用餐環境" data-desc="本店最受歡迎的區域。挑高大面積玻璃屋頂，讓溫柔的陽光肆意灑落，周圍環繞著綠意盎然的熱帶觀葉植物，彷彿置身森林深處。" data-icon="fa-tree">
+          <div class="gallery-img-box">
+            <i class="fa-solid fa-tree"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-category">用餐環境 Ambience</span>
+            <h3 class="gallery-title">日光玻璃溫室</h3>
+            <p class="gallery-desc">全景落地窗與大量熱帶觀葉植物，營造愜意的都市森林感。</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="gallery-card w-4" data-title="精品手沖吧台" data-category="職人手藝" data-desc="開放式吧台設計，能近距離觀賞咖啡師沖煮單品豆時的專注姿態，聆聽現磨咖啡豆的乾香與沖煮時的芬芳。" data-icon="fa-mug-hot">
+          <div class="gallery-img-box">
+            <i class="fa-solid fa-mug-hot"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-category">職人手藝 Brewing</span>
+            <h3 class="gallery-title">精品手沖吧台</h3>
+            <p class="gallery-desc">與咖啡師面對面交流，品味來自世界各產區的單品豆香。</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="gallery-card w-4" data-title="暖光沙發座" data-category="休閒角落" data-desc="精心挑選北歐進口亞麻沙發與手工編織地毯，搭配溫柔的黃光立燈，為您提供最適合閱讀、工作或閨蜜談心的隱密小空間。" data-icon="fa-couch">
+          <div class="gallery-img-box">
+            <i class="fa-solid fa-couch"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-category">休閒角落 Cozy Lounge</span>
+            <h3 class="gallery-title">暖光沙發座</h3>
+            <p class="gallery-desc">柔軟舒適的亞麻沙發，最適合安靜享受一下午的慢活書香。</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="gallery-card w-8" data-title="手作麵包櫃" data-category="手藝烘焙" data-desc="每日限量烘烤的酸種麵包、肉桂捲與千層派整齊陳列。原木展示櫃散發著剛出爐麵包的質樸香氣，令人食指大動。" data-icon="fa-bread-slice">
+          <div class="gallery-img-box">
+            <i class="fa-solid fa-bread-slice"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-category">手藝烘焙 Bakery</span>
+            <h3 class="gallery-title">手作麵包櫃</h3>
+            <p class="gallery-desc">每日清晨現烤限量發售，將最純淨的手作麥香帶回您的餐桌。</p>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="gallery-card w-6" data-title="戶外微風綠廊" data-category="用餐環境" data-desc="微風輕拂的戶外露天座位區。設有木質長椅與大型遮陽傘，最適合帶上您的寵物，一同呼吸台北午後的清新空氣。" data-icon="fa-cloud-sun">
+          <div class="gallery-img-box">
+            <i class="fa-solid fa-cloud-sun"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-category">用餐環境 Patio</span>
+            <h3 class="gallery-title">戶外微風綠廊</h3>
+            <p class="gallery-desc">寵物友善戶外區，呼吸微風芬芳，享受愜意的悠閒時光。</p>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="gallery-card w-6" data-title="品水與杯測桌" data-category="精緻咖啡" data-desc="專屬品水設備與定期舉辦的精品咖啡杯測區。讓熱愛咖啡的靈魂能在這裡分享交流，提升感官體驗。" data-icon="fa-filter">
+          <div class="gallery-img-box">
+            <i class="fa-solid fa-filter"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-category">精緻咖啡 Cupping</span>
+            <h3 class="gallery-title">品水與杯測桌</h3>
+            <p class="gallery-desc">探尋水質對咖啡風味的細微影響，啟迪感官的味蕾之旅。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close">&times;</button>
+      <div class="lightbox-body">
+        <div class="lightbox-icon-wrap">
+          <i class="fa-solid fa-circle-info" id="modal-icon"></i>
+        </div>
+        <h3 id="modal-title" style="font-size: 28px; margin-bottom: 12px;">空間名稱</h3>
+        <span id="modal-category" style="font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-color); font-weight: 700; display: block; margin-bottom: 20px;">類別</span>
+        <p id="modal-desc" style="font-size: 15px; color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.8;">空間的詳細細節描述...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+          <p>嚴選小農契作食材與精品手沖咖啡，在台北大安區提供一處充滿日光與慢活節奏的早午餐棲所。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">美味菜單</a></li>
+            <li><a href="portfolio.html">日光空間</a></li>
+            <li><a href="process.html">小農溯源</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>美味專區</h3>
+          <ul>
+            <li><a href="reviews.html">饕客評價</a></li>
+            <li><a href="blog.html">晨光手札</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂位</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>聯絡資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區新生南路三段 108 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9988</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> hello@lingercafe.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Linger Cafe & Brunch. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Toggle & Window -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">晨光助理 Linger Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與訂位說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎光臨晨光漫步早午餐！我是您的晨光AI管家，今天想了解店內的「低消規定」、「營業時間」還是「推薦菜單」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('lightbox-modal');
+      const closeBtn = document.getElementById('lightbox-close');
+      const cards = document.querySelectorAll('.gallery-card');
+
+      const modalTitle = document.getElementById('modal-title');
+      const modalCategory = document.getElementById('modal-category');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalIcon = document.getElementById('modal-icon');
+
+      cards.forEach(card => {
+        card.addEventListener('click', function() {
+          const title = this.getAttribute('data-title');
+          const category = this.getAttribute('data-category');
+          const desc = this.getAttribute('data-desc');
+          const iconClass = this.getAttribute('data-icon');
+
+          modalTitle.textContent = title;
+          modalCategory.textContent = category;
+          modalDesc.textContent = desc;
+          modalIcon.className = `fa-solid ${iconClass}`;
+
+          modal.classList.add('active');
+        });
+      });
+
+      closeBtn.addEventListener('click', function() {
+        modal.classList.remove('active');
+      });
+
+      // Close modal on clicking overlay background
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

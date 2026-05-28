@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會議室與方案詳情 | 聚光空間 Focus Space</title>
+  <meta name="description" content="深入了解聚光空間的多功能會議室、隔音視訊電話亭設施，包括配備的投影液晶螢幕、全向會議音響、點數折抵及線上即時預約細則。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Service Detail layout */
+    .detail-grid-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr;
+      gap: 50px;
+      align-items: start;
+    }
+    
+    .detail-main-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .breadcrumbs {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    
+    .breadcrumbs a {
+      color: var(--text-secondary);
+    }
+    
+    .breadcrumbs a:hover {
+      color: var(--primary-color);
+    }
+    
+    .detail-title {
+      font-size: 28px;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+    
+    .detail-visual-banner {
+      height: 300px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      border-radius: var(--border-radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 64px;
+      margin-bottom: 30px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .detail-visual-banner span {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 15px;
+      color: var(--text-secondary);
+    }
+    
+    .detail-content-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    
+    .detail-content-text p {
+      margin-bottom: 20px;
+    }
+    
+    .detail-content-text h3 {
+      font-size: 20px;
+      color: var(--primary-color);
+      margin: 30px 0 15px;
+      font-weight: 700;
+    }
+    
+    .sidebar-card-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 30px;
+    }
+    
+    .sidebar-title {
+      font-size: 17px;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+      font-weight: 700;
+    }
+    
+    .meta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    
+    .meta-list li {
+      display: flex;
+      gap: 10px;
+      line-height: 1.6;
+    }
+    
+    .meta-list i {
+      color: var(--accent-color);
+      margin-top: 4px;
+    }
+    
+    .room-specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 13px;
+    }
+    
+    .room-specs-table th {
+      background-color: var(--bg-darker);
+      color: var(--text-primary);
+      text-align: left;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      font-weight: 700;
+    }
+    
+    .room-specs-table td {
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 992px) {
+      .detail-grid-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">FOCUS SPACE</span>
+          <span class="logo-sub">聚光空間</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html">共享座位</a></li>
+        <li><a href="service-detail.html" class="active">會議室</a></li>
+        <li><a href="portfolio.html">空間實景</a></li>
+        <li><a href="process.html">入駐旅程</a></li>
+        <li><a href="reviews.html">會員好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">一日體驗</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main section -->
+  <section class="section-padding" style="padding-top: 40px;">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html">首頁</a> &gt; <a href="services.html">服務方案</a> &gt; <span>會議室預約</span>
+      </div>
+
+      <div class="detail-grid-layout">
+        
+        <!-- Main Info -->
+        <div class="detail-main-card">
+          <h1 class="detail-title">多功能商務視訊會議室</h1>
+          
+          <div class="detail-visual-banner">
+            <i class="fa-solid fa-video"></i>
+            <span>MODERN MEETING ROOMS</span>
+          </div>
+
+          <div class="detail-content-text">
+            <p>在新創團隊的協作中，跨國視訊、對接創投、或是向重要客戶展示提案，都需要一個完全隔音、配備專業硬體且極具商業信譽的實體空間。聚光空間配備 3 間多功能智能會議室，滿足不同規模的商務對談需求。</p>
+            
+            <p>我們的會議室在牆體內部添加了高密度隔音岩棉，搭配雙層氣密防彈門，保證內部談話的極致隱私性。每間會議空間均部署超高速 Wi-Fi 6 及有線備援網路，即使在多人進行高流量視訊會議時，也絕不出現斷線卡頓。</p>
+
+            <h3>會議空間規格對照表</h3>
+            <table class="room-specs-table">
+              <thead>
+                <tr>
+                  <th>空間名稱</th>
+                  <th>適合人數</th>
+                  <th>基礎配備</th>
+                  <th>收費標準 (每小時)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>中型研討室 (Room A)</strong></td>
+                  <td>4 - 6 人</td>
+                  <td>55吋液晶電視、磁吸玻璃白板、USB-C/HDMI 投影線材</td>
+                  <td>NT$ 350</td>
+                </tr>
+                <tr>
+                  <td><strong>大商務會議室 (Room B)</strong></td>
+                  <td>8 - 12 人</td>
+                  <td>65吋 4K 視訊螢幕、全向藍牙降噪喇叭、冷暖獨立空調</td>
+                  <td>NT$ 500</td>
+                </tr>
+                <tr>
+                  <td><strong>單人隔音電話亭 (Solo Box)</strong></td>
+                  <td>1 人</td>
+                  <td>獨立新風風扇、視訊美顏補光燈、三孔多功能插座</td>
+                  <td>會員免費預約使用</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>軟體與硬體優勢</h3>
+            <p><strong>智能投屏設備：</strong>支持 Apple AirPlay、Chromecast 及 Windows 無線投屏，擺脫傳統繁瑣的轉接頭與布線線路。</p>
+            <p><strong>全向降噪會議系統：</strong>Room B 配置 Jabra Speak 全向麥克風系統，具備智慧回音消除與語音放大功能，確保電話對端能清晰聽清您在白板前講述的每一字句。</p>
+            
+            <div style="margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 25px;">
+              <a href="booking.html" class="btn btn-primary" style="width: 100%; text-align: center; padding: 15px;">立即提交線上會議室預約</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside>
+          <!-- Spec Info Widget -->
+          <div class="sidebar-card-widget">
+            <h3 class="sidebar-title">預約與使用規則</h3>
+            <ul class="meta-list">
+              <li>
+                <i class="fa-regular fa-clock"></i>
+                <span><strong>預約時段：</strong>每日 09:00 - 21:00 (可租用以半小時計)</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-calculator"></i>
+                <span><strong>點數折抵：</strong>月租會員可用套餐所附的點數點數全額折抵。</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-mug-hot"></i>
+                <span><strong>茶水福利：</strong>開會期間，大廳吧檯的精品手沖咖啡皆可自由取用。</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-trash-can"></i>
+                <span><strong>復原規範：</strong>會議結束後請配合清除白板筆跡並帶走隨身垃圾。</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Other plans -->
+          <div class="sidebar-card-widget">
+            <h3 class="sidebar-title">其他辦公方案</h3>
+            <ul class="meta-list" style="gap: 12px;">
+              <li><a href="services.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> 流動共享自由桌方案</a></li>
+              <li><a href="services.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> 專屬獨立固定桌方案</a></li>
+              <li><a href="services.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> 微型獨立團隊辦公室</a></li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FOCUS SPACE</div>
+          <div class="logo-sub">聚光空間</div>
+          <p>座落於台北信義區核心，專為高效創作者、新創團隊與自由職人設計的高彈性現代共享辦公空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">共享座位</a></li>
+            <li><a href="service-detail.html">會議室</a></li>
+            <li><a href="portfolio.html">空間實景</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">會員好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>空間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市信義區基隆路一段 100 號 4 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2766-3300</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@focusspace.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Focus Space. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">社群管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與一日座位預約服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到聚光空間！我是您的線上社群管家。今天想了解關於「共享座位月租方案」、「一日體驗預約」、「會議室包場收費」還是「空間地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+@media (max-width: 991.98px) {
+    .car-hero {
+        padding: 60px 0;
+        text-align: center;
+    }
+    .car-hero img {
+        margin-top: 2rem;
+        max-height: 250px;
+    }
+    .car-drawer {
+        width: 260px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .spec-box {
+        padding: 1.5rem;
+    }
+    .spec-value {
+        font-size: 1.6rem;
+    }
+    .car-tab-btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        margin-right: 0;
+    }
+    .car-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

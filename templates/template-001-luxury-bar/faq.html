@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常見問題與預約須知 | LUXURY BAR - 完美品酩的前置指南</title>
+    <meta name="description" content="了解 LUXURY BAR 的服裝要求（Dress Code）、基本消費門檻、開瓶費及預約保留政策，以確保您與同行貴賓享有最佳體驗。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="bar-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="bar-logo">LUXURY BAR</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 bar-nav-menu">
+                <a href="index.html" class="bar-nav-link">首頁</a>
+                <a href="about.html" class="bar-nav-link">品牌故事</a>
+                <a href="services.html" class="bar-nav-link">服務項目</a>
+                <a href="portfolio.html" class="bar-nav-link">經典調酒</a>
+                <a href="reviews.html" class="bar-nav-link">顧客評價</a>
+                <a href="faq.html" class="bar-nav-link active">預約須知</a>
+                <a href="booking.html" class="bar-nav-link">席位預約</a>
+                <a href="process.html" class="bar-nav-link">包場流程</a>
+                <a href="blog.html" class="bar-nav-link">品酒專欄</a>
+                <a href="contact.html" class="bar-nav-link">聯絡我們</a>
+            </nav>
+            <button class="hamburger-toggle" id="bar-hamburger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-overlay" id="bar-mobile-overlay"></div>
+    <div class="mobile-nav-drawer" id="bar-mobile-drawer">
+        <button class="drawer-close-btn" id="bar-drawer-close">&times;</button>
+        <a href="index.html" class="bar-nav-link">首頁</a>
+        <a href="about.html" class="bar-nav-link">品牌故事</a>
+        <a href="services.html" class="bar-nav-link">服務項目</a>
+        <a href="portfolio.html" class="bar-nav-link">經典調酒</a>
+        <a href="reviews.html" class="bar-nav-link">顧客評價</a>
+        <a href="faq.html" class="bar-nav-link active">預約須知</a>
+        <a href="booking.html" class="bar-nav-link">席位預約</a>
+        <a href="process.html" class="bar-nav-link">包場流程</a>
+        <a href="blog.html" class="bar-nav-link">品酒專欄</a>
+        <a href="contact.html" class="bar-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 80px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-200 border-bottom" style="border-color: var(--border-gold) !important;">
+            <div class="container py-4">
+                <span class="text-serif font-serif italic" style="color: var(--gold-primary); font-size: 1.1rem;">Frequently Asked Questions</span>
+                <h1 class="mt-2 text-gold">預約規範與常見問題</h1>
+            </div>
+        </section>
+
+        <!-- FAQs List Accordion -->
+        <section class="section-padding">
+            <div class="container" style="max-width: 800px;">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>關於店內的服裝儀容要求 (Dress Code)？</span>
+                        <i class="bi bi-chevron-down text-gold"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>我們希望提供所有貴賓高雅舒適的品酩環境，店內實施 Smart Casual (聰明休閒) 服裝要求。請避免穿著拖鞋、涼鞋、背心或無袖運動衫入場。</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>店內每人的最低消費額與服務費？</span>
+                        <i class="bi bi-chevron-down text-gold"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>平日 (週二至週四) 每人最低消費為 NT$ 500；假日 (週五至週日) 每人最低消費為 NT$ 800。所有消費均需外加 10% 服務費。</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>開瓶費收費標準？</span>
+                        <i class="bi bi-chevron-down text-gold"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>若攜帶自備酒水，葡萄酒類開瓶費為 NT$ 1,000 / 瓶 (750ml)；烈酒、日本酒類開瓶費為 NT$ 2,000 / 瓶。若於店內點選同等容量酒款，可折抵一瓶開瓶費。</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>預約席位保留時間與取消規定？</span>
+                        <i class="bi bi-chevron-down text-gold"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>預約席位將為您保留 15 分鐘，逾時將釋出給現場候位貴賓。若需變更或取消預約，請於預訂時間前 2 小時透過電話或系統取消。</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>是否提供素食餐點或無酒精調酒 (Mocktails)？</span>
+                        <i class="bi bi-chevron-down text-gold"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>有的，店內提供專屬的無酒精特調系列，採用冷萃茶、鮮果精露調配。同時備有蔬食起司拼盤等素食友善小點。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bar-footer">
+        <div class="container text-center text-md-start">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="footer-logo">LUXURY BAR</div>
+                    <p class="text-muted">隱匿於霓虹背後的精緻殿堂。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-gold mb-4">營業資訊</h5>
+                    <p class="text-muted mb-2">週二至週日 19:00 - 02:00</p>
+                    <p class="text-muted">預約專線：02-2777-8888</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-gold mb-4">追蹤我們</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-4">
+                        <a href="#" class="text-gold opacity-75"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-5">
+            <p class="text-center text-muted small mt-4">&copy; 2026 LUXURY BAR. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

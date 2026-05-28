@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>田園日誌 | 禾光農場 Golden Ray Farm</title>
+  <meta name="description" content="閱讀禾光農場的田園日誌，分享關於有機堆肥製作、都市家庭食農教育心得、旬味蔬果料理食譜及農村日常點滴。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Blog Style */
+    .blog-layout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    
+    .blog-item-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .blog-item-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .blog-img-box {
+      height: 200px;
+      background: linear-gradient(135deg, #e5ecd8 0%, #dbe5dd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 48px;
+      position: relative;
+    }
+    
+    .blog-category-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--secondary-color);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+    
+    .blog-info-box {
+      padding: 25px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .blog-date-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 15px;
+    }
+    
+    .blog-info-box h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    
+    .blog-info-box h3 a {
+      color: var(--text-primary);
+    }
+    
+    .blog-info-box h3 a:hover {
+      color: var(--primary-color);
+    }
+    
+    .blog-info-box p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    
+    .blog-read-more {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .blog-read-more:hover {
+      color: var(--secondary-color);
+    }
+
+    @media (max-width: 992px) {
+      .blog-layout-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .blog-layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GOLDEN RAY</span>
+          <span class="logo-sub">禾光農場</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="portfolio.html">四季圖鑑</a></li>
+        <li><a href="process.html">配送故事</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">線上預約</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">FARMER JOURNAL</span>
+      <h1 class="hero-title">禾光的<span>田園耕作日誌</span></h1>
+      <p class="hero-description">誠實記錄大安臥龍街的泥土芬芳、當季作物的生長細節、以及我們對環境永續的微小實踐。</p>
+    </div>
+  </section>
+
+  <!-- Blog List Grid -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="blog-layout-grid">
+        
+        <!-- Post 1 -->
+        <div class="blog-item-card">
+          <div class="blog-img-box">
+            <i class="fa-solid fa-leaf"></i>
+            <span class="blog-category-badge">農場日常</span>
+          </div>
+          <div class="blog-info-box">
+            <div>
+              <div class="blog-date-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026-05-20</span>
+                <span><i class="fa-regular fa-user"></i> 農夫阿光</span>
+              </div>
+              <h3><a href="blog-detail.html">落葉如何變成黃金？談禾光農場的有機堆肥心法</a></h3>
+              <p>每年冬季，台北社區會修剪大量無毒花木落葉。在禾光，我們將這些落葉收集、粉碎並混合米糠發酵，經過 180 天的歲月洗禮，轉化成最天然的泥土營養劑...</p>
+            </div>
+            <a href="blog-detail.html" class="blog-read-more">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="blog-item-card">
+          <div class="blog-img-box">
+            <i class="fa-solid fa-utensils"></i>
+            <span class="blog-category-badge">旬味食譜</span>
+          </div>
+          <div class="blog-info-box">
+            <div>
+              <div class="blog-date-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026-05-12</span>
+                <span><i class="fa-regular fa-user"></i> 廚娘小美</span>
+              </div>
+              <h3><a href="blog-detail.html">夏季開胃首選：星形秋葵與小黃瓜的清爽涼拌法</a></h3>
+              <p>夏日炎炎，農場豐收的脆口秋葵與有機網室小黃瓜是絕配。本篇為大家帶來 10 分鐘懶人食譜，利用最簡單的日式醬油與柴魚片，鎖住清晨採收的脆爽甜度...</p>
+            </div>
+            <a href="blog-detail.html" class="blog-read-more">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="blog-item-card">
+          <div class="blog-img-box">
+            <i class="fa-solid fa-bug"></i>
+            <span class="blog-category-badge">生態科普</span>
+          </div>
+          <div class="blog-info-box">
+            <div>
+              <div class="blog-date-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026-05-01</span>
+                <span><i class="fa-regular fa-user"></i> 昆蟲老師</span>
+              </div>
+              <h3><a href="blog-detail.html">瓢蟲與寄生蜂：我們在溫室裡豢養的「綠色保衛隊」</a></h3>
+              <p>不噴灑化學農藥，如何防治討厭的蚜蟲？禾光溫室有一群默默工作的無薪保衛隊。今天帶大家來認識瓢蟲與寄生蜂如何協同作戰，守護每一顆番茄與草莓的成長...</p>
+            </div>
+            <a href="blog-detail.html" class="blog-read-more">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Post 4 -->
+        <div class="blog-item-card">
+          <div class="blog-img-box">
+            <i class="fa-solid fa-child-reaching"></i>
+            <span class="blog-category-badge">食農共學</span>
+          </div>
+          <div class="blog-info-box">
+            <div>
+              <div class="blog-date-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026-04-18</span>
+                <span><i class="fa-regular fa-user"></i> 教育推廣部</span>
+              </div>
+              <h3><a href="blog-detail.html">赤腳走進田野：為什麼都市小孩需要一堂泥土課？</a></h3>
+              <p>現在的都市孩子習慣了乾淨的柏油路與塑膠地板，卻對泥土產生了莫名的恐懼。禾光農場堅持舉辦「親子親土泥土課」，讓孩子體驗赤腳踩泥的暢快感...</p>
+            </div>
+            <a href="blog-detail.html" class="blog-read-more">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Post 5 -->
+        <div class="blog-item-card">
+          <div class="blog-img-box">
+            <i class="fa-solid fa-apple-whole"></i>
+            <span class="blog-category-badge">作物圖鑑</span>
+          </div>
+          <div class="blog-info-box">
+            <div>
+              <div class="blog-date-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026-04-05</span>
+                <span><i class="fa-regular fa-user"></i> 園藝專家</span>
+              </div>
+              <h3><a href="blog-detail.html">紅透半邊天：桃太郎番茄的沙地水分控制秘訣</a></h3>
+              <p>番茄要甜，水分控制是靈魂。禾光農場在大安臥龍街示範區採用細緻的沙質粘土，配合雨水收集自動微滴灌系統，精準控制番茄根部的水分吸取量...</p>
+            </div>
+            <a href="blog-detail.html" class="blog-read-more">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Post 6 -->
+        <div class="blog-item-card">
+          <div class="blog-img-box">
+            <i class="fa-solid fa-snowflake"></i>
+            <span class="blog-category-badge">冷鏈故事</span>
+          </div>
+          <div class="blog-info-box">
+            <div>
+              <div class="blog-date-meta">
+                <span><i class="fa-regular fa-calendar"></i> 2026-03-24</span>
+                <span><i class="fa-regular fa-user"></i> 物流組長</span>
+              </div>
+              <h3><a href="blog-detail.html">從清晨5點到下午6點：蔬菜箱冷鏈直送的極速旅程</a></h3>
+              <p>一棵剛被摘下的菜如何在半天內，在不添加任何防腐保鮮劑的情況下，完好無損送達您的餐桌？這是一場與時間、溫度賽跑的低碳冷鏈保鮮戰役...</p>
+            </div>
+            <a href="blog-detail.html" class="blog-read-more">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GOLDEN RAY</div>
+          <div class="logo-sub">禾光農場</div>
+          <p>以質樸大地色調與長卷軸土地故事為基礎，倡導「地產地消、自然農法」，為台北家庭提供最安心新鮮的有機生鮮配送與親子食農教育。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">四季圖鑑</a></li>
+            <li><a href="process.html">配送故事</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>農場資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區臥龍街 188 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2732-5566</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@goldenrayfarm.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Ray Farm. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">田園小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與蔬菜箱訂閱說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到禾光農場！我是您的線上田園小管家。今天想了解關於「旬味有機蔬菜箱定價」、「本季草莓番茄採摘」還是「週末親子手作DIY體驗時間」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

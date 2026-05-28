@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常見問題解答 | AI SAAS - 企業自動化技術與合規指南</title>
+    <meta name="description" content="獲取關於 AI SAAS 的常見問題解答。包含計費機制、API 呼叫限制、隱私安全 SOC2 以及客製微調大模型的串接細節。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="tech-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="tech-logo">AI SAAS</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 tech-nav-menu">
+                <a href="index.html" class="tech-nav-link">首頁</a>
+                <a href="about.html" class="tech-nav-link">關於願景</a>
+                <a href="services.html" class="tech-nav-link">解決方案</a>
+                <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+                <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+                <a href="faq.html" class="tech-nav-link active">常見問題</a>
+                <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+                <a href="process.html" class="tech-nav-link">導入流程</a>
+                <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+                <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+            </nav>
+            <div class="d-flex align-items-center gap-2">
+                <a href="booking.html" class="btn-neon-pill d-none d-sm-inline-block">免費試用</a>
+                <button class="hamburger-btn" id="tech-burger-btn"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="tech-overlay" id="tech-overlay"></div>
+    <div class="tech-drawer" id="tech-drawer">
+        <button class="tech-drawer-close btn btn-close-white" id="tech-drawer-close" style="background:none; border:none; color:white; font-size:2rem; align-self:flex-end;">&times;</button>
+        <a href="index.html" class="tech-nav-link">首頁</a>
+        <a href="about.html" class="tech-nav-link">關於願景</a>
+        <a href="services.html" class="tech-nav-link">解決方案</a>
+        <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+        <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+        <a href="faq.html" class="tech-nav-link active">常見問題</a>
+        <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+        <a href="process.html" class="tech-nav-link">導入流程</a>
+        <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+        <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-100 border-bottom border-secondary">
+            <div class="container">
+                <span class="hero-tagline">Technical Support</span>
+                <h1 class="text-light mt-2">常見問題與合規解答</h1>
+            </div>
+        </section>
+
+        <!-- FAQs -->
+        <section class="py-5">
+            <div class="container" style="max-width: 800px;">
+                <div class="tech-faq-item">
+                    <div class="tech-faq-question">
+                        <span>企業敏感數據會被拿去作公開模型訓練嗎？</span>
+                        <i class="bi bi-chevron-down text-info"></i>
+                    </div>
+                    <div class="tech-faq-answer">
+                        <p>不會。AI SAAS 為企業客戶建立完全隔離的加密沙盒資料庫。所有輸入的資料僅用於您專屬的工作流代理調用，我們絕不將其回傳至公共模型進行二次訓練。</p>
+                    </div>
+                </div>
+
+                <div class="tech-faq-item">
+                    <div class="tech-faq-question">
+                        <span>API 呼叫次數超出方案額度如何計費？</span>
+                        <i class="bi bi-chevron-down text-info"></i>
+                    </div>
+                    <div class="tech-faq-answer">
+                        <p>超出起步版或企業版額度後，超出的呼叫次數將以每 1,000 次 NT$ 50 元進行計費，我們會在當月結算單中自動彙整明細。</p>
+                    </div>
+                </div>
+
+                <div class="tech-faq-item">
+                    <div class="tech-faq-question">
+                        <span>支持本地部署（On-Premise）嗎？</span>
+                        <i class="bi bi-chevron-down text-info"></i>
+                    </div>
+                    <div class="tech-faq-answer">
+                        <p>支持。針對大型企業或特定金融客戶，我們提供 Docker / Kubernetes 的私有雲部署方案，可直接部署在您的 AWS、GCP 或本地機房內。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-black border-top border-secondary">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="tech-logo">AI SAAS</div>
+                    <p class="text-muted small">智能化工作流程自動化平台。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-light mb-3">技術中心</h5>
+                    <p class="text-muted small">台北市信義區忠孝東路五段 101 號</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-light mb-3">資源連結</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5">
+                        <a href="#" class="text-light opacity-75"><i class="bi bg-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="text-center text-muted small">&copy; 2026 AI SAAS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

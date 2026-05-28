@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>讀者好評 | 時光書屋 Time Bookstore</title>
+  <meta name="description" content="瀏覽熱愛思考的讀者留在時光書屋的閱讀回饋。從二樓安靜書房的使用心得，到各場講座沙龍的反饋與店長選書讀後感。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Reviews Style */
+    .reviews-summary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 60px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .rating-big {
+      text-align: center;
+      border-right: 1.5px solid var(--border-color);
+      padding-right: 40px;
+    }
+    
+    .rating-num {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--accent-color);
+      line-height: 1;
+    }
+    
+    .stars-large {
+      color: var(--accent-color);
+      font-size: 22px;
+      margin: 15px 0 8px;
+    }
+    
+    .rating-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 13px;
+    }
+    
+    .bar-outer {
+      flex: 1;
+      height: 8px;
+      background-color: var(--bg-darker);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .bar-inner {
+      height: 100%;
+      background-color: var(--primary-color);
+      border-radius: 4px;
+    }
+    
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+    
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+    
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 18px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .user-meta h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    
+    .stars-small {
+      color: var(--accent-color);
+      font-size: 12px;
+    }
+    
+    .review-date {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      opacity: 0.8;
+    }
+    
+    .review-content {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .review-badge {
+      display: inline-block;
+      background-color: var(--bg-darker);
+      color: var(--primary-color);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-top: 15px;
+      border: 1px solid var(--border-color);
+    }
+
+    .form-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      max-width: 700px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .form-control {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(93, 64, 55, 0.1);
+    }
+    
+    .rating-select {
+      display: flex;
+      gap: 10px;
+      font-size: 24px;
+      color: var(--border-color);
+      cursor: pointer;
+      margin: 8px 0;
+    }
+    
+    .rating-select i.active {
+      color: var(--accent-color);
+    }
+
+    @media (max-width: 768px) {
+      .reviews-summary {
+        grid-template-columns: 1fr;
+      }
+      .rating-big {
+        border-right: none;
+        border-bottom: 1.5px solid var(--border-color);
+        padding-right: 0;
+        padding-bottom: 30px;
+      }
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Centered Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">TIME BOOKSTORE</span>
+          <span class="logo-sub">時光書屋</span>
+        </a>
+      </div>
+      <div class="nav-row-links">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於宗旨</a></li>
+          <li><a href="services.html">沙龍講座</a></li>
+          <li><a href="portfolio.html">店長選書</a></li>
+          <li><a href="process.html">選書旅程</a></li>
+          <li><a href="reviews.html" class="active">讀者好評</a></li>
+          <li><a href="faq.html">常見問題</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+          <li>
+            <a href="booking.html" class="btn btn-accent" style="color: white; padding: 6px 18px; font-size: 13px; display: inline-block;">線上預約</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">TESTIMONIALS</span>
+      <h1 class="hero-title">聽聽讀者對<span>時光書屋的真實心聲</span></h1>
+      <p class="hero-description">每一段反饋，都是我們在台北繁喧都市中，繼續點亮深夜書燈的無上動力。</p>
+    </div>
+  </section>
+
+  <!-- Main section -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <!-- Summary -->
+      <div class="reviews-summary">
+        <div class="rating-big">
+          <div class="rating-num">4.9</div>
+          <div class="stars-large">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p style="font-size: 14px; color: var(--text-secondary);">基於 150+ 位學術讀者評價</p>
+        </div>
+        <div class="rating-bars">
+          <div class="rating-bar-row">
+            <span style="width: 50px;">5 顆星</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 95%;"></div></div>
+            <span style="width: 40px; text-align: right;">95%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span style="width: 50px;">4 顆星</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 4%;"></div></div>
+            <span style="width: 40px; text-align: right;">4%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span style="width: 50px;">3 顆星</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 1%;"></div></div>
+            <span style="width: 40px; text-align: right;">1%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Wall -->
+      <div class="reviews-grid" id="reviews-container">
+        <!-- Card 1 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+            <div class="user-meta">
+              <h3>張同學 (台大研究生)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-05-18</div>
+          <div class="review-content">
+            「寫碩士論文期間，溫州街的時光書屋簡直是我的救星。二樓的寂靜自修座配有防噪耳罩和護眼燈，完全沒有星巴克那種吵鬧。手沖咖啡也是極品，推薦給所有需要極度專注寫作的人。」
+          </div>
+          <span class="review-badge">體驗項目：二樓深夜靜音座</span>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="user-meta">
+              <h3>李先生 (獨立譯者)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-05-12</div>
+          <div class="review-content">
+            「上週五參加了徐明博士《時間的質地》新書分享沙龍，在一樓選書與手沖咖啡香的烘托下，聽眾與講者的交流質量極高，這是在大連鎖書店絕對感受不到的溫暖人文厚度。」
+          </div>
+          <span class="review-badge">體驗項目：時光閱讀沙龍</span>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-feather"></i></div>
+            <div class="user-meta">
+              <h3>吳小姐 (自由撰稿人)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-05-02</div>
+          <div class="review-content">
+            「非常喜歡店長寫在書籍旁邊的手寫小卡，很誠實，不吹噓，直接指出這本書適合什麼樣的讀者，或者需要什麼樣的背景知識。買了《論語言與沉默》，確實非常有深度。」
+          </div>
+          <span class="review-badge">體驗項目：店長誠實選書</span>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="user-meta">
+              <h3>周教授 (大學人文學系)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-04-20</div>
+          <div class="review-content">
+            「獨立書店在現代生存極不容易，時光書屋不僅選書品味優雅，二樓沙龍區也給了我們這些學者交流讀書心得的溫馨場地。空間結構與實木書櫃的質感極佳，極力推薦。」
+          </div>
+          <span class="review-badge">體驗項目：場地租借會議</span>
+        </div>
+      </div>
+
+      <!-- Add Review -->
+      <div class="form-wrap">
+        <h2 style="font-size: 22px; text-align: center; margin-bottom: 30px;">撰寫您的<span>閱讀回饋</span></h2>
+        <form id="feedback-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="review-name">姓名 / 筆名</label>
+              <input type="text" id="review-name" class="form-control" placeholder="例：林讀者" required>
+            </div>
+            <div class="form-group">
+              <label for="review-type">體驗項目</label>
+              <select id="review-type" class="form-control" style="appearance: none;">
+                <option value="二樓深夜靜音座">二樓深夜靜音座</option>
+                <option value="時光閱讀沙龍">時光閱讀沙龍</option>
+                <option value="店長誠實選書">店長誠實選書</option>
+                <option value="場地租借會議">場地租借會議</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label>閱讀滿意度評分</label>
+            <div class="rating-select" id="rating-stars">
+              <i class="fa-solid fa-star active" data-rating="1"></i>
+              <i class="fa-solid fa-star active" data-rating="2"></i>
+              <i class="fa-solid fa-star active" data-rating="3"></i>
+              <i class="fa-solid fa-star active" data-rating="4"></i>
+              <i class="fa-solid fa-star active" data-rating="5"></i>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label for="review-msg">您的回饋或心得分享</label>
+            <textarea id="review-msg" class="form-control" rows="5" placeholder="分享您在時光書屋度過的時光，或是對選書的看法..." required></textarea>
+          </div>
+
+          <div style="text-align: center;">
+            <button type="submit" class="btn btn-primary" style="width: 200px;">送出好評回饋</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">TIME BOOKSTORE</div>
+          <div class="logo-sub">時光書屋</div>
+          <p>座落於台北溫州街靜謐巷弄的人文角落，結合選書、獨立出版、學術沙龍與手沖咖啡的複合式閱讀空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">沙龍講座</a></li>
+            <li><a href="portfolio.html">店長選書</a></li>
+            <li><a href="process.html">選書旅程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">讀者好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>書屋資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區溫州街 48 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2365-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@timebookstore.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Time Bookstore. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">書房小助理</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與沙龍講座報名服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到時光書屋！我是您的線上書房小助理。今天想了解關於「近期沙龍講座報名」、「二樓讀書座預約」、「手沖咖啡菜單」還是「二手古舊書估價流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Rating Selection Logic
+    const stars = document.querySelectorAll('#rating-stars i');
+    let selectedRating = 5;
+
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        const rating = parseInt(star.getAttribute('data-rating'));
+        selectedRating = rating;
+        stars.forEach(s => {
+          if (parseInt(s.getAttribute('data-rating')) <= rating) {
+            s.classList.add('active');
+          } else {
+            s.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // Review adding simulation
+    const feedbackForm = document.getElementById('feedback-form');
+    const reviewsContainer = document.getElementById('reviews-container');
+
+    feedbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('review-name').value.trim();
+      const type = document.getElementById('review-type').value;
+      const msg = document.getElementById('review-msg').value.trim();
+      
+      if (!name || !msg) return;
+
+      const card = document.createElement('div');
+      card.classList.add('review-card');
+      
+      let starHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= selectedRating) {
+          starHtml += '<i class="fa-solid fa-star"></i> ';
+        } else {
+          starHtml += '<i class="fa-regular fa-star" style="color: var(--border-color);"></i> ';
+        }
+      }
+
+      const today = new Date().toISOString().split('T')[0];
+
+      card.innerHTML = `
+        <div class="review-header">
+          <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="user-meta">
+            <h3>${name}</h3>
+            <div class="stars-small" style="color: var(--accent-color);">
+              ${starHtml}
+            </div>
+          </div>
+        </div>
+        <div class="review-date">${today}</div>
+        <div class="review-content">
+          「${msg}」
+        </div>
+        <span class="review-badge">體驗項目：${type}</span>
+      `;
+
+      reviewsContainer.insertBefore(card, reviewsContainer.firstChild);
+
+      // Reset
+      feedbackForm.reset();
+      selectedRating = 5;
+      stars.forEach(s => s.classList.add('active'));
+
+      if (window.showToast) {
+        window.showToast('感謝您的回饋！心得已成功發布。');
+      }
+    });
+  </script>
+</body>
+</html>

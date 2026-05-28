@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>預約掛號 & 健檢自測 | 溫馨寵物醫院 Warm Pet Clinic</title>
+  <meta name="description" content="線上預約溫馨寵物醫院門診。提供30秒毛孩健康與適配項目快速自檢，即時為您的貓咪或狗狗匹配最佳診療與健檢計畫。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Booking & Interactive Quiz Layout */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      margin-bottom: 80px;
+    }
+
+    .quiz-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-step {
+      display: none;
+    }
+
+    .quiz-step.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-options {
+      margin: 25px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-label {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .option-label:hover {
+      border-color: var(--primary-color);
+      background-color: rgba(25, 135, 84, 0.04);
+    }
+
+    .option-label input {
+      accent-color: var(--primary-color);
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+
+    .quiz-result-panel {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .quiz-result-panel.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .cefr-badge {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: white;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      padding: 10px 30px;
+      border-radius: 40px;
+      margin: 20px 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .booking-form-panel {
+      background-color: var(--bg-card);
+      border: 2px solid var(--primary-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      border-radius: 12px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      background-color: #ffffff;
+    }
+
+    @media (max-width: 992px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <span>🚨 夜間急診綠色通道專線：(02) 2362-9988（每日 21:30 - 翌日 08:30）</span>
+      <a href="contact.html">查看交通指引 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</span>
+          <span class="logo-sub">溫馨寵物醫院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">醫療項目</a></li>
+        <li><a href="portfolio.html">康復案例</a></li>
+        <li><a href="process.html">看診流程</a></li>
+        <li><a href="reviews.html">飼主好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent active" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">預約掛號</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">APPOINTMENT & CHECKUP</span>
+      <h1 class="hero-title">線上掛號與毛孩健檢評估</h1>
+      <p class="hero-description">透過 30 秒快捷檢測，評估毛孩健康狀態並挑選最佳就診項目，減少現場排隊等待時間。</p>
+    </div>
+  </section>
+
+  <!-- Main Grid -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="booking-grid">
+        
+        <!-- Left: Quiz -->
+        <div class="quiz-panel" id="quiz-panel">
+          <span class="hero-subtitle" style="color: var(--primary-color);">STEP 1: 30S PET TEST</span>
+          <h2 style="font-size: 26px; margin-bottom: 10px;">毛孩健康與健檢自檢</h2>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">答完以下三個問題，即刻分析毛孩目前的醫療保健需求。</p>
+
+          <!-- Step 1 -->
+          <div class="quiz-step active" id="step-1">
+            <h3 style="font-size: 18px; margin-bottom: 10px;">Q1: 您的毛孩是？</h3>
+            <div class="quiz-options">
+              <label class="option-label"><input type="radio" name="q1" value="dog"> 🐶 狗狗 (Canine)</label>
+              <label class="option-label"><input type="radio" name="q1" value="cat"> 🐱 貓咪 (Feline)</label>
+              <label class="option-label"><input type="radio" name="q1" value="other"> 🐰 其他小動物</label>
+            </div>
+            <div class="quiz-footer">
+              <span style="font-size: 13px; color: var(--text-secondary);">進度: 1 / 3</span>
+              <button class="btn btn-primary" style="padding: 8px 20px; font-size: 13px;" onclick="nextStep(1)">下一題</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="quiz-step" id="step-2">
+            <h3 style="font-size: 18px; margin-bottom: 10px;">Q2: 毛孩目前的年齡是？</h3>
+            <div class="quiz-options">
+              <label class="option-label"><input type="radio" name="q2" value="young"> 幼年期 (1歲以下)</label>
+              <label class="option-label"><input type="radio" name="q2" value="adult"> 成年期 (1 - 7歲)</label>
+              <label class="option-label"><input type="radio" name="q2" value="senior"> 老年期 (7歲以上)</label>
+            </div>
+            <div class="quiz-footer">
+              <button class="btn btn-secondary" style="padding: 8px 20px; font-size: 13px;" onclick="prevStep(2)">上一題</button>
+              <button class="btn btn-primary" style="padding: 8px 20px; font-size: 13px;" onclick="nextStep(2)">下一題</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="quiz-step" id="step-3">
+            <h3 style="font-size: 18px; margin-bottom: 10px;">Q3: 最近比較明顯的生理狀況是？</h3>
+            <div class="quiz-options">
+              <label class="option-label"><input type="radio" name="q3" value="routine"> 精神良好，需要定期預防針/除蟲或結紮</label>
+              <label class="option-label"><input type="radio" name="q3" value="dental"> 嘴巴有明顯異味/有牙結石</label>
+              <label class="option-label"><input type="radio" name="q3" value="lethargic"> 精神稍微食慾不佳/活動力下降</label>
+            </div>
+            <div class="quiz-footer">
+              <button class="btn btn-secondary" style="padding: 8px 20px; font-size: 13px;" onclick="prevStep(3)">上一題</button>
+              <button class="btn btn-accent" style="padding: 8px 20px; font-size: 13px; color: white;" onclick="finishTest()">提交分析報告</button>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div class="quiz-result-panel" id="quiz-result">
+            <i class="fa-solid fa-heart-pulse" style="font-size: 60px; color: var(--primary-color); margin-bottom: 15px;"></i>
+            <h3 style="font-size: 24px; margin-bottom: 5px;">檢測完成！推薦方案</h3>
+            <p style="font-size: 14px; color: var(--text-secondary);">您的毛孩適配就診項目為</p>
+            <div class="cefr-badge">全套老年健檢 + 氣麻洗牙保健</div>
+            <p style="font-size: 14px; color: var(--text-secondary); max-width: 450px; margin: 0 auto 25px; line-height: 1.6;">對於7歲以上老年毛孩，心血管與肝腎衰退是高頻疾病。建議每半年做一次老年健檢，配合洗牙改善口腔健康。</p>
+            <button class="btn btn-primary" onclick="applyQuizToForm()">套用分析結果至右側掛號表單</button>
+          </div>
+        </div>
+
+        <!-- Right: Booking Form -->
+        <div class="booking-form-panel">
+          <span class="hero-subtitle">STEP 2: REGISTER NOW</span>
+          <h2 style="font-size: 26px; margin-bottom: 20px;">掛號諮詢登記表</h2>
+          
+          <form onsubmit="event.preventDefault(); alert('預約掛號成功！溫馨寵物醫院客服專員將於 24 小時內以電話或簡訊與您核對看診時段。'); this.reset();">
+            <div class="form-group">
+              <label class="form-label" for="booking-owner">飼主姓名 *</label>
+              <input type="text" id="booking-owner" class="form-control" placeholder="請輸入您的姓名" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-phone">聯絡電話 *</label>
+              <input type="tel" id="booking-phone" class="form-control" placeholder="0912-345-678" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-pet">毛孩名字與種類 *</label>
+              <input type="text" id="booking-pet" class="form-control" placeholder="例如: 柴犬哈利 / 貓咪咪咪" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-service">看診預約項目 *</label>
+              <select id="booking-service" class="form-control" required>
+                <option value="">請選擇看診類別</option>
+                <option value="feline">貓咪行為特別專科門診</option>
+                <option value="checkup">全方位健康篩檢方案</option>
+                <option value="dental">氣麻超音波洗牙保健</option>
+                <option value="vaccine">年度核心疫苗預防接種</option>
+                <option value="surgery">微創手術預約與評估</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-recommend">健康評估備註 (自選)</label>
+              <input type="text" id="booking-recommend" class="form-control" placeholder="可先完成左側自測，或在此備註異常症狀">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-date">希望預約日期與時段 *</label>
+              <select id="booking-date" class="form-control" required>
+                <option value="">請選擇預約門診時段</option>
+                <option value="mon-morn">週一上午診 (09:00 - 12:00)</option>
+                <option value="tue-afternoon">週二下午診 (14:00 - 17:30)</option>
+                <option value="wed-night">週三晚間診 (18:30 - 21:30)</option>
+                <option value="fri-morn">週五上午診 (09:00 - 12:00)</option>
+                <option value="sat-afternoon">週六下午診 (14:00 - 17:30)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="width: 100%; color: white; font-size: 15px;">立即提交掛號</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</div>
+          <div class="logo-sub">溫馨寵物醫院</div>
+          <p>以溫馨親切色彩與貓友善ISFM專業認證為基礎，提供大安區居民高成效、透明化的小動物與貓科全方位醫療照護服務。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">核心醫療</a></li>
+            <li><a href="portfolio.html">康復案例</a></li>
+            <li><a href="process.html">看診流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>飼主專區</h3>
+          <ul>
+            <li><a href="reviews.html">飼主好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約掛號</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>分校資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 120 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> care@warmvet.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Warm Vet Clinic. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">溫馨醫療小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與急診綠色通道指示</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到溫馨寵物醫院！我是您的線上健康小管家。今天想了解關於「預防針施打規定」、「洗牙與全套健檢費用」還是「夜間緊急送診流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Interactive Quiz Steps
+    function nextStep(currentStep) {
+      const radios = document.querySelectorAll(`#step-${currentStep} input[type="radio"]`);
+      let selected = false;
+      radios.forEach(radio => {
+        if (radio.checked) selected = true;
+      });
+
+      if (!selected) {
+        alert('請先選擇一個選項再繼續喔！');
+        return;
+      }
+
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      document.getElementById(`step-${currentStep + 1}`).classList.add('active');
+    }
+
+    function prevStep(currentStep) {
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      document.getElementById(`step-${currentStep - 1}`).classList.add('active');
+    }
+
+    function finishTest() {
+      const radios = document.querySelectorAll(`#step-3 input[type="radio"]`);
+      let selected = false;
+      radios.forEach(radio => {
+        if (radio.checked) selected = true;
+      });
+
+      if (!selected) {
+        alert('請先選擇一個選項再提交分析！');
+        return;
+      }
+
+      document.getElementById('step-3').classList.remove('active');
+      document.getElementById('quiz-result').classList.add('active');
+    }
+
+    function applyQuizToForm() {
+      const recInput = document.getElementById('booking-recommend');
+      if (recInput) {
+        recInput.value = '自測推薦：全套老年健檢 + 氣麻洗牙保健';
+        recInput.style.backgroundColor = '#e8f5e9'; // soft green highlight
+        
+        const serviceSelect = document.getElementById('booking-service');
+        if (serviceSelect) {
+          serviceSelect.value = 'checkup';
+        }
+        
+        alert('已成功將推薦的 [全套健檢] 與備註帶入右側掛號表單！請填完姓名、電話及毛孩名稱後直接提交即可。');
+      }
+    }
+  </script>
+</body>
+</html>

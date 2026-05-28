@@ -1,0 +1,20 @@
+/* T014 Family Clinic — Responsive Styles */
+
+@media (max-width: 991.98px) {
+    .clinic-hero {
+        min-height: 60vh;
+        padding: 60px 0;
+    }
+    .clinic-hero::after { display: none; }
+}
+
+@media (max-width: 767.98px) {
+    .clinic-hero h1 { font-size: 2rem !important; }
+    .clinic-card { padding: 1.5rem; }
+    .clinic-btn { padding: 0.65rem 1.5rem; }
+}
+
+@media (max-width: 575.98px) {
+    .clinic-hero { min-height: auto; padding: 50px 0; }
+    .clinic-hero h1 { font-size: 1.75rem !important; }
+}

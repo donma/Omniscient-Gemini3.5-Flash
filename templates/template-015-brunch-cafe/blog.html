@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>晨光手札 部落格 | 晨光漫步早午餐 Linger Cafe & Brunch</title>
+  <meta name="description" content="閱讀晨光漫步的日常手札。分享精品手沖咖啡沖煮技巧、友善小農合作日記、手作烘焙知識與店內音樂清單。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Blog Page Custom Styles */
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+    
+    /* Featured post */
+    .featured-post {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .featured-img-placeholder {
+      height: 350px;
+      background: linear-gradient(135deg, #faedcd 0%, #d4a373 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .featured-img-placeholder i {
+      font-size: 80px;
+      color: var(--primary-color);
+      opacity: 0.8;
+    }
+    .featured-content {
+      padding: 40px;
+    }
+    .post-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+    .post-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .featured-title {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .featured-excerpt {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    /* Grid */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .blog-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .blog-card-img {
+      height: 200px;
+      background: linear-gradient(135deg, #f5eedc 0%, #faedcd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .blog-card-img i {
+      font-size: 48px;
+      color: var(--primary-color);
+      opacity: 0.8;
+    }
+    .blog-card-content {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .blog-card-title {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    .blog-card-excerpt {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* Sidebar */
+    .sidebar-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .widget-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+    .categories-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .categories-list a {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .categories-list a:hover {
+      color: var(--accent-color);
+    }
+    .categories-list .count {
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 50px;
+    }
+    .page-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+    .page-num.active, .page-num:hover {
+      background-color: var(--primary-color);
+      color: var(--bg-color);
+      border-color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .blog-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      .featured-content {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links left-links" id="left-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">美味菜單</a></li>
+        <li><a href="portfolio.html">日光空間</a></li>
+      </ul>
+      <div class="logo">
+        <a href="index.html">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+        </a>
+      </div>
+      <ul class="nav-links right-links" id="right-links">
+        <li><a href="process.html">小農溯源</a></li>
+        <li><a href="reviews.html">饕客評價</a></li>
+        <li><a href="blog.html">晨光手札</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">LINGER JOURNAL</span>
+      <h1 class="hero-title">晨光時光手札</h1>
+      <p class="hero-description">分享精品手沖咖啡學問、契作小農故事與店長的生活慢活提案。</p>
+    </div>
+  </section>
+
+  <!-- Blog Content Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="blog-layout">
+        <!-- Main Posts Side -->
+        <div>
+          <!-- Featured post -->
+          <div class="featured-post">
+            <div class="featured-img-placeholder">
+              <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <div class="featured-content">
+              <div class="post-meta">
+                <span><i class="fa-solid fa-calendar"></i> 2026-05-24</span>
+                <span><i class="fa-solid fa-user"></i> 咖啡師 Leo</span>
+                <span><i class="fa-solid fa-tag"></i> 咖啡美學</span>
+              </div>
+              <h2 class="featured-title"><a href="blog-detail.html?post=yirgacheffe-trip">衣索比亞耶加雪菲：尋訪水蜜桃與茉莉茶香的咖啡之源</a></h2>
+              <p class="featured-excerpt">上個月，我們的首席咖啡師 Leo 飛往精品手沖的聖地——衣索比亞耶加雪菲產區。在那片溫柔陽光與高海拔紅土環繞的莊園中，我們親眼見證了咖啡農夫們如何手工採摘熟度完美的咖啡紅櫻桃...。本文將為您揭秘手沖風味背後的莊園探秘故事。</p>
+              <a href="blog-detail.html?post=yirgacheffe-trip" class="btn btn-primary">閱讀全文 Read More</a>
+            </div>
+          </div>
+
+          <!-- Grid of recent posts -->
+          <div class="blog-grid">
+            <!-- Card 1 -->
+            <div class="blog-card">
+              <div class="blog-card-img" style="background: linear-gradient(135deg, #faedcd 0%, #faedcd 100%);">
+                <i class="fa-solid fa-bread-slice" style="color: var(--primary-color);"></i>
+              </div>
+              <div class="blog-card-content">
+                <div>
+                  <div class="post-meta">
+                    <span><i class="fa-solid fa-calendar"></i> 2026-05-18</span>
+                  </div>
+                  <h3 class="blog-card-title">36小時低溫慢速發酵，自家酸種麵包的靈魂所在</h3>
+                  <p class="blog-card-excerpt">為什麼我們的酸種麵包帶有迷人的微酸與彈性十足的孔洞？這全歸功於我們每天悉心餵養的天然酵母，以及堅持36小時低溫慢速發酵法...</p>
+                </div>
+                <a href="blog-detail.html?post=sourdough-secrets" class="special-link">閱讀手札 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="blog-card">
+              <div class="blog-card-img" style="background: linear-gradient(135deg, #f5eedc 0%, #c97a7a 100%);">
+                <i class="fa-solid fa-feather-pointed" style="color: white;"></i>
+              </div>
+              <div class="blog-card-content">
+                <div>
+                  <div class="post-meta">
+                    <span><i class="fa-solid fa-calendar"></i> 2026-05-12</span>
+                  </div>
+                  <h3 class="blog-card-title">小農日記：屏東大武山腳下的快樂放牧母雞</h3>
+                  <p class="blog-card-excerpt">為了能讓顧客吃得安心，我們特地前往屏東大武山腳下的契作牧場，親自探訪那些聆聽古典樂、在大自然中自由奔跑的母雞們...</p>
+                </div>
+                <a href="blog-detail.html?post=happy-hen" class="special-link">閱讀手札 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <a href="#" class="page-num active">1</a>
+            <a href="#" class="page-num">2</a>
+            <a href="#" class="page-num"><i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Sidebar Side -->
+        <div>
+          <!-- Search Widget -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">搜尋手札</h3>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" class="form-control" placeholder="請輸入關鍵字..." style="flex: 1; padding: 8px 12px; font-size: 13px;" aria-label="Search posts">
+              <button class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;" onclick="showToast('正在搜尋相關手札文章...')"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+          </div>
+
+          <!-- Categories Widget -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">文章分類</h3>
+            <ul class="categories-list">
+              <li><a href="#"><span>小農契作日記</span> <span class="count">(5)</span></a></li>
+              <li><a href="#"><span>精品咖啡美學</span> <span class="count">(8)</span></a></li>
+              <li><a href="#"><span>烘焙廚房秘辛</span> <span class="count">(4)</span></a></li>
+              <li><a href="#"><span>店長慢活 proposals</span> <span class="count">(6)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+          <p>嚴選小農契作食材與精品手沖咖啡，在台北大安區提供一處充滿日光與慢活節奏的早午餐棲所。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">美味菜單</a></li>
+            <li><a href="portfolio.html">日光空間</a></li>
+            <li><a href="process.html">小農溯源</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>美味專區</h3>
+          <ul>
+            <li><a href="reviews.html">饕客評價</a></li>
+            <li><a href="blog.html">晨光手札</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂位</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>聯絡資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區新生南路三段 108 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9988</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> hello@lingercafe.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Linger Cafe & Brunch. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Toggle & Window -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">晨光助理 Linger Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與訂位說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎光臨晨光漫步早午餐！我是您的晨光AI管家，今天想了解店內的「低消規定」、「營業時間」還是「推薦菜單」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

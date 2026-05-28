@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客戶成功案例 | AI SAAS - 技術導入指標牆</title>
+    <meta name="description" content="瀏覽 AI SAAS 的客戶成功案例。看金融、電商與物流巨頭如何通過導入自動化工作代理，大幅降低營運成本。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="tech-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="tech-logo">AI SAAS</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 tech-nav-menu">
+                <a href="index.html" class="tech-nav-link">首頁</a>
+                <a href="about.html" class="tech-nav-link">關於願景</a>
+                <a href="services.html" class="tech-nav-link">解決方案</a>
+                <a href="portfolio.html" class="tech-nav-link active">客戶案例</a>
+                <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+                <a href="faq.html" class="tech-nav-link">常見問題</a>
+                <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+                <a href="process.html" class="tech-nav-link">導入流程</a>
+                <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+                <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+            </nav>
+            <div class="d-flex align-items-center gap-2">
+                <a href="booking.html" class="btn-neon-pill d-none d-sm-inline-block">免費試用</a>
+                <button class="hamburger-btn" id="tech-burger-btn"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="tech-overlay" id="tech-overlay"></div>
+    <div class="tech-drawer" id="tech-drawer">
+        <button class="tech-drawer-close btn btn-close-white" id="tech-drawer-close" style="background:none; border:none; color:white; font-size:2rem; align-self:flex-end;">&times;</button>
+        <a href="index.html" class="tech-nav-link">首頁</a>
+        <a href="about.html" class="tech-nav-link">關於願景</a>
+        <a href="services.html" class="tech-nav-link">解決方案</a>
+        <a href="portfolio.html" class="tech-nav-link active">客戶案例</a>
+        <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+        <a href="faq.html" class="tech-nav-link">常見問題</a>
+        <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+        <a href="process.html" class="tech-nav-link">導入流程</a>
+        <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+        <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-100 border-bottom border-secondary">
+            <div class="container">
+                <span class="hero-tagline">Case Studies</span>
+                <h1 class="text-light mt-2">客戶成功案例與導入指標</h1>
+            </div>
+        </section>
+
+        <!-- Case Studies List -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Case 1 -->
+                    <div class="col-md-6">
+                        <div class="bento-card">
+                            <span class="glow-badge">金融科技</span>
+                            <div class="p-2 border border-secondary rounded-4 mb-4">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800" alt="Fintech Case" class="img-fluid rounded-3">
+                            </div>
+                            <h3 class="text-light h4">星雲金融：自動化跨行對帳管線</h3>
+                            <p class="text-muted small mt-2">
+                                導入 AI SAAS 後，星雲金融成功消除每日人工核對帳目的繁瑣工作，對帳流程延遲從 4 小時縮短至 5 秒內，出錯率降為 0%。
+                            </p>
+                            <div class="d-flex justify-content-between border-top border-secondary pt-3 mt-3 text-info small">
+                                <span>對帳延遲: -99.9%</span>
+                                <span>人力節省: 450小時/月</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Case 2 -->
+                    <div class="col-md-6">
+                        <div class="bento-card">
+                            <span class="glow-badge">零售電商</span>
+                            <div class="p-2 border border-secondary rounded-4 mb-4">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" alt="E-commerce Case" class="img-fluid rounded-3">
+                            </div>
+                            <h3 class="text-light h4">潮極物選：AI 客服與庫存決策大腦</h3>
+                            <p class="text-muted small mt-2">
+                                利用微調的專屬 LLM，自動處理 85% 常見售後退換貨諮詢，並分析消費者情緒，自動向供應商發送補貨建議通知。
+                            </p>
+                            <div class="d-flex justify-content-between border-top border-secondary pt-3 mt-3 text-info small">
+                                <span>客服滿意度: +35%</span>
+                                <span>庫存流轉率: +24%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-black border-top border-secondary">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="tech-logo">AI SAAS</div>
+                    <p class="text-muted small">智能化工作流程自動化平台。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-light mb-3">技術中心</h5>
+                    <p class="text-muted small">台北市信義區忠孝東路五段 101 號</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-light mb-3">資源連結</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5">
+                        <a href="#" class="text-light opacity-75"><i class="bi bg-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="text-center text-muted small">&copy; 2026 AI SAAS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

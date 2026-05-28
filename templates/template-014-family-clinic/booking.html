@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>線上掛號 | 溫馨家庭診所</title>
+    <meta name="description" content="溫馨家庭診所線上掛號：選擇醫師、門診時段與就診原因，快速完成預約，省去電話等候。">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <header class="clinic-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="clinic-logo"><i class="bi bi-heart-pulse-fill me-2" style="color:var(--clinic-secondary);"></i>溫馨<span>家庭診所</span></a>
+            <nav class="d-none d-lg-flex align-items-center gap-1">
+                <a href="index.html" class="clinic-nav-link">首頁</a>
+                <a href="about.html" class="clinic-nav-link">關於診所</a>
+                <a href="services.html" class="clinic-nav-link">門診項目</a>
+                <a href="portfolio.html" class="clinic-nav-link">醫師團隊</a>
+                <a href="reviews.html" class="clinic-nav-link">病患回饋</a>
+                <a href="faq.html" class="clinic-nav-link">常見問題</a>
+                <a href="booking.html" class="clinic-nav-link active">線上掛號</a>
+                <a href="process.html" class="clinic-nav-link">看診流程</a>
+                <a href="blog.html" class="clinic-nav-link">健康知識</a>
+                <a href="contact.html" class="clinic-nav-link">聯絡我們</a>
+                <a href="booking.html" class="clinic-btn clinic-btn-accent ms-3" style="padding:0.5rem 1.2rem; font-size:0.8rem;">立即掛號</a>
+            </nav>
+            <button class="clinic-hamburger d-lg-none" id="clinic-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+    <div class="clinic-overlay" id="clinic-overlay"></div>
+    <div class="clinic-drawer" id="clinic-drawer">
+        <button class="btn-close ms-auto mb-2" id="clinic-drawer-close"></button>
+        <a href="index.html" class="clinic-nav-link">首頁</a>
+        <a href="about.html" class="clinic-nav-link">關於診所</a>
+        <a href="services.html" class="clinic-nav-link">門診項目</a>
+        <a href="portfolio.html" class="clinic-nav-link">醫師團隊</a>
+        <a href="reviews.html" class="clinic-nav-link">病患回饋</a>
+        <a href="faq.html" class="clinic-nav-link">常見問題</a>
+        <a href="booking.html" class="clinic-nav-link active">線上掛號</a>
+        <a href="process.html" class="clinic-nav-link">看診流程</a>
+        <a href="blog.html" class="clinic-nav-link">健康知識</a>
+        <a href="contact.html" class="clinic-nav-link">聯絡我們</a>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section class="clinic-bg-light py-5" style="border-bottom:2px solid var(--clinic-border); min-height:32vh; display:flex; align-items:center;">
+            <div class="container">
+                <div class="clinic-breadcrumb"><a href="index.html">首頁</a> / 線上掛號</div>
+                <span class="clinic-label">// Online Appointment Booking</span>
+                <h1 class="clinic-serif fw-bold" style="font-size:2.4rem; color:var(--clinic-text);">線上掛號預約</h1>
+                <p style="color:var(--clinic-text-muted); margin-top:0.75rem;">24 小時可預約，省去電話等候。掛號後將收到確認簡訊。</p>
+            </div>
+        </section>
+
+        <!-- Booking Form -->
+        <section class="py-5" style="background:#fff;">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-8">
+                        <h2 style="font-size:1.3rem; font-weight:700; color:var(--clinic-text); margin-bottom:1.5rem;">填寫預約資料</h2>
+                        <form id="booking-form" novalidate>
+                            <div class="row g-4">
+                                <!-- Patient Info -->
+                                <div class="col-12">
+                                    <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--clinic-primary); padding-bottom:0.5rem; border-bottom:2px solid var(--clinic-border); margin-bottom:1rem;">病患資料</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">病患姓名 *</label>
+                                    <input type="text" class="form-control clinic-input" id="booking-name" placeholder="請輸入病患真實姓名" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">身分證末 4 碼 *</label>
+                                    <input type="text" class="form-control clinic-input" id="booking-id" placeholder="用於身份確認" maxlength="4" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">聯絡電話 *</label>
+                                    <input type="tel" class="form-control clinic-input" id="booking-phone" placeholder="0912-345-678" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">出生年份</label>
+                                    <input type="number" class="form-control clinic-input" id="booking-birth-year" placeholder="例：1980" min="1900" max="2026">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">病患身份</label>
+                                    <select class="form-select clinic-input" id="booking-patient-type">
+                                        <option value="existing">舊病患（曾在溫馨看診）</option>
+                                        <option value="new">新病患（首次就診）</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">電子信箱（接收確認信）</label>
+                                    <input type="email" class="form-control clinic-input" id="booking-email" placeholder="example@email.com">
+                                </div>
+
+                                <!-- Appointment Info -->
+                                <div class="col-12 mt-2">
+                                    <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--clinic-primary); padding-bottom:0.5rem; border-bottom:2px solid var(--clinic-border); margin-bottom:1rem;">預約資料</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">選擇醫師 *</label>
+                                    <select class="form-select clinic-input" id="booking-doctor" required>
+                                        <option value="" style="color:var(--clinic-text);">請選擇醫師</option>
+                                        <option value="chen" style="color:var(--clinic-text);">陳文正醫師（家庭醫學・院長）</option>
+                                        <option value="lin" style="color:var(--clinic-text);">林美華醫師（兒科）</option>
+                                        <option value="wang" style="color:var(--clinic-text);">王淑貞醫師（婦女健康）</option>
+                                        <option value="huang" style="color:var(--clinic-text);">黃俊凱醫師（旅遊醫學・戒菸）</option>
+                                        <option value="chang" style="color:var(--clinic-text);">張玉霖醫師（老年醫學）</option>
+                                        <option value="any" style="color:var(--clinic-text);">不指定（由值診醫師看診）</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">門診時段 *</label>
+                                    <select class="form-select clinic-input" id="booking-session" required>
+                                        <option value="" style="color:var(--clinic-text);">請選擇時段</option>
+                                        <option value="am" style="color:var(--clinic-text);">上午診 08:30–12:00</option>
+                                        <option value="pm" style="color:var(--clinic-text);">下午診 14:00–17:30</option>
+                                        <option value="sat-am" style="color:var(--clinic-text);">週六上午診 08:30–12:30</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">偏好看診日期 *</label>
+                                    <input type="date" class="form-control clinic-input" id="booking-date" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">就診原因 / 主訴</label>
+                                    <select class="form-select clinic-input" id="booking-reason">
+                                        <option value="" style="color:var(--clinic-text);">請選擇就診原因</option>
+                                        <option value="acute" style="color:var(--clinic-text);">急性症狀（發燒、喉嚨痛等）</option>
+                                        <option value="chronic" style="color:var(--clinic-text);">慢性病回診追蹤</option>
+                                        <option value="checkup" style="color:var(--clinic-text);">健康檢查</option>
+                                        <option value="vaccine" style="color:var(--clinic-text);">預防接種</option>
+                                        <option value="prescription" style="color:var(--clinic-text);">慢性病連續處方取藥</option>
+                                        <option value="referral" style="color:var(--clinic-text);">轉診諮詢</option>
+                                        <option value="other" style="color:var(--clinic-text);">其他</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-700" style="color:var(--clinic-text); font-size:0.85rem;">補充說明（症狀描述、過敏史、藥物清單等）</label>
+                                    <textarea class="form-control clinic-input" id="booking-notes" rows="3" placeholder="若有特殊需求（無障礙服務、語言協助）或重要病史，請在此說明。"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="booking-consent" required>
+                                        <label class="form-check-label ms-2" style="color:var(--clinic-text-muted); font-size:0.85rem;" for="booking-consent">
+                                            我同意溫馨家庭診所依個人資料保護法蒐集並使用本表單資料，僅供掛號及醫療聯繫用途。*
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="clinic-btn clinic-btn-primary" style="padding:0.85rem 2.5rem; font-size:1rem;">確認送出預約申請</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right Info -->
+                    <div class="col-lg-4">
+                        <!-- Reminder -->
+                        <div class="clinic-card mb-4" style="background:var(--clinic-hero-bg); border-color:var(--clinic-primary);">
+                            <h3 style="font-weight:700; color:var(--clinic-text); font-size:1rem; margin-bottom:1rem;"><i class="bi bi-info-circle-fill me-2" style="color:var(--clinic-primary);"></i>看診提醒</h3>
+                            <ul class="list-unstyled mb-0">
+                                <li class="d-flex gap-2 mb-2"><i class="bi bi-arrow-right-circle-fill" style="color:var(--clinic-primary); flex-shrink:0; margin-top:3px;"></i><span style="color:var(--clinic-text-muted); font-size:0.85rem;">請提前 10 分鐘到達，完成報到手續</span></li>
+                                <li class="d-flex gap-2 mb-2"><i class="bi bi-arrow-right-circle-fill" style="color:var(--clinic-primary); flex-shrink:0; margin-top:3px;"></i><span style="color:var(--clinic-text-muted); font-size:0.85rem;">攜帶健保卡及身分證</span></li>
+                                <li class="d-flex gap-2 mb-2"><i class="bi bi-arrow-right-circle-fill" style="color:var(--clinic-primary); flex-shrink:0; margin-top:3px;"></i><span style="color:var(--clinic-text-muted); font-size:0.85rem;">若無法前往，請提前來電取消</span></li>
+                                <li class="d-flex gap-2"><i class="bi bi-arrow-right-circle-fill" style="color:var(--clinic-primary); flex-shrink:0; margin-top:3px;"></i><span style="color:var(--clinic-text-muted); font-size:0.85rem;">預約確認簡訊將於 30 分鐘內發送</span></li>
+                            </ul>
+                        </div>
+                        <!-- Schedule -->
+                        <div class="clinic-card">
+                            <h3 style="font-weight:700; color:var(--clinic-text); font-size:1rem; margin-bottom:1rem;">診所時刻表</h3>
+                            <table class="clinic-table">
+                                <tr><td style="color:var(--clinic-text-muted); font-size:0.83rem;">週一</td><td style="color:var(--clinic-text); font-size:0.83rem; font-weight:600;">上午 + 下午</td></tr>
+                                <tr><td style="color:var(--clinic-text-muted); font-size:0.83rem;">週二</td><td style="color:var(--clinic-text); font-size:0.83rem; font-weight:600;">上午 + 下午</td></tr>
+                                <tr><td style="color:var(--clinic-text-muted); font-size:0.83rem;">週三</td><td style="color:var(--clinic-text); font-size:0.83rem; font-weight:600;">上午 + 下午</td></tr>
+                                <tr><td style="color:var(--clinic-text-muted); font-size:0.83rem;">週四</td><td style="color:var(--clinic-text); font-size:0.83rem; font-weight:600;">上午 + 下午</td></tr>
+                                <tr><td style="color:var(--clinic-text-muted); font-size:0.83rem;">週五</td><td style="color:var(--clinic-text); font-size:0.83rem; font-weight:600;">上午 + 下午</td></tr>
+                                <tr><td style="color:var(--clinic-text-muted); font-size:0.83rem;">週六</td><td style="color:var(--clinic-text); font-size:0.83rem; font-weight:600;">上午診（08:30–12:30）</td></tr>
+                                <tr><td style="color:#ef4444; font-size:0.83rem;">週日</td><td style="color:#ef4444; font-size:0.83rem; font-weight:600;">休診</td></tr>
+                            </table>
+                            <div class="mt-2" style="font-size:0.75rem; color:var(--clinic-text-muted);">國定假日調整另行公告</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-5" style="background:var(--clinic-text); color:#fff;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="fw-800 fs-5 mb-2" style="font-weight:800;"><i class="bi bi-heart-pulse-fill me-2" style="color:var(--clinic-secondary);"></i>溫馨家庭診所</div>
+                    <p style="color:rgba(255,255,255,0.65); font-size:0.85rem;">全家人的一站式基層醫療照護夥伴。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <p style="color:rgba(255,255,255,0.65); font-size:0.85rem; line-height:1.8;">台北市信義區仁愛路四段 320 號<br>02-2740-8866 ／ 週一至五 08:30–17:30</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p style="color:rgba(255,255,255,0.5); font-size:0.8rem;">&copy; 2026 溫馨家庭診所. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const consent = document.getElementById('booking-consent').checked;
+            if (!consent) { alert('請勾選同意個人資料蒐集聲明後再送出。'); return; }
+            alert('感謝您的預約！我們將在 30 分鐘內以簡訊確認您的看診時段。如有問題請致電 02-2740-8866。');
+        });
+    </script>
+</body>
+</html>

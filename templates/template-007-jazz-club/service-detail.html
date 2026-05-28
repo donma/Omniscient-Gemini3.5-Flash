@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黑膠主題特調雞尾酒詳情 | THE BRASS CABIN</title>
+    <meta name="description" content="深入了解我們的爵士主題酒水單：包括特調基底、煙燻泥煤威士忌選擇與無國界起司小食。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Jazz Header Nav -->
+    <header class="jazz-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="jazz-logo">BRASS_CABIN</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="jazz-nav-link">俱樂部首頁</a>
+                <a href="about.html" class="jazz-nav-link">老屋歷史</a>
+                <a href="services.html" class="jazz-nav-link active">酒水餐點</a>
+                <a href="portfolio.html" class="jazz-nav-link">演出劇照</a>
+                <a href="reviews.html" class="jazz-nav-link">聽眾留言</a>
+                <a href="faq.html" class="jazz-nav-link">常見問題</a>
+                <a href="booking.html" class="jazz-nav-link">預約座位</a>
+                <a href="process.html" class="jazz-nav-link">入場須知</a>
+                <a href="blog.html" class="jazz-nav-link">爵士專欄</a>
+                <a href="contact.html" class="jazz-nav-link">聯絡我們</a>
+            </nav>
+
+            <button class="hamburger-toggle d-lg-none" id="jazz-burger-btn"><i class="bi bi-music-note-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="jazz-overlay" id="jazz-overlay"></div>
+    <div class="jazz-drawer" id="jazz-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="jazz-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="jazz-nav-link">俱樂部首頁</a>
+        <a href="about.html" class="jazz-nav-link">老屋歷史</a>
+        <a href="services.html" class="jazz-nav-link active">酒水餐點</a>
+        <a href="portfolio.html" class="jazz-nav-link">演出劇照</a>
+        <a href="reviews.html" class="jazz-nav-link">聽眾留言</a>
+        <a href="faq.html" class="jazz-nav-link">常見問題</a>
+        <a href="booking.html" class="jazz-nav-link">預約座位</a>
+        <a href="process.html" class="jazz-nav-link">入場須知</a>
+        <a href="blog.html" class="jazz-nav-link">爵士專欄</a>
+        <a href="contact.html" class="jazz-nav-link">聯絡我們</a>
+    </div>
+
+    <!-- Main -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="jazz-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <a href="services.html">酒水餐點</a> &gt; <span>黑膠特調系列</span>
+            </nav>
+
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <h1 class="font-display text-white mb-4">黑膠主題特調雞尾酒</h1>
+                    <p class="text-muted" style="line-height: 1.8;">
+                        我們的酒水單是一份可以用味覺閱讀的爵士樂章。每一杯調酒皆由我們的主力調酒師，根據當晚即將在舞台上演繹的經典爵士名曲，調和出同名特調。利用不同的香氣與草本層次，重現音樂的靈魂厚度。
+                    </p>
+
+                    <!-- Cocktails Showcase Table -->
+                    <h3 class="font-display text-white mt-5 mb-3">// 精選主題特調</h3>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-striped border border-secondary" style="background: var(--jazz-panel);">
+                            <thead>
+                                <tr>
+                                    <th>特調名稱</th>
+                                    <th>基底與風味特徵</th>
+                                    <th class="text-end">價格</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-white font-serif">Take Five // 五拍子</td>
+                                    <td>
+                                        波本威士忌、自製烏梅糖漿、煙燻迷迭香。<br>
+                                        <span class="small text-muted">風味：煙燻沉穩，微甜的草本收尾，適合搭配薩克斯風獨奏。</span>
+                                    </td>
+                                    <td class="text-end text-primary font-display">NT$ 400</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-white font-serif">Blue In Green // 綠中之藍</td>
+                                    <td>
+                                        草本琴酒、苦艾酒、新鮮小黃瓜汁、薄荷。<br>
+                                        <span class="small text-muted">風味：極度清爽、微苦的中性調性，重現 Miles Davis 小號的高冷孤寂。</span>
+                                    </td>
+                                    <td class="text-end text-primary font-display">NT$ 380</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-white font-serif">Midnight Round // 子夜巡航</td>
+                                    <td>
+                                        泥煤威士忌、黑咖啡利口酒、苦精、柳橙皮。<br>
+                                        <span class="small text-muted">風味：濃烈的煙燻可可味，後勁悠長，適合深夜聆聽慢速藍調。</span>
+                                    </td>
+                                    <td class="text-end text-primary font-display">NT$ 420</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sidebar booking -->
+                <div class="col-lg-4">
+                    <div class="p-4 border border-secondary text-center" style="background: var(--jazz-panel);">
+                        <h3 class="font-display text-white h5 mb-3">// 預約今晚微醺</h3>
+                        <p class="text-muted small mb-4">週五至週六晚上 20:00 後現場座位極為緊俏。建議您提前預約，保障入場權益。</p>
+                        <a href="booking.html" class="jazz-btn jazz-btn-gold w-100 mb-2">預約現場座位</a>
+                        <a href="process.html" class="jazz-btn jazz-btn-outline w-100">了解入場與低消</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #020202; border-top: 1px solid var(--jazz-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="jazz-logo fs-4">BRASS<span>.</span>CABIN</a>
+                    <p class="text-muted small mt-2">復古現場爵士音樂酒吧與小酒館，重現經典黑膠歲月。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-mono">CONTACT BRASS CABIN</h5>
+                    <p class="text-muted small">座位預約專線：<br><span class="text-white">02-2550-2222</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 THE BRASS CABIN. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>最新公告 | 草地生活節 Grassland Life Festival</title>
+  <meta name="description" content="獲取草地生活節最新官方資訊！發布包含星光音樂會表演嘉賓卡司、無痕市集環保餐具指南及雨天備案氣候通告。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .blog-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .blog-img-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary-color);
+      font-size: 48px;
+      position: relative;
+    }
+    
+    .blog-date-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    
+    .blog-card-content {
+      padding: 25px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .blog-card-content h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    
+    .blog-card-content p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    
+    .blog-readmore {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: auto;
+    }
+    
+    .blog-readmore:hover {
+      color: var(--secondary-color);
+    }
+
+    @media (max-width: 992px) {
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Mobile Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GRASSLAND FESTIVAL</span>
+          <span class="logo-sub">草地生活節</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="service-detail.html">手作細節</a></li>
+        <li><a href="portfolio.html">市集圖鑑</a></li>
+        <li><a href="process.html">籌備幕後</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="blog.html" class="active">最新公告</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- subpage banner -->
+  <section class="subpage-banner" style="background: radial-gradient(circle at 10% 20%, rgba(56, 142, 60, 0.1) 0%, rgba(230, 74, 25, 0.05) 90%); padding: 80px 0; border-bottom: 1px solid var(--border-color); text-align: center;">
+    <div class="container">
+      <h1>大會速遞，<span>最新公告指南</span></h1>
+      <p>即時獲取草地生活節的最新節目單、低碳指南與氣候通告。</p>
+    </div>
+  </section>
+
+  <!-- Blog news Grid Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>大會最新<span>動態發布</span></h2>
+        <p>發布最新的環保指南、節目變更及官方推薦玩法，助您無憂暢玩。</p>
+      </div>
+      
+      <div class="blog-grid">
+        <!-- Blog 1 -->
+        <div class="blog-card">
+          <div class="blog-img-placeholder">
+            <span class="blog-date-badge">2026-05-25</span>
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div class="blog-card-content">
+            <h3>【綠色通告】大安森林公園無痕市集攜帶餐具指南</h3>
+            <p>為了維護美麗的綠色草皮，本屆市集全面推廣無廢減廢理念。我們為您整理了自備餐盒、保鮮杯的清洗與租借完整指南...</p>
+            <a href="blog-detail.html" class="blog-readmore">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        
+        <!-- Blog 2 -->
+        <div class="blog-card">
+          <div class="blog-img-placeholder">
+            <span class="blog-date-badge">2026-05-20</span>
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <div class="blog-card-content">
+            <h3>【重量嘉賓】星光草地音樂會完整表演卡司大公開</h3>
+            <p>三天音樂盛宴卡司全部出爐！包含金曲獎原住民彈唱嘉賓、都會爵士樂團及知名童謠爵士重編演出。查看精確節目單與時間...</p>
+            <a href="blog-detail.html" class="blog-readmore">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        
+        <!-- Blog 3 -->
+        <div class="blog-card">
+          <div class="blog-img-placeholder">
+            <span class="blog-date-badge">2026-05-15</span>
+            <i class="fa-solid fa-cloud-showers-water"></i>
+          </div>
+          <div class="blog-card-content">
+            <h3>【氣候通告】若遇梅雨季節的雨天備案與安全指引</h3>
+            <p>夏日氣候多變，大會特別製定了完善的雨天遮棚搭建與極端氣候延期方案。若遇小雨，手作染與市集正常舉行，請看詳情...</p>
+            <a href="blog-detail.html" class="blog-readmore">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        
+        <!-- Blog 4 -->
+        <div class="blog-card">
+          <div class="blog-img-placeholder">
+            <span class="blog-date-badge">2026-05-10</span>
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div class="blog-card-content">
+            <h3>【在地共好】第一波文創市集精選特色手作品牌名單</h3>
+            <p>經過三輪嚴格盲選，首批確定入駐的 25 家文創工藝與小農名單正式公布！來看看大屯山藤編與原味麻糬背後的匠人故事...</p>
+            <a href="blog-detail.html" class="blog-readmore">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GRASSLAND FESTIVAL</div>
+          <div class="logo-sub">草地生活節</div>
+          <p>大安森林公園年度大型社區文創節慶。匯聚在地市集、民俗手作、草地音樂會，致力於傳承在地文化與社區融合。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">市集圖鑑</a></li>
+            <li><a href="process.html">籌備幕後</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員與招商</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大會資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安森林公園中央大草坪</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2735-8899</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@grasslandfestival.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Grassland Life Festival. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">節慶小助手</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與手作課程預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到草地生活節！我是您的線上節慶小助手。今天想了解關於「手作工作坊預約」、「市集攤商招募申請」、「音樂會時程表」還是「大會地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>參觀動線 | STUDIO NOIR GALLERY 當代藝術畫廊</title>
+    <meta name="description" content="了解 STUDIO NOIR GALLERY 展館平面配置、參觀建議動線、各展廳互動設施位置及最佳觀展流程規劃。">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        .floor-tab { background:transparent; border:1px solid var(--gallery-border); color:var(--gallery-text-muted); font-family:var(--font-display); font-size:0.75rem; padding:0.5rem 1.2rem; cursor:pointer; transition:all 0.3s; text-transform:uppercase; letter-spacing:0.1em; }
+        .floor-tab.active { background:var(--gallery-primary); color:#000; border-color:var(--gallery-primary); }
+        .floor-panel { display:none; }
+        .floor-panel.active { display:block; }
+        .step-number { width:48px; height:48px; border-radius:50%; border:2px solid var(--gallery-primary); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:0.9rem; color:var(--gallery-primary); flex-shrink:0; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="gallery-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="gallery-logo">NOIR<span>.</span>GALLERY</a>
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="gallery-nav-link">首頁</a>
+                <a href="about.html" class="gallery-nav-link">展館理念</a>
+                <a href="services.html" class="gallery-nav-link">展覽目錄</a>
+                <a href="portfolio.html" class="gallery-nav-link">展品畫廊</a>
+                <a href="reviews.html" class="gallery-nav-link">藝評反饋</a>
+                <a href="faq.html" class="gallery-nav-link">常見問題</a>
+                <a href="booking.html" class="gallery-nav-link">預約導覽</a>
+                <a href="process.html" class="gallery-nav-link active">參觀動線</a>
+                <a href="blog.html" class="gallery-nav-link">藝評專欄</a>
+                <a href="contact.html" class="gallery-nav-link">聯絡我們</a>
+            </nav>
+            <button class="gallery-hamburger d-lg-none" id="gallery-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <div class="gallery-overlay" id="gallery-overlay"></div>
+    <div class="gallery-drawer" id="gallery-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="gallery-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="gallery-nav-link">首頁</a>
+        <a href="about.html" class="gallery-nav-link">展館理念</a>
+        <a href="services.html" class="gallery-nav-link">展覽目錄</a>
+        <a href="portfolio.html" class="gallery-nav-link">展品畫廊</a>
+        <a href="reviews.html" class="gallery-nav-link">藝評反饋</a>
+        <a href="faq.html" class="gallery-nav-link">常見問題</a>
+        <a href="booking.html" class="gallery-nav-link">預約導覽</a>
+        <a href="process.html" class="gallery-nav-link active">參觀動線</a>
+        <a href="blog.html" class="gallery-nav-link">藝評專欄</a>
+        <a href="contact.html" class="gallery-nav-link">聯絡我們</a>
+    </div>
+
+    <main>
+        <!-- Page Hero -->
+        <section class="py-5" style="background:radial-gradient(circle at center, rgba(249,115,22,0.07) 0%, #060608 65%); border-bottom:1px solid var(--gallery-border); min-height:36vh; display:flex; align-items:center;">
+            <div class="container">
+                <div class="gallery-breadcrumb"><a href="index.html">首頁</a> / 參觀動線</div>
+                <span class="small text-uppercase font-display" style="color:var(--gallery-primary);">// Visitor Flow & Gallery Map</span>
+                <h1 class="font-serif text-white display-5 mt-2 mb-3">參觀動線與展館地圖</h1>
+                <p class="text-muted" style="max-width:560px;">了解展館空間配置，以最流暢的動線獲得最完整的觀展體驗，建議預留 90 分鐘以上。</p>
+            </div>
+        </section>
+
+        <!-- Recommended Flow Steps -->
+        <section class="py-5">
+            <div class="container">
+                <span class="small font-display text-uppercase mb-4 d-block" style="color:var(--gallery-primary);">// 建議參觀流程 Recommended Route</span>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <!-- Step 1 -->
+                        <div class="d-flex gap-4 mb-4 align-items-start">
+                            <div class="step-number">01</div>
+                            <div class="gallery-box flex-grow-1">
+                                <div class="text-white font-serif" style="font-size:1.1rem;">入口大廳 — 票務與導覽裝備領取</div>
+                                <div class="text-muted small mt-1 mb-2">建議停留：10 分鐘</div>
+                                <p class="text-muted small">購票或核驗預訂 QR Code，領取語音導覽耳機（如有預購），存放隨身大型包包至免費置物箱。欣賞入口廊道的常設裝置《頻率視覺化》作為熱身。</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="d-flex gap-4 mb-4 align-items-start">
+                            <div class="step-number">02</div>
+                            <div class="gallery-box flex-grow-1">
+                                <div class="text-white font-serif" style="font-size:1.1rem;">一樓 A 館 — 常設當代雕塑與繪畫展</div>
+                                <div class="text-muted small mt-1 mb-2">建議停留：20 分鐘</div>
+                                <p class="text-muted small">一樓以高挑空間展示大型雕塑與超大幅畫作。從入口往右依序參觀：幾何抽象繪畫區 → 不鏽鋼雕塑廊 → 陶瓷與複合媒材區。建議在每件作品前至少靜停 2 分鐘。</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="d-flex gap-4 mb-4 align-items-start">
+                            <div class="step-number">03</div>
+                            <div class="gallery-box flex-grow-1">
+                                <div class="text-white font-serif" style="font-size:1.1rem;">二樓 B 館 — 無聲之境特展互動區</div>
+                                <div class="text-muted small mt-1 mb-2">建議停留：40 分鐘</div>
+                                <p class="text-muted small">搭乘黑鏡電梯至二樓。進入心率光場前請向工作人員領取腕帶。建議先參觀《頻率視覺化》互動外廊，再進入心率光場沈浸 10+ 分鐘，最後排隊體驗《Echo Void》暗房（一次一人，約 5 分鐘）。</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="d-flex gap-4 mb-4 align-items-start">
+                            <div class="step-number">04</div>
+                            <div class="gallery-box flex-grow-1">
+                                <div class="text-white font-serif" style="font-size:1.1rem;">三樓 閱覽室 — 策展研究文獻區</div>
+                                <div class="text-muted small mt-1 mb-2">建議停留：10 分鐘</div>
+                                <p class="text-muted small">蒐集展覽目錄冊、藝術家訪談印刷品與藝術評論期刊。此處可自由閱覽，提供展覽相關書籍與限定明信片購買。也是與友人討論觀展感受的靜謐空間。</p>
+                            </div>
+                        </div>
+                        <!-- Step 5 -->
+                        <div class="d-flex gap-4 mb-4 align-items-start">
+                            <div class="step-number">05</div>
+                            <div class="gallery-box flex-grow-1">
+                                <div class="text-white font-serif" style="font-size:1.1rem;">一樓 NOIR CAFÉ — 展覽主題輕食歇腳</div>
+                                <div class="text-muted small mt-1 mb-2">建議停留：自由</div>
+                                <p class="text-muted small">觀展後在 NOIR CAFÉ 以一杯手沖咖啡延長您的藝術體驗。每季咖啡選豆與甜點主題配合當期展覽設計，是整個觀展旅程的完美收尾。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Summary -->
+                    <div class="col-lg-4">
+                        <div class="gallery-box sticky-top" style="top:90px;">
+                            <span class="small font-display text-uppercase mb-3 d-block" style="color:var(--gallery-primary);">// 時間規劃</span>
+                            <table class="gallery-table mb-4">
+                                <tr><td class="text-muted small">快速觀展</td><td class="text-white small">60 分鐘</td></tr>
+                                <tr><td class="text-muted small">完整體驗</td><td class="text-white small">90–120 分鐘</td></tr>
+                                <tr><td class="text-muted small">深度策展導讀</td><td class="text-white small">約 150 分鐘</td></tr>
+                                <tr><td class="text-muted small">VIP 包場含餐</td><td class="text-white small">3 – 4 小時</td></tr>
+                            </table>
+                            <span class="small font-display text-uppercase mb-3 d-block" style="color:var(--gallery-primary);">// 展館設施</span>
+                            <ul class="list-unstyled">
+                                <li class="text-muted small mb-2"><i class="bi bi-wifi me-2" style="color:var(--gallery-primary);"></i>全館免費 Wi-Fi</li>
+                                <li class="text-muted small mb-2"><i class="bi bi-bag me-2" style="color:var(--gallery-primary);"></i>免費置物箱（一樓入口）</li>
+                                <li class="text-muted small mb-2"><i class="bi bi-cup-hot me-2" style="color:var(--gallery-primary);"></i>NOIR CAFÉ（一樓）</li>
+                                <li class="text-muted small mb-2"><i class="bi bi-elevator me-2" style="color:var(--gallery-primary);"></i>無障礙電梯（全層）</li>
+                                <li class="text-muted small mb-2"><i class="bi bi-gender-ambiguous me-2" style="color:var(--gallery-primary);"></i>無性別廁所（各層）</li>
+                                <li class="text-muted small"><i class="bi bi-headphones me-2" style="color:var(--gallery-primary);"></i>語音導覽耳機借用</li>
+                            </ul>
+                            <a href="booking.html" class="gallery-btn gallery-btn-primary w-100 mt-3">預約導覽服務</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Floor Map Tabs -->
+        <section class="py-5" style="background:#060608; border-top:1px solid var(--gallery-border);">
+            <div class="container">
+                <span class="small font-display text-uppercase mb-4 d-block" style="color:var(--gallery-primary);">// 展館平面圖 Floor Plan</span>
+                <div class="d-flex gap-2 mb-4 flex-wrap">
+                    <button class="floor-tab active" data-floor="1f">一樓 1F</button>
+                    <button class="floor-tab" data-floor="2f">二樓 2F</button>
+                    <button class="floor-tab" data-floor="3f">三樓 3F</button>
+                </div>
+                <div id="floor-1f" class="floor-panel active">
+                    <div class="gallery-box" style="min-height:280px; display:flex; align-items:center; justify-content:center; flex-direction:column; border:2px dashed var(--gallery-border-light);">
+                        <div class="text-muted small font-display text-center">
+                            <div style="font-size:3rem; margin-bottom:1rem;">🗺</div>
+                            <div class="text-white mb-2">一樓平面圖 · 1F Floor Plan</div>
+                            <div class="text-muted small">入口大廳 · A 館常設展 · NOIR CAFÉ · 置物箱區 · 售票服務台</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="floor-2f" class="floor-panel">
+                    <div class="gallery-box" style="min-height:280px; display:flex; align-items:center; justify-content:center; flex-direction:column; border:2px dashed var(--gallery-border-light);">
+                        <div class="text-muted small font-display text-center">
+                            <div style="font-size:3rem; margin-bottom:1rem;">🗺</div>
+                            <div class="text-white mb-2">二樓平面圖 · 2F Floor Plan</div>
+                            <div class="text-muted small">B 館特展區 · 心率光場 · Echo Void 暗房 · 頻率視覺化外廊</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="floor-3f" class="floor-panel">
+                    <div class="gallery-box" style="min-height:280px; display:flex; align-items:center; justify-content:center; flex-direction:column; border:2px dashed var(--gallery-border-light);">
+                        <div class="text-muted small font-display text-center">
+                            <div style="font-size:3rem; margin-bottom:1rem;">🗺</div>
+                            <div class="text-white mb-2">三樓平面圖 · 3F Floor Plan</div>
+                            <div class="text-muted small">策展研究閱覽室 · 藝術書店 · VIP 洽談室 · 策展人辦公區</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background:#040405; border-top:1px solid var(--gallery-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="gallery-logo fs-4">NOIR<span>.</span>GALLERY</a>
+                    <p class="text-muted small mt-2">提供高端當代藝術展覽、新媒體數位裝置策劃、以及藝術品VIP投資收藏評估服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">GALLERY OFFICE</h5>
+                    <p class="text-muted small">貴賓策展預約專線：<br><span class="text-white">02-2550-7777</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 STUDIO NOIR GALLERY. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.querySelectorAll('.floor-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.floor-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.floor-panel').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('floor-' + this.dataset.floor).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

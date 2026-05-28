@@ -1,0 +1,235 @@
+/* Design System: Beauty Studio (Cream & Peach Split Layout) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    
+    --bg-cream: #faf6f0;       /* Soft warm white */
+    --bg-peach: #f5eae0;       /* Warm milk tea peach */
+    --primary-rose: #d4a373;    /* Muted gold rose */
+    --accent-terracotta: #b5838d; /* Warm terracotta dust */
+    --text-dark: #3d342e;      /* Deep espresso brown */
+    --text-muted: #7d726a;     /* Soft clay gray */
+    
+    --border-light: rgba(212, 163, 115, 0.2);
+    
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* Header */
+.beauty-header {
+    background: rgba(250, 246, 240, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-light);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.beauty-logo {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark) !important;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.beauty-nav-link {
+    color: var(--text-muted) !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 8px 16px !important;
+    transition: var(--transition-smooth);
+}
+
+.beauty-nav-link:hover, .beauty-nav-link.active {
+    color: var(--primary-rose) !important;
+}
+
+/* Custom Split Hero */
+.split-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    padding-top: 80px;
+}
+
+.split-left {
+    width: 50%;
+    background-color: var(--bg-peach);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px;
+}
+
+.split-right {
+    width: 50%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+@media (max-width: 991px) {
+    .split-hero {
+        flex-direction: column;
+    }
+    
+    .split-left, .split-right {
+        width: 100%;
+    }
+    
+    .split-left {
+        padding: 60px 30px;
+    }
+    
+    .split-right {
+        height: 400px;
+    }
+}
+
+/* Premium Buttons */
+.btn-rose {
+    background-color: var(--primary-rose);
+    color: white !important;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 0;
+    border: none;
+    transition: var(--transition-smooth);
+}
+
+.btn-rose:hover {
+    background-color: var(--accent-terracotta);
+    transform: translateY(-2px);
+}
+
+.btn-outline-rose {
+    background-color: transparent;
+    color: var(--primary-rose) !important;
+    border: 1px solid var(--primary-rose);
+    font-weight: 600;
+    padding: 11px 29px;
+    border-radius: 0;
+    transition: var(--transition-smooth);
+}
+
+.btn-outline-rose:hover {
+    background-color: var(--primary-rose);
+    color: white !important;
+}
+
+/* Accordion */
+.beauty-faq-item {
+    border-bottom: 1px solid var(--border-light);
+    padding: 20px 0;
+}
+
+.beauty-faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.beauty-faq-answer {
+    padding-top: 12px;
+    color: var(--text-muted);
+    display: none;
+}
+
+/* Hamburger toggle */
+.hamburger-toggle {
+    background: none;
+    border: none;
+    color: var(--text-dark);
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .beauty-nav-menu {
+        display: none !important;
+    }
+    
+    .hamburger-toggle {
+        display: block;
+    }
+}
+
+.beauty-drawer {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100vh;
+    background: var(--bg-cream);
+    border-left: 1px solid var(--border-light);
+    z-index: 2000;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: var(--transition-smooth);
+}
+
+.beauty-drawer.open {
+    right: 0;
+}
+
+.beauty-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1999;
+    display: none;
+}
+
+.beauty-overlay.active {
+    display: block;
+}
+
+/* Treatment Card */
+.treatment-card {
+    background: white;
+    border: 1px solid var(--border-light);
+    padding: 30px;
+    height: 100%;
+    transition: var(--transition-smooth);
+}
+
+.treatment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(212, 163, 115, 0.05);
+    border-color: var(--primary-rose);
+}

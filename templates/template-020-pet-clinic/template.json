@@ -1,0 +1,42 @@
+{
+  "id": "template-020",
+  "name": "溫馨寵物醫院",
+  "category": "pet-service",
+  "industry": "pet-clinic",
+  "theme": "warm-green-yellow-caring",
+  "colorScheme": {
+    "primary": "#198754",
+    "secondary": "#ffc107",
+    "accent": "#fd7e14",
+    "background": "#f8fcf9",
+    "text": "#1e2a1e"
+  },
+  "fonts": {
+    "body": "Noto Sans TC",
+    "display": "Outfit"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "vet-team-showcase",
+    "interactive-booking-form",
+    "pet-health-quiz",
+    "recovery-case-study",
+    "collapsible-faq"
+  ],
+  "targetAudience": "pet-owners-dog-cat-lovers",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聯絡我們與招商招募 | AURA MUSIC FESTIVAL</title>
+    <meta name="description" content="聯絡 AURA 音樂祭大會。查詢主辦單位辦公室地址、招商攤位申請、志工招募熱線與合作諮詢。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fest-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="fest-logo">AURA<span>.</span>FEST</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="fest-nav-link">首頁</a>
+                <a href="about.html" class="fest-nav-link">綠色永續</a>
+                <a href="services.html" class="fest-nav-link">舞台卡司</a>
+                <a href="portfolio.html" class="fest-nav-link">歷屆相簿</a>
+                <a href="reviews.html" class="fest-nav-link">樂迷分享</a>
+                <a href="faq.html" class="fest-nav-link">常見問題</a>
+                <a href="booking.html" class="fest-nav-link">預約購票</a>
+                <a href="process.html" class="fest-nav-link">交通入場</a>
+                <a href="blog.html" class="fest-nav-link">最新動態</a>
+                <a href="contact.html" class="fest-nav-link active">聯絡主辦</a>
+            </nav>
+
+            <button class="fest-hamburger d-lg-none" id="fest-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="fest-overlay" id="fest-overlay"></div>
+    <div class="fest-drawer" id="fest-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="fest-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="fest-nav-link">首頁</a>
+        <a href="about.html" class="fest-nav-link">綠色永續</a>
+        <a href="services.html" class="fest-nav-link">舞台卡司</a>
+        <a href="portfolio.html" class="fest-nav-link">歷屆相簿</a>
+        <a href="reviews.html" class="fest-nav-link">樂迷分享</a>
+        <a href="faq.html" class="fest-nav-link">常見問題</a>
+        <a href="booking.html" class="fest-nav-link">預約購票</a>
+        <a href="process.html" class="fest-nav-link">交通入場</a>
+        <a href="blog.html" class="fest-nav-link">最新動態</a>
+        <a href="contact.html" class="fest-nav-link active">聯絡主辦</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="fest-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>聯絡主辦</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--fest-secondary);">// Connection Hub</span>
+                <h1 class="font-display text-white mt-2 mb-3">與 AURA 聯絡</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">無論是文創市集攤位招商、志工團隊申請加入、或是公關贊助提案，我們均竭誠歡迎您的洽詢。</p>
+            </div>
+
+            <div class="row g-5">
+                <!-- info -->
+                <div class="col-lg-5">
+                    <div class="fest-card mb-4">
+                        <h3 class="font-display text-white h5 mb-4">//大會籌備處 INFO //</h3>
+                        
+                        <div class="mb-4">
+                            <h4 class="text-success font-serif h6 mb-1" style="color: var(--fest-secondary) !important;">地址 Address</h4>
+                            <p class="text-muted small">台北市大安區光復南路XXX號 (AURA 音樂祭籌備處)</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="text-success font-serif h6 mb-1" style="color: var(--fest-secondary) !important;">熱線 Phone</h4>
+                            <p class="text-muted small">02-2550-6666 (每日 10:00 - 19:00)</p>
+                        </div>
+
+                        <div class="mb-0">
+                            <h4 class="text-success font-serif h6 mb-1" style="color: var(--fest-secondary) !important;">活動地點 Venue</h4>
+                            <p class="text-muted small mb-0">台北大佳河濱公園 (十號水門入口進入安檢)</p>
+                        </div>
+                    </div>
+
+                    <!-- Map Simulation -->
+                    <div class="p-2 border border-secondary" style="background: #000;">
+                        <div style="background: #111114; height: 220px; position: relative;" class="d-flex flex-column align-items-center justify-content-center text-center">
+                            <i class="bi bi-geo-alt-fill text-success fs-1 mb-2" style="color: var(--fest-secondary) !important;"></i>
+                            <h5 class="text-white font-display mb-1">INTERACTIVE MAP NAVIGATION</h5>
+                            <p class="text-muted small mb-0">台北大佳河濱公園管制哨入口</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="col-lg-7">
+                    <div id="fest-contact-feedback"></div>
+
+                    <div class="fest-card h-100">
+                        <h3 class="font-display text-white h5 mb-4">// 大會線上信箱 //</h3>
+                        <form id="fest-contact-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="contact-name" class="form-label font-display small text-white">您的姓名 Name *</label>
+                                    <input type="text" class="form-control fest-input" id="contact-name" placeholder="例如：謝先生" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contact-email" class="form-label font-display small text-white">聯絡信箱 Email *</label>
+                                    <input type="email" class="form-control fest-input" id="contact-email" placeholder="例如:example@aurafest.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contact-subject" class="form-label font-display small text-white">洽詢事項 Subject *</label>
+                                    <select class="form-select fest-input" id="contact-subject" required>
+                                        <option value="bazaar" style="color:#fff;" selected>文創餐飲市集攤位招商申請</option>
+                                        <option value="volunteer" style="color:#fff;">綠色永續環保志工加入申請</option>
+                                        <option value="sponsor" style="color:#fff;">品牌贊助與公關票務合作</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contact-message" class="form-label font-display small text-white">諮詢詳情 Message *</label>
+                                    <textarea class="form-control fest-input" id="contact-message" rows="6" placeholder="請詳細寫下您欲洽詢或提案的內容，大會籌備處將派專員與您回電。" required></textarea>
+                                </div>
+                                <div class="col-12 text-end mt-4">
+                                    <button type="submit" class="fest-btn fest-btn-primary">送出諮詢信件</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #040306; border-top: 1px solid var(--fest-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="fest-logo fs-4">AURA<span>.</span>FEST</a>
+                    <p class="text-muted small mt-2">大型戶外音樂祭與獨立電音盛典，三天三夜極限搖擺。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">FESTIVAL OFFICE</h5>
+                    <p class="text-muted small">票務與招商服務熱線：<br><span class="text-white">02-2550-6666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 AURA FESTIVAL. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

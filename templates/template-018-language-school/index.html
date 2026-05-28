@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁 | 啟航語文學院 Vanguard Language Academy</title>
+  <meta name="description" content="啟航語文學院專注於兒童美語、雅思多益檢定及成人商務英語。明亮黃藍活力設計，提供透明彈性的收費方案與國際證照中外師資，免費預約45分鐘外教體驗課！">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Unique layout styles for index.html */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+      text-align: left;
+    }
+    
+    .hero-canvas-visual {
+      background: linear-gradient(135deg, #0d6efd 0%, #ffca28 100%);
+      border-radius: var(--border-radius);
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 32px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    
+    .hero-canvas-visual i {
+      font-size: 80px;
+      margin-bottom: 20px;
+      color: #ffffff;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .hero-badge {
+      background-color: var(--accent-color);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .level-filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    .level-btn {
+      padding: 10px 24px;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .level-btn.active, .level-btn:hover {
+      border-color: var(--primary-color);
+      background-color: var(--primary-color);
+      color: #ffffff;
+    }
+    
+    .feature-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    
+    .feature-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .feature-icon-wrap {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background-color: rgba(13, 110, 253, 0.1);
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 20px;
+    }
+
+    .timetable-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 50px;
+    }
+
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .time-slot {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .time-slot:hover {
+      border-color: var(--primary-color);
+      background-color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .time-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-color);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .time-class {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .time-teacher {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 992px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .feature-boxes {
+        grid-template-columns: 1fr;
+      }
+      .timetable-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .timetable-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">VANGUARD</span>
+          <span class="logo-sub">啟航語文學院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="active">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">核心課程</a></li>
+        <li><a href="portfolio.html">學員佳績</a></li>
+        <li><a href="process.html">學習路徑</a></li>
+        <li><a href="reviews.html">好評見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">免費預約試聽</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-split">
+        <div>
+          <span class="hero-badge">🎓 線上線下雙軌同步</span>
+          <h1 class="hero-title">踏出語言舒適圈，<span>啟航你的國際視野</span></h1>
+          <p class="hero-description">首創「Pricing-First」學費透明對照，由持有證照的外籍名師與專業中師雙向輔導，陪伴你快速突破口說盲點、考取理想金色證照。</p>
+          <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: flex-start;" class="hero-ctas">
+            <a href="booking.html" class="btn btn-primary">程度檢測與預約試聽</a>
+            <a href="services.html" class="btn btn-secondary">瀏覽所有課程</a>
+          </div>
+        </div>
+        <div class="hero-canvas-visual">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>VANGUARD ACADEMY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Features -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>為甚麼選擇<span>啟航語文</span>？</h2>
+        <p>我們擺脫传统補習班死記硬背的痛點，以互動、實用與高度透明的學費方案陪伴您成長。</p>
+      </div>
+
+      <div class="feature-boxes">
+        <!-- F1 -->
+        <div class="feature-box">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-users"></i></div>
+          <h3 style="font-size: 20px; margin-bottom: 12px;">中外雙師保證班</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">外師全英口說情境引導，搭配中師一對一課後追蹤輔導，文法句式與流暢度同步兼顧。</p>
+        </div>
+
+        <!-- F2 -->
+        <div class="feature-box">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-list-check"></i></div>
+          <h3 style="font-size: 20px; margin-bottom: 12px;">5分鐘AI程度分級</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">獨家研發聽說文法自測系統，精準定位目前 CEFR 等級（A1-C2），為您安排最合適的高效率班級。</p>
+        </div>
+
+        <!-- F3 -->
+        <div class="feature-box">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-credit-card"></i></div>
+          <h3 style="font-size: 20px; margin-bottom: 12px;">學費透明不綁約</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">透明公開學季與學年方案，可按月付費，且享有前3堂課不滿意100%全額退費保證。</p>
+        </div>
+      </div>
+
+      <!-- Pricing Plans -->
+      <div class="page-intro" style="margin-top: 40px;">
+        <h2>透明學費<span>方案對照</span></h2>
+        <p>無隱藏費用，所有方案皆包含紙本教材、線上練習系統帳號與專屬助教課後批改服務。</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Card 1 -->
+        <div class="pricing-card">
+          <h3 class="pricing-title">基礎奠基班</h3>
+          <p class="pricing-desc">適合英語零基礎或想重新打底文法、日常基礎會話的學員。</p>
+          <div class="pricing-price">
+            <span class="amount">NT$ 4,800</span>
+            <span class="period">/ 每月</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-circle-check"></i> 每週 2 堂中師主題精修課</li>
+            <li><i class="fa-solid fa-circle-check"></i> 課後專屬助教文法批改</li>
+            <li><i class="fa-solid fa-circle-check"></i> 全套基礎會話實體教材</li>
+            <li class="disabled"><i class="fa-solid fa-circle-xmark"></i> 1對1外籍教師口說特訓</li>
+            <li class="disabled"><i class="fa-solid fa-circle-xmark"></i> 多益/雅思模擬考評估</li>
+          </ul>
+          <a href="booking.html" class="btn btn-secondary" style="margin-top: 20px; text-align: center;">預約試聽體驗</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="pricing-card popular">
+          <span class="pricing-badge">最熱門</span>
+          <h3 class="pricing-title">全語境雙語精修班</h3>
+          <p class="pricing-desc">最適合想兼顧「生活口說」與「文法檢定考試」的中階學員。</p>
+          <div class="pricing-price">
+            <span class="amount">NT$ 6,800</span>
+            <span class="period">/ 每月</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-circle-check"></i> 每週 2 堂外師主題口說課</li>
+            <li><i class="fa-solid fa-circle-check"></i> 每週 1 堂中師文法檢定課</li>
+            <li><i class="fa-solid fa-circle-check"></i> 專屬助教作業一對一檢討</li>
+            <li><i class="fa-solid fa-circle-check"></i> 每季一次免費多益官方規格模考</li>
+            <li class="disabled"><i class="fa-solid fa-circle-xmark"></i> 專屬外師客製化職涯諮詢</li>
+          </ul>
+          <a href="booking.html" class="btn btn-primary" style="margin-top: 20px; text-align: center; color: white;">免費預約試聽</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="pricing-card">
+          <h3 class="pricing-title">一對一頂級名師特訓</h3>
+          <p class="pricing-desc">專為出國留學面試、高級商務簡報或極速雅思衝刺學員打造。</p>
+          <div class="pricing-price">
+            <span class="amount">NT$ 12,800</span>
+            <span class="period">/ 每月</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-circle-check"></i> 每週 2 堂客製化 1對1 外師教學</li>
+            <li><i class="fa-solid fa-circle-check"></i> 自選上課時間與客製化專業教材</li>
+            <li><i class="fa-solid fa-circle-check"></i> 無限次雅思/托福作文批改服務</li>
+            <li><i class="fa-solid fa-circle-check"></i> 提供精準留學申請文書編修建議</li>
+            <li><i class="fa-solid fa-circle-check"></i> 專屬學習顧問全程進度追蹤</li>
+          </ul>
+          <a href="booking.html" class="btn btn-secondary" style="margin-top: 20px; text-align: center;">預約顧問洽詢</a>
+        </div>
+      </div>
+
+      <!-- Timetable Section -->
+      <div class="timetable-wrap">
+        <h3 style="font-size: 24px; margin-bottom: 10px;" class="text-center">本週熱門開放體驗時段</h3>
+        <p class="text-center" style="color: var(--text-secondary); font-size: 14px;">點擊右側橘色按鈕即可挑選以下時段，前來實體分校免費試聽 45 分鐘課堂！</p>
+        
+        <div class="timetable-grid">
+          <div class="time-slot">
+            <span class="time-tag">週二 19:30</span>
+            <div class="time-class">日常實用口說</div>
+            <div class="time-teacher">Teacher David</div>
+          </div>
+          <div class="time-slot">
+            <span class="time-tag">週三 14:00</span>
+            <div class="time-class">兒童美語互動趣</div>
+            <div class="time-teacher">Teacher Emma</div>
+          </div>
+          <div class="time-slot">
+            <span class="time-tag">週四 19:00</span>
+            <div class="time-class">多益金色證照文法</div>
+            <div class="time-teacher">Teacher Helen (中師)</div>
+          </div>
+          <div class="time-slot">
+            <span class="time-tag">週六 10:00</span>
+            <div class="time-class">雅思口說高分祕訣</div>
+            <div class="time-teacher">Teacher James</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">VANGUARD</div>
+          <div class="logo-sub">啟航語文學院</div>
+          <p>明亮活力黃藍色彩對比、透明化學費方案，專注於提供真正高成效的兒童美語、出國留學檢定與成人商務英語培訓。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌故事</a></li>
+            <li><a href="services.html">核心課程</a></li>
+            <li><a href="portfolio.html">學員佳績</a></li>
+            <li><a href="process.html">學習路徑</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>學員服務</h3>
+          <ul>
+            <li><a href="reviews.html">好評見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約試聽</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大安旗艦分校</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 88 號 2 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> info@vanguard-language.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vanguard Language Academy. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">啟航課程顧問小助手</div>
+        <div class="chat-header-subtitle">在線即時回覆學費方案與試聽時段</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到啟航語文學院！我是您的線上課程顧問。想了解關於「學費方案對照」、「線上程度分班自測」還是「免費試聽體驗時段」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

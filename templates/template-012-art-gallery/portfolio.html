@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>展品畫廊 | STUDIO NOIR GALLERY 當代藝術畫廊</title>
+    <meta name="description" content="探索 STUDIO NOIR GALLERY 精選典藏：油畫、數位輸出、雕塑與裝置藝術，提供部分作品收藏洽詢與 VIP 藝術投資評估服務。">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        .artwork-card { position:relative; overflow:hidden; cursor:pointer; }
+        .artwork-card img { transition: transform 0.5s ease; display:block; width:100%; }
+        .artwork-card:hover img { transform: scale(1.05); }
+        .artwork-overlay {
+            position:absolute; inset:0; background:rgba(0,0,0,0.7);
+            display:flex; flex-direction:column; justify-content:flex-end;
+            padding:1.5rem; opacity:0; transition:opacity 0.3s ease;
+        }
+        .artwork-card:hover .artwork-overlay { opacity:1; }
+        .filter-btn {
+            background:transparent; border:1px solid var(--gallery-border);
+            color:var(--gallery-text-muted); font-family:var(--font-display);
+            font-size:0.72rem; padding:0.4rem 1rem; cursor:pointer;
+            transition:all 0.3s ease; text-transform:uppercase; letter-spacing:0.08em;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background:var(--gallery-primary); color:#000; border-color:var(--gallery-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="gallery-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="gallery-logo">NOIR<span>.</span>GALLERY</a>
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="gallery-nav-link">首頁</a>
+                <a href="about.html" class="gallery-nav-link">展館理念</a>
+                <a href="services.html" class="gallery-nav-link">展覽目錄</a>
+                <a href="portfolio.html" class="gallery-nav-link active">展品畫廊</a>
+                <a href="reviews.html" class="gallery-nav-link">藝評反饋</a>
+                <a href="faq.html" class="gallery-nav-link">常見問題</a>
+                <a href="booking.html" class="gallery-nav-link">預約導覽</a>
+                <a href="process.html" class="gallery-nav-link">參觀動線</a>
+                <a href="blog.html" class="gallery-nav-link">藝評專欄</a>
+                <a href="contact.html" class="gallery-nav-link">聯絡我們</a>
+            </nav>
+            <button class="gallery-hamburger d-lg-none" id="gallery-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <div class="gallery-overlay" id="gallery-overlay"></div>
+    <div class="gallery-drawer" id="gallery-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="gallery-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="gallery-nav-link">首頁</a>
+        <a href="about.html" class="gallery-nav-link">展館理念</a>
+        <a href="services.html" class="gallery-nav-link">展覽目錄</a>
+        <a href="portfolio.html" class="gallery-nav-link active">展品畫廊</a>
+        <a href="reviews.html" class="gallery-nav-link">藝評反饋</a>
+        <a href="faq.html" class="gallery-nav-link">常見問題</a>
+        <a href="booking.html" class="gallery-nav-link">預約導覽</a>
+        <a href="process.html" class="gallery-nav-link">參觀動線</a>
+        <a href="blog.html" class="gallery-nav-link">藝評專欄</a>
+        <a href="contact.html" class="gallery-nav-link">聯絡我們</a>
+    </div>
+
+    <main>
+        <!-- Page Header -->
+        <section class="py-5" style="background:radial-gradient(circle at top, rgba(249,115,22,0.06) 0%, #060608 60%); border-bottom:1px solid var(--gallery-border); min-height:35vh; display:flex; align-items:center;">
+            <div class="container">
+                <div class="gallery-breadcrumb"><a href="index.html">首頁</a> / 展品畫廊</div>
+                <span class="small text-uppercase font-display" style="color:var(--gallery-primary);">// Works & Collections</span>
+                <h1 class="font-serif text-white display-5 mt-2 mb-3">展品畫廊</h1>
+                <p class="text-muted" style="max-width:560px;">典藏於 STUDIO NOIR 的當代藝術精選，部分作品提供 VIP 收藏洽詢服務。</p>
+            </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <section class="py-4" style="border-bottom:1px solid var(--gallery-border); background:#060608;">
+            <div class="container">
+                <div class="d-flex gap-2 flex-wrap align-items-center">
+                    <span class="text-muted small font-display me-2">篩選：</span>
+                    <button class="filter-btn active" id="filter-all">全部</button>
+                    <button class="filter-btn" id="filter-painting">繪畫</button>
+                    <button class="filter-btn" id="filter-sculpture">雕塑</button>
+                    <button class="filter-btn" id="filter-digital">數位藝術</button>
+                    <button class="filter-btn" id="filter-installation">裝置藝術</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Masonry Grid -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-3">
+                    <!-- Row 1 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="artwork-card gallery-box p-0 rounded overflow-hidden" style="height:300px;">
+                            <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=600" alt="Abstract oil painting geometric forms" style="height:300px;object-fit:cover;">
+                            <div class="artwork-overlay">
+                                <div class="font-serif text-white" style="font-size:1rem;">幾何靈魂 No.7</div>
+                                <div class="text-muted small">油彩 · 120 × 160 cm · 2025</div>
+                                <div class="text-white small mt-1">藝術家：Elena Vasquez</div>
+                                <a href="contact.html" class="gallery-btn gallery-btn-outline mt-2" style="font-size:0.65rem;padding:0.4rem 1rem;">收藏洽詢</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 col-md-6">
+                        <div class="artwork-card gallery-box p-0 rounded overflow-hidden" style="height:300px;">
+                            <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=900" alt="Immersive digital light installation" style="height:300px;object-fit:cover;width:100%;">
+                            <div class="artwork-overlay">
+                                <div class="font-serif text-white" style="font-size:1rem;">頻率之海 Frequency Ocean</div>
+                                <div class="text-muted small">互動數位裝置 · 場域特定 · 2026</div>
+                                <div class="text-white small mt-1">藝術家：Takashi Mori</div>
+                                <span class="gallery-btn gallery-btn-primary mt-2" style="font-size:0.65rem;padding:0.4rem 1rem;">常設典藏</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="col-lg-6 col-md-6">
+                        <div class="artwork-card gallery-box p-0 rounded overflow-hidden" style="height:340px;">
+                            <img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=700" alt="Abstract metal sculpture" style="height:340px;object-fit:cover;width:100%;">
+                            <div class="artwork-overlay">
+                                <div class="font-serif text-white" style="font-size:1rem;">扭力結構 Torque #3</div>
+                                <div class="text-muted small">不鏽鋼鑄件 · 高 185 cm · 2024</div>
+                                <div class="text-white small mt-1">藝術家：Ryo Ishikawa</div>
+                                <a href="contact.html" class="gallery-btn gallery-btn-outline mt-2" style="font-size:0.65rem;padding:0.4rem 1rem;">收藏洽詢</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="artwork-card gallery-box p-0 rounded overflow-hidden" style="height:340px;">
+                            <img src="https://images.unsplash.com/photo-1543922596-07ad63bcd9a9?w=500" alt="Conceptual painting dark red" style="height:340px;object-fit:cover;width:100%;">
+                            <div class="artwork-overlay">
+                                <div class="font-serif text-white" style="font-size:1rem;">閾值 Threshold</div>
+                                <div class="text-muted small">壓克力・帆布 · 100×100 cm</div>
+                                <div class="text-white small mt-1">藝術家：Bruno Silva</div>
+                                <a href="contact.html" class="gallery-btn gallery-btn-outline mt-2" style="font-size:0.65rem;padding:0.4rem 1rem;">收藏洽詢</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="artwork-card gallery-box p-0 rounded overflow-hidden" style="height:340px;">
+                            <img src="https://images.unsplash.com/photo-1558865869-c93f6f8482af?w=500" alt="Photography print exhibition" style="height:340px;object-fit:cover;width:100%;">
+                            <div class="artwork-overlay">
+                                <div class="font-serif text-white" style="font-size:1rem;">午夜台北 Midnight Taipei</div>
+                                <div class="text-muted small">銀鹽沖印 · 限量版 1/5</div>
+                                <div class="text-white small mt-1">藝術家：林佩珊</div>
+                                <a href="contact.html" class="gallery-btn gallery-btn-outline mt-2" style="font-size:0.65rem;padding:0.4rem 1rem;">收藏洽詢</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Row 3 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="artwork-card gallery-box p-0 rounded overflow-hidden" style="height:280px;">
+                            <img src="https://images.unsplash.com/photo-1620503374956-c942862f0372?w=500" alt="Abstract painting brushstrokes" style="height:280px;object-fit:cover;width:100%;">
+                            <div class="artwork-overlay">
+                                <div class="font-serif text-white" style="font-size:1rem;">洪流 Torrent</div>
+                                <div class="text-muted small">油彩 · 200×140 cm · 2025</div>
+                                <div class="text-white small mt-1">藝術家：Ane Mendieta</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-6">
+                        <div class="artwork-card gallery-box p-0 rounded overflow-hidden" style="height:280px;">
+                            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=700" alt="Colorful abstract painting" style="height:280px;object-fit:cover;width:100%;">
+                            <div class="artwork-overlay">
+                                <div class="font-serif text-white" style="font-size:1rem;">色彩協議 Chromatic Protocol</div>
+                                <div class="text-muted small">數位印刷・鋁板 · 180×120 cm</div>
+                                <div class="text-white small mt-1">藝術家：陳宇陽</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="artwork-card gallery-box p-0 rounded overflow-hidden" style="height:280px;">
+                            <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600" alt="Gallery interior with artworks" style="height:280px;object-fit:cover;width:100%;">
+                            <div class="artwork-overlay">
+                                <div class="font-serif text-white" style="font-size:1rem;">留白 Negative Space</div>
+                                <div class="text-muted small">混合媒材裝置 · 場域特定</div>
+                                <div class="text-white small mt-1">藝術家：林凱瑜</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More -->
+                <div class="text-center mt-5">
+                    <button class="gallery-btn gallery-btn-outline" id="load-more-artworks">載入更多展品 <i class="bi bi-arrow-down ms-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acquisition CTA -->
+        <section class="py-5" style="background:#060608; border-top:1px solid var(--gallery-border);">
+            <div class="container text-center">
+                <span class="small text-uppercase font-display" style="color:var(--gallery-primary);">// Art Investment & Acquisition</span>
+                <h2 class="font-serif text-white mt-2 mb-3">藝術品收藏投資顧問服務</h2>
+                <p class="text-muted mb-4" style="max-width:560px;margin:0 auto 1.5rem;">STUDIO NOIR 提供 VIP 會員專屬的一對一藝術投資組合諮詢，由首席策展人親自評估作品市場潛力與收藏建議。</p>
+                <a href="contact.html" class="gallery-btn gallery-btn-primary">申請 VIP 收藏諮詢</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background:#040405; border-top:1px solid var(--gallery-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="gallery-logo fs-4">NOIR<span>.</span>GALLERY</a>
+                    <p class="text-muted small mt-2">提供高端當代藝術展覽、新媒體數位裝置策劃、以及藝術品VIP投資收藏評估服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">GALLERY OFFICE</h5>
+                    <p class="text-muted small">貴賓策展預約專線：<br><span class="text-white">02-2550-7777</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 STUDIO NOIR GALLERY. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Filter buttons visual
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

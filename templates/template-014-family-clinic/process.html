@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看診流程 | 溫馨家庭診所</title>
+    <meta name="description" content="了解溫馨家庭診所的完整看診流程：掛號報到、候診、看診、領藥與追蹤，讓每次就醫都輕鬆順暢。">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        .process-line {
+            position: relative;
+            padding-left: 4rem;
+            padding-bottom: 2.5rem;
+        }
+        .process-line::before {
+            content: '';
+            position: absolute;
+            left: 1.35rem;
+            top: 2.8rem;
+            bottom: 0;
+            width: 2px;
+            background: var(--clinic-border);
+        }
+        .process-line:last-child::before { display: none; }
+        .process-dot {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.8rem;
+            height: 2.8rem;
+            border-radius: 50%;
+            background: var(--clinic-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(42,123,181,0.3);
+        }
+    </style>
+</head>
+<body>
+    <header class="clinic-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="clinic-logo"><i class="bi bi-heart-pulse-fill me-2" style="color:var(--clinic-secondary);"></i>溫馨<span>家庭診所</span></a>
+            <nav class="d-none d-lg-flex align-items-center gap-1">
+                <a href="index.html" class="clinic-nav-link">首頁</a>
+                <a href="about.html" class="clinic-nav-link">關於診所</a>
+                <a href="services.html" class="clinic-nav-link">門診項目</a>
+                <a href="portfolio.html" class="clinic-nav-link">醫師團隊</a>
+                <a href="reviews.html" class="clinic-nav-link">病患回饋</a>
+                <a href="faq.html" class="clinic-nav-link">常見問題</a>
+                <a href="booking.html" class="clinic-nav-link">線上掛號</a>
+                <a href="process.html" class="clinic-nav-link active">看診流程</a>
+                <a href="blog.html" class="clinic-nav-link">健康知識</a>
+                <a href="contact.html" class="clinic-nav-link">聯絡我們</a>
+                <a href="booking.html" class="clinic-btn clinic-btn-accent ms-3" style="padding:0.5rem 1.2rem; font-size:0.8rem;">立即掛號</a>
+            </nav>
+            <button class="clinic-hamburger d-lg-none" id="clinic-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+    <div class="clinic-overlay" id="clinic-overlay"></div>
+    <div class="clinic-drawer" id="clinic-drawer">
+        <button class="btn-close ms-auto mb-2" id="clinic-drawer-close"></button>
+        <a href="index.html" class="clinic-nav-link">首頁</a>
+        <a href="about.html" class="clinic-nav-link">關於診所</a>
+        <a href="services.html" class="clinic-nav-link">門診項目</a>
+        <a href="portfolio.html" class="clinic-nav-link">醫師團隊</a>
+        <a href="reviews.html" class="clinic-nav-link">病患回饋</a>
+        <a href="faq.html" class="clinic-nav-link">常見問題</a>
+        <a href="booking.html" class="clinic-nav-link">線上掛號</a>
+        <a href="process.html" class="clinic-nav-link active">看診流程</a>
+        <a href="blog.html" class="clinic-nav-link">健康知識</a>
+        <a href="contact.html" class="clinic-nav-link">聯絡我們</a>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section class="clinic-bg-light py-5" style="border-bottom:2px solid var(--clinic-border); min-height:36vh; display:flex; align-items:center;">
+            <div class="container">
+                <div class="clinic-breadcrumb"><a href="index.html">首頁</a> / 看診流程</div>
+                <span class="clinic-label">// How It Works</span>
+                <h1 class="clinic-serif fw-bold" style="font-size:2.4rem; color:var(--clinic-text);">看診流程說明</h1>
+                <p style="color:var(--clinic-text-muted); max-width:560px; margin-top:0.75rem;">從掛號到領藥，完整了解溫馨家庭診所的就診流程，讓每次看診都輕鬆、有效率。</p>
+            </div>
+        </section>
+
+        <!-- Main Process Steps -->
+        <section class="py-5" style="background:#fff;">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-7">
+                        <span class="clinic-label mb-4 d-block">// 標準看診流程</span>
+
+                        <!-- Step 1 -->
+                        <div class="process-line">
+                            <div class="process-dot">1</div>
+                            <div class="clinic-card" style="margin-left:0;">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-calendar-check-fill fs-3 flex-shrink-0" style="color:var(--clinic-primary);"></i>
+                                    <div>
+                                        <h3 style="font-size:1.05rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.3rem;">掛號預約</h3>
+                                        <p style="color:var(--clinic-text-muted); font-size:0.88rem; margin-bottom:0.75rem; line-height:1.7;">可透過本網站 24 小時線上掛號、致電診所（02-2740-8866）或現場掛號。建議提前一天以上預約，以確保取得偏好的醫師與時段。</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <span class="specialty-tag">線上 24H 可預約</span>
+                                            <span class="specialty-tag">電話掛號</span>
+                                            <span class="specialty-tag">現場取號</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="process-line">
+                            <div class="process-dot" style="background:var(--clinic-secondary);">2</div>
+                            <div class="clinic-card">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-person-check-fill fs-3 flex-shrink-0" style="color:var(--clinic-secondary);"></i>
+                                    <div>
+                                        <h3 style="font-size:1.05rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.3rem;">報到 — 提前 10 分鐘到達</h3>
+                                        <p style="color:var(--clinic-text-muted); font-size:0.88rem; margin-bottom:0.75rem; line-height:1.7;">至服務台出示健保卡報到。護理師將確認您的基本資料、測量生命徵象（體溫、血壓、血氧），並詢問今日主訴，記錄於病歷系統供醫師參考。</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <span class="specialty-tag">攜帶健保卡</span>
+                                            <span class="specialty-tag">生命徵象測量</span>
+                                            <span class="specialty-tag">症狀初步登記</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="process-line">
+                            <div class="process-dot" style="background:var(--clinic-accent);">3</div>
+                            <div class="clinic-card">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-hourglass-split fs-3 flex-shrink-0" style="color:var(--clinic-accent);"></i>
+                                    <div>
+                                        <h3 style="font-size:1.05rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.3rem;">候診等候</h3>
+                                        <p style="color:var(--clinic-text-muted); font-size:0.88rem; margin-bottom:0.75rem; line-height:1.7;">候診區配有舒適座椅、飲水機及健康衛教資訊。叫號系統以廣播及螢幕顯示。線上預約病患平均等候約 15–20 分鐘，現場掛號依序等候。</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <span class="specialty-tag">舒適候診環境</span>
+                                            <span class="specialty-tag">叫號廣播系統</span>
+                                            <span class="specialty-tag">飲水機提供</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="process-line">
+                            <div class="process-dot">4</div>
+                            <div class="clinic-card">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-stethoscope fs-3 flex-shrink-0" style="color:var(--clinic-primary);"></i>
+                                    <div>
+                                        <h3 style="font-size:1.05rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.3rem;">醫師看診</h3>
+                                        <p style="color:var(--clinic-text-muted); font-size:0.88rem; margin-bottom:0.75rem; line-height:1.7;">溫馨診所每診次預留充足時間，讓您能夠完整說明症狀、詢問問題。醫師將進行病史詢問、身體評估，必要時安排相關檢查，並提供完整的治療說明。</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <span class="specialty-tag">充足看診時間</span>
+                                            <span class="specialty-tag">完整說明</span>
+                                            <span class="specialty-tag">治療計畫討論</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="process-line">
+                            <div class="process-dot" style="background:var(--clinic-secondary);">5</div>
+                            <div class="clinic-card">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-capsule-pill fs-3 flex-shrink-0" style="color:var(--clinic-secondary);"></i>
+                                    <div>
+                                        <h3 style="font-size:1.05rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.3rem;">結帳 · 領藥</h3>
+                                        <p style="color:var(--clinic-text-muted); font-size:0.88rem; margin-bottom:0.75rem; line-height:1.7;">看診後至服務台繳交部分負擔費用，同時進行藥局叫號領藥。藥師將為您說明用藥方式、時間及注意事項。如需轉介至外部藥局，醫師將開立處方箋。</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <span class="specialty-tag">藥師用藥說明</span>
+                                            <span class="specialty-tag">健保部分負擔</span>
+                                            <span class="specialty-tag">處方箋開立</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div class="process-line">
+                            <div class="process-dot" style="background:var(--clinic-accent);">6</div>
+                            <div class="clinic-card">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-calendar2-heart-fill fs-3 flex-shrink-0" style="color:var(--clinic-accent);"></i>
+                                    <div>
+                                        <h3 style="font-size:1.05rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.3rem;">追蹤回診</h3>
+                                        <p style="color:var(--clinic-text-muted); font-size:0.88rem; line-height:1.7;">根據病情需要，醫師可能安排後續追蹤回診。慢性病患者將收到個案管理護理師的定期提醒，確保持續追蹤用藥效果與健康指標變化。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Sidebar -->
+                    <div class="col-lg-5">
+                        <div class="clinic-card mb-4 sticky-top" style="top:90px;">
+                            <span class="clinic-label">// 初診新病患指引</span>
+                            <h3 style="font-size:1.05rem; font-weight:700; color:var(--clinic-text); margin-bottom:1rem;">第一次來溫馨看診</h3>
+                            <ul class="list-unstyled">
+                                <li class="d-flex gap-3 mb-3">
+                                    <i class="bi bi-1-circle-fill fs-4" style="color:var(--clinic-primary); flex-shrink:0;"></i>
+                                    <div>
+                                        <div style="font-weight:700; color:var(--clinic-text); font-size:0.88rem;">提前 15 分鐘到達</div>
+                                        <div style="color:var(--clinic-text-muted); font-size:0.82rem;">初診需填寫病患基本資料表，需要額外時間。</div>
+                                    </div>
+                                </li>
+                                <li class="d-flex gap-3 mb-3">
+                                    <i class="bi bi-2-circle-fill fs-4" style="color:var(--clinic-primary); flex-shrink:0;"></i>
+                                    <div>
+                                        <div style="font-weight:700; color:var(--clinic-text); font-size:0.88rem;">帶好您的病史資料</div>
+                                        <div style="color:var(--clinic-text-muted); font-size:0.82rem;">其他醫院的病歷摘要、最近檢驗報告或目前用藥清單。</div>
+                                    </div>
+                                </li>
+                                <li class="d-flex gap-3 mb-3">
+                                    <i class="bi bi-3-circle-fill fs-4" style="color:var(--clinic-primary); flex-shrink:0;"></i>
+                                    <div>
+                                        <div style="font-weight:700; color:var(--clinic-text); font-size:0.88rem;">如實告知病史</div>
+                                        <div style="color:var(--clinic-text-muted); font-size:0.82rem;">包含過敏史、手術史、家族病史，幫助醫師做出最準確的評估。</div>
+                                    </div>
+                                </li>
+                                <li class="d-flex gap-3">
+                                    <i class="bi bi-4-circle-fill fs-4" style="color:var(--clinic-primary); flex-shrink:0;"></i>
+                                    <div>
+                                        <div style="font-weight:700; color:var(--clinic-text); font-size:0.88rem;">勇於提問</div>
+                                        <div style="color:var(--clinic-text-muted); font-size:0.82rem;">溫馨診所鼓勵病患提問，沒有「笨問題」，只有沒說清楚的診療。</div>
+                                    </div>
+                                </li>
+                            </ul>
+                            <a href="booking.html" class="clinic-btn clinic-btn-primary w-100 mt-3" style="display:block; text-align:center;">立即預約初診</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Services Process -->
+        <section class="py-5 clinic-bg-light">
+            <div class="container">
+                <span class="clinic-label mb-4 d-block">// 特殊服務流程說明</span>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="clinic-card h-100">
+                            <i class="bi bi-clipboard2-pulse-fill fs-2 mb-3" style="color:var(--clinic-primary);"></i>
+                            <h3 style="font-size:1rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.75rem;">健康檢查流程</h3>
+                            <ol class="ps-3 mb-0" style="color:var(--clinic-text-muted); font-size:0.85rem; line-height:1.8;">
+                                <li>線上預約健檢時段</li>
+                                <li>收到前置準備通知（禁食說明）</li>
+                                <li>當天報到、採血及各項檢查</li>
+                                <li>約 7–10 個工作天收到報告</li>
+                                <li>預約醫師解說報告</li>
+                                <li>依結果規劃後續追蹤</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="clinic-card h-100">
+                            <i class="bi bi-shield-plus-fill fs-2 mb-3" style="color:var(--clinic-secondary);"></i>
+                            <h3 style="font-size:1rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.75rem;">預防接種流程</h3>
+                            <ol class="ps-3 mb-0" style="color:var(--clinic-text-muted); font-size:0.85rem; line-height:1.8;">
+                                <li>電話或線上預約接種時段</li>
+                                <li>當天到診確認接種意願</li>
+                                <li>醫師說明疫苗效果及副作用</li>
+                                <li>接種後留觀 15–30 分鐘</li>
+                                <li>取得接種紀錄卡</li>
+                                <li>若有副作用回診處理</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="clinic-card h-100">
+                            <i class="bi bi-arrows-fullscreen fs-2 mb-3" style="color:var(--clinic-accent);"></i>
+                            <h3 style="font-size:1rem; font-weight:700; color:var(--clinic-text); margin-bottom:0.75rem;">轉診協作流程</h3>
+                            <ol class="ps-3 mb-0" style="color:var(--clinic-text-muted); font-size:0.85rem; line-height:1.8;">
+                                <li>醫師評估需轉介至專科</li>
+                                <li>開立健保轉診單（可節省大額負擔）</li>
+                                <li>協助預約合作醫院門診</li>
+                                <li>提供病歷摘要給接診醫師</li>
+                                <li>轉診後持續追蹤恢復狀況</li>
+                                <li>返回溫馨進行後續慢性照護</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-5" style="background:var(--clinic-text); color:#fff;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="fw-800 fs-5 mb-2" style="font-weight:800;"><i class="bi bi-heart-pulse-fill me-2" style="color:var(--clinic-secondary);"></i>溫馨家庭診所</div>
+                    <p style="color:rgba(255,255,255,0.65); font-size:0.85rem;">全家人的一站式基層醫療照護夥伴。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <p style="color:rgba(255,255,255,0.65); font-size:0.85rem; line-height:1.8;">台北市信義區仁愛路四段 320 號<br>02-2740-8866 ／ 週一至五 08:30–17:30</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p style="color:rgba(255,255,255,0.5); font-size:0.8rem;">&copy; 2026 溫馨家庭診所. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

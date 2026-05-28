@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁 | 聚光空間 Focus Space</title>
+  <meta name="description" content="聚光空間座落於台北市信義區，提供新創團隊、自由工作者與遠端工作者最舒適的共享辦公座位、獨立微型辦公室及高科技會議室。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">FOCUS SPACE</span>
+          <span class="logo-sub">聚光空間</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="active">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html">共享座位</a></li>
+        <li><a href="service-detail.html">會議室</a></li>
+        <li><a href="portfolio.html">空間實景</a></li>
+        <li><a href="process.html">入駐旅程</a></li>
+        <li><a href="reviews.html">會員好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">一日體驗</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="container">
+      <span class="hero-subtitle">⚡ COLLABORATIVE COWORKING SPACE</span>
+      <h1 class="hero-title">專為高效創作者與新創<span>打造的共享辦公空間</span></h1>
+      <p class="hero-description">聚光空間提供信義區最頂級的辦公環境。我們配有高質感實木共享桌、獨立隔音電話亭、超高速光纖網路與不限量精品精品手沖咖啡，助您的事業飛速成長。</p>
+      <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <a href="booking.html" class="btn btn-primary">預約一日免費體驗</a>
+        <a href="services.html" class="btn btn-secondary">瀏覽座位月租方案</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Section -->
+  <section class="section-padding" style="background-color: var(--bg-darker); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="page-intro">
+        <h2>解構聚光空間的<span>高效Bento Grid特寫</span></h2>
+        <p>我們將空間最核心的優勢、社群成就與地理位置，精巧整合在現代化的便當格佈局之中。</p>
+      </div>
+
+      <div class="bento-container">
+        <!-- Bento 1: WiFi -->
+        <div class="bento-card">
+          <div class="bento-icon-wrap"><i class="fa-solid fa-wifi"></i></div>
+          <div>
+            <h3 style="font-size: 18px; margin-bottom: 6px;">超高速光纖網路</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">全館配置雙備援光纖，下載速度達 1Gbps，並配有極速 Mesh AP，視訊會議流暢不卡頓。</p>
+          </div>
+        </div>
+
+        <!-- Bento 2: Coffee -->
+        <div class="bento-card">
+          <div class="bento-icon-wrap"><i class="fa-solid fa-mug-hot"></i></div>
+          <div>
+            <h3 style="font-size: 18px; margin-bottom: 6px;">不限量精品手沖</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">我們精選耶加雪菲及黃金曼特寧豆，配置高級半自動咖啡機，為入駐會員提供全天免費暢飲。</p>
+          </div>
+        </div>
+
+        <!-- Bento 3: Community size (Col-2) -->
+        <div class="bento-card col-2 bento-accent-bg">
+          <div>
+            <span style="font-family: var(--font-display); font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Focus Community</span>
+            <h3 style="font-size: 26px; margin: 10px 0 15px; font-weight: 800; font-family: var(--font-body);">與 120+ 優秀新創團隊及自由工作者並肩作戰</h3>
+            <p style="font-size: 14px; opacity: 0.85;">聚光不僅是辦公室，更是高質量的創客社群。我們每週舉辦專利申請、融資對接與科技沙龍分享會，打造最適合新創孵化的生態圈。</p>
+          </div>
+          <div style="text-align: right; margin-top: 15px;">
+            <a href="blog.html" class="btn btn-accent" style="font-size: 12px; padding: 6px 18px;">了解社群動態</a>
+          </div>
+        </div>
+
+        <!-- Bento 4: Phone booth (Row-2) -->
+        <div class="bento-card row-2">
+          <div class="bento-icon-wrap"><i class="fa-solid fa-phone-slash"></i></div>
+          <div>
+            <h3 style="font-size: 18px; margin-bottom: 12px;">隔音電話亭與自修</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 15px;">全空間配備 4 個獨立全密閉隔音電話亭，內部配置獨立排風扇、補光燈及插座，滿足您在開放空間中隨時需要接聽商務電話或進行一對一線上談判的需求。</p>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.7;">另外，二樓設有完全靜音的專注自修座，給需要深度寫作的極客們最安靜的保護。</p>
+          </div>
+          <a href="portfolio.html" style="font-size: 12px; font-weight: 700; color: var(--primary-color);">瀏覽空間實景 <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Bento 5: Map Location (Col-2) -->
+        <div class="bento-card col-2">
+          <div>
+            <h3 style="font-size: 18px; margin-bottom: 6px;"><i class="fa-solid fa-map-pin" style="color: var(--accent-color);"></i> 信義區黃金核心地段</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">位於基隆路一段，鄰近捷運市政府站與台北 101。下樓即是金融百貨商圈，為您的公司提供最具信譽的商業登記地址與極致便利交通。</p>
+          </div>
+          <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; color: var(--secondary-color); font-weight: 700;"><i class="fa-solid fa-train"></i> 市政府站 2 號出口步行 5 分鐘</span>
+            <a href="contact.html" style="font-size: 12px; font-weight: 700;">查看聯絡地圖</a>
+          </div>
+        </div>
+
+        <!-- Bento 6: Meeting Room -->
+        <div class="bento-card">
+          <div class="bento-icon-wrap"><i class="fa-solid fa-video"></i></div>
+          <div>
+            <h3 style="font-size: 18px; margin-bottom: 6px;">商務視訊會議室</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">3 間配備 65吋高清液晶螢幕、全向會議麥克風與磁吸式大白板的會議空間，供您完美展示提案。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA section -->
+  <section class="section-padding">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center;" class="hero-split">
+        <div>
+          <span class="hero-subtitle">JOIN FOCUS COMMUNITY</span>
+          <h2 style="font-size: 32px; margin-bottom: 20px;">尋找最適合您團隊發展的辦公方案</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 24px;">我們深知，自由工作者與快速擴張的新創團隊需要截然不同的彈性。在聚光空間，您不需要簽署昂貴且死板的長期商務約。我們提供按日、按月、按季等多種靈活方案方案，不管是單人共享座位一日體驗，還是10人團隊專屬獨立辦公室，都能隨時調整，讓您的資金運用最大化。</p>
+          <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="booking.html" class="btn btn-primary">預約一日體驗座位</a>
+            <a href="services.html" class="btn btn-secondary">瀏覽完整座位方案</a>
+          </div>
+        </div>
+        <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); height: 350px; border-radius: var(--border-radius); border: 3px solid #ffffff; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-family: var(--font-display); font-size: 32px;">
+          <i class="fa-solid fa-laptop-code" style="font-size: 70px; margin-bottom: 15px;"></i>
+          <span>FOCUS WORKSPACE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FOCUS SPACE</div>
+          <div class="logo-sub">聚光空間</div>
+          <p>座落於台北信義區核心，專為高效創作者、新創團隊與自由職人設計的高彈性現代共享辦公空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">共享座位</a></li>
+            <li><a href="service-detail.html">會議室</a></li>
+            <li><a href="portfolio.html">空間實景</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">會員好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>空間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市信義區基隆路一段 100 號 4 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2766-3300</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@focusspace.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Focus Space. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">社群管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與一日座位預約服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到聚光空間！我是您的線上社群管家。今天想了解關於「共享座位月租方案」、「一日體驗預約」、「會議室包場收費」還是「空間地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

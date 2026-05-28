@@ -1,0 +1,270 @@
+/* Fashion Boutique Custom Style Sheet */
+
+:root {
+    --fashion-bg: #0a0a0a;
+    --fashion-panel: #121212;
+    --fashion-border: rgba(255, 255, 255, 0.08);
+    --fashion-border-light: rgba(255, 255, 255, 0.2);
+    --fashion-primary: #ffffff;
+    --fashion-text-muted: #b3b3b3;
+    --font-serif: 'Playfair Display', Georgia, Cambria, "Times New Roman", Times, serif;
+    --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+
+.text-muted {
+    color: #b3b3b3 !important;
+}
+
+body {
+    background-color: var(--fashion-bg);
+    color: var(--fashion-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    letter-spacing: 0.08em;
+}
+
+.font-serif {
+    font-family: var(--font-serif);
+}
+
+/* Header & Navbar (Center Logo Style) */
+.fashion-header {
+    background: rgba(10, 10, 10, 0.98);
+    border-bottom: 1px solid var(--fashion-border);
+    backdrop-filter: blur(10px);
+}
+.fashion-logo {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.8rem;
+    color: var(--fashion-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+}
+.fashion-nav-link {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--fashion-text-muted);
+    transition: color 0.3s ease;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+}
+.fashion-nav-link:hover, .fashion-nav-link.active {
+    color: var(--fashion-primary);
+}
+
+.hamburger-toggle {
+    background: none;
+    border: none;
+    color: var(--fashion-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+.hamburger-toggle:hover {
+    opacity: 0.7;
+}
+
+/* Mobile Drawer */
+.fashion-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.fashion-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.fashion-drawer {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background: var(--fashion-bg);
+    border-left: 1px solid var(--fashion-border);
+    z-index: 1050;
+    transition: right 0.3s ease;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.fashion-drawer.open {
+    right: 0;
+}
+.fashion-drawer .fashion-nav-link {
+    font-size: 1rem;
+    padding: 0.5rem 0;
+}
+
+/* Hero Slider */
+.fashion-hero-slide {
+    height: 80vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 1px solid var(--fashion-border);
+}
+.fashion-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(10,10,10,0.9) 100%);
+}
+
+/* Asymmetric Lookbook Grid */
+.asymmetric-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+}
+.lookbook-item-large {
+    grid-column: span 7;
+}
+.lookbook-item-small {
+    grid-column: span 5;
+    margin-top: 4rem;
+}
+
+.lookbook-img-wrapper {
+    background: var(--fashion-panel);
+    border: 1px solid var(--fashion-border);
+    padding: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+}
+.lookbook-img-wrapper img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+.lookbook-img-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+/* Buttons */
+.fashion-btn {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    padding: 1rem 2.5rem;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+.fashion-btn-white {
+    background: var(--fashion-primary);
+    color: #000;
+    border: 1px solid var(--fashion-primary);
+}
+.fashion-btn-white:hover {
+    background: transparent;
+    color: var(--fashion-primary);
+}
+.fashion-btn-outline {
+    background: transparent;
+    color: var(--fashion-primary);
+    border: 1px solid var(--fashion-border-light);
+}
+.fashion-btn-outline:hover {
+    border-color: var(--fashion-primary);
+    background: rgba(255,255,255,0.05);
+}
+
+/* Sections */
+.fashion-section {
+    padding: 100px 0;
+}
+.fashion-section-light {
+    background-color: var(--fashion-panel);
+    border-top: 1px solid var(--fashion-border);
+    border-bottom: 1px solid var(--fashion-border);
+}
+
+/* Forms */
+.fashion-input {
+    background: #111111 !important;
+    border: 1px solid var(--fashion-border-light) !important;
+    color: #ffffff !important;
+    border-radius: 0;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease;
+}
+.fashion-input:focus {
+    background: #1c1c1c !important;
+    color: #ffffff !important;
+    border-color: var(--fashion-primary) !important;
+    box-shadow: none;
+    outline: none;
+}
+.fashion-input option {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+}
+::placeholder {
+    color: #888888 !important;
+    opacity: 1;
+}
+.form-label {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+/* Accordion */
+.fashion-accordion-item {
+    border-bottom: 1px solid var(--fashion-border);
+    padding: 1.5rem 0;
+}
+.fashion-accordion-question {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: justify;
+    align-items: center;
+    gap: 15px;
+}
+.fashion-accordion-answer {
+    color: var(--fashion-text-muted);
+    font-size: 0.9rem;
+    padding-top: 1rem;
+    display: none;
+}
+
+/* Breadcrumb */
+.fashion-breadcrumb {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fashion-text-muted);
+    margin-bottom: 2rem;
+}
+.fashion-breadcrumb a {
+    color: var(--fashion-text-muted);
+    text-decoration: none;
+}
+.fashion-breadcrumb a:hover {
+    color: var(--fashion-primary);
+}

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主題相簿 | 花樣約定婚禮花藝 Flora Promise</title>
+  <meta name="description" content="欣賞花樣約定的婚禮花藝佈置實景案例。包含五星級飯店室內奢華花宴、陽明山與淡水戶外草地婚禮、新娘手作捧花等精美作品。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Portfolio filter and masonry grid styles */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 10px 24px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border-radius: var(--border-radius);
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+    .gallery-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .gallery-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .w-4 { grid-column: span 4; }
+    .w-6 { grid-column: span 6; }
+    .w-8 { grid-column: span 8; }
+
+    .gallery-img-container {
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .gallery-card:nth-child(1) .gallery-img-container { background: linear-gradient(135deg, #fbf5ee 0%, #e8dacf 100%); }
+    .gallery-card:nth-child(2) .gallery-img-container { background: linear-gradient(135deg, #fbf5ee 0%, #d49b99 100%); }
+    .gallery-card:nth-child(3) .gallery-img-container { background: linear-gradient(135deg, #e8dacf 0%, #c5a880 100%); }
+    .gallery-card:nth-child(4) .gallery-img-container { background: linear-gradient(135deg, #fffbf7 0%, #e8dacf 100%); }
+    .gallery-card:nth-child(5) .gallery-img-container { background: linear-gradient(135deg, #fbf5ee 0%, #faedcd 60%); }
+    .gallery-card:nth-child(6) .gallery-img-container { background: linear-gradient(135deg, #e8dacf 0%, #d49b99 80%); }
+
+    .gallery-img-container i {
+      font-size: 64px;
+      color: var(--primary-color);
+      opacity: 0.85;
+      transition: var(--transition);
+    }
+    .gallery-card:hover .gallery-img-container i {
+      transform: scale(1.15);
+      color: var(--accent-color);
+    }
+    .gallery-info {
+      padding: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+    .gallery-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-color);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .gallery-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .gallery-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(74, 62, 61, 0.95);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+    .lightbox-modal.active {
+      display: flex;
+    }
+    .lightbox-content {
+      max-width: 800px;
+      width: 100%;
+      background-color: var(--bg-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      border: 1px solid var(--primary-color);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 30px;
+      color: var(--text-primary);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .lightbox-body {
+      padding: 50px;
+      text-align: center;
+    }
+    .lightbox-icon-wrap {
+      font-size: 80px;
+      color: var(--primary-color);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .w-4, .w-6, .w-8 {
+        grid-column: span 1;
+      }
+      .gallery-img-container {
+        height: 220px;
+      }
+      .lightbox-body {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">FLORA PROMISE</span>
+          <span class="logo-sub">Wedding Flowers</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌精神</a></li>
+        <li><a href="services.html">服務方案</a></li>
+        <li><a href="portfolio.html">主題相簿</a></li>
+        <li><a href="process.html">籌備流程</a></li>
+        <li><a href="reviews.html">幸福見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">GALLERY & CASES</span>
+      <h1 class="hero-title">婚禮主題案例相簿</h1>
+      <p class="hero-description">每一張實景照片，都是一段獨家愛戀故事在空間中的幸福綻放。</p>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section-padding">
+    <div class="container">
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部作品</button>
+        <button class="filter-btn" data-filter="indoor">室內奢華宴會</button>
+        <button class="filter-btn" data-filter="outdoor">戶外美式草地</button>
+        <button class="filter-btn" data-filter="bouquet">手作新娘捧花</button>
+      </div>
+
+      <!-- Masonry Grid -->
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Item 1 -->
+        <div class="gallery-card w-8" data-filter="indoor" data-title="台北萬豪酒店 經典白盛宴" data-category="室內奢華宴會" data-desc="在挑高 9 米的無梁柱大宴會廳中，我們以大片香檳金屬雕架為背景，鋪設整面高立體感的進口白玫瑰與尤加利垂飾拱門。全場搭配高低錯落的落地水晶蠟燭，折射出極致夢幻的歐式皇家質感。" data-icon="fa-gem">
+          <div class="gallery-img-container">
+            <i class="fa-solid fa-gem"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-cat">室內奢華宴會 Indoor</span>
+            <h3 class="gallery-title">台北萬豪酒店 經典白盛宴</h3>
+            <p class="gallery-desc">純白鮮花拱門背板與水晶吊燈，營造古典歐洲宮廷盛世。</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-card w-4" data-filter="outdoor" data-title="陽明山溫室草地 Boho 婚宴" data-category="戶外美式草地" data-desc="打破傳統對稱花卉，結合陽明山日光溫室的天然木樑，點綴蓬鬆的蒲公英、野生芒草與粉橘色非洲菊。走道鋪設波希米亞編織地毯，在山谷微風下呈現自由奔放的加州慵懶野趣。" data-icon="fa-tree">
+          <div class="gallery-img-container">
+            <i class="fa-solid fa-tree"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-cat">戶外美式草地 Outdoor</span>
+            <h3 class="gallery-title">陽明山溫室草地 Boho 婚宴</h3>
+            <p class="gallery-desc">結合芒草、多肉植物與大自然植物的愜意陽光婚禮。</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-card w-4" data-filter="bouquet" data-title="香檳金絲帶進口玫瑰捧花" data-category="手作新娘捧花" data-desc="選用頂級進口厄瓜多大白玫瑰，輔以香檳色康乃馨與銀葉菊。由 Emily 總監親自手工理花綁製，尾部纏繞純真絲香檳金長絲帶，隨著新娘步伐微風輕舞，優雅迷人。" data-icon="fa-spa">
+          <div class="gallery-img-container">
+            <i class="fa-solid fa-spa"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-cat">手作新娘捧花 Bouquet</span>
+            <h3 class="gallery-title">香檳金絲帶進口玫瑰捧花</h3>
+            <p class="gallery-desc">厄瓜多白玫瑰與真絲帶，新娘步入禮堂的耀眼焦點。</p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-card w-8" data-filter="indoor" data-title="台北文華東方酒店 奢華粉玫瑰牆" data-category="室內奢華宴會" data-desc="為這場世紀婚宴，我們架設了一面寬 6 米的立體雙弧形玫瑰照片背板。將數千朵粉色、藕粉色玫瑰與淺紅康乃馨細緻編插，打造如同雲朵般溫柔夢幻的漸層立體花牆，成為眾人矚目的焦點。" data-icon="fa-heart">
+          <div class="gallery-img-container">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-cat">室內奢華宴會 Indoor</span>
+            <h3 class="gallery-title">台北文華東方酒店 奢華粉玫瑰牆</h3>
+            <p class="gallery-desc">數千朵進口漸層粉色玫瑰，拼湊出唯美愛戀的照片背景牆。</p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-card w-6" data-filter="outdoor" data-title="淡水莊園 森林系幾何木架拱門" data-category="戶外美式草地" data-desc="以落日餘暉的海風為背景，我們用質樸的粗木搭起三角形幾何木製拱門。不對稱地裝飾綠色尤加利長枝、大葉常春藤與深紅色紅掌，在海風輕撫下，完美演繹當代極簡與森林的深沉連結。" data-icon="fa-cloud-sun">
+          <div class="gallery-img-container">
+            <i class="fa-solid fa-cloud-sun"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-cat">戶外美式草地 Outdoor</span>
+            <h3 class="gallery-title">淡水莊園 森林系幾何木架拱門</h3>
+            <p class="gallery-desc">夕陽海景與尤加利葉粗木架拱門，締造海誓山盟的純粹瞬間。</p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-card w-6" data-filter="bouquet" data-title="復古焦糖色乾燥秋意捧花" data-category="手作新娘捧花" data-desc="專為秋季婚禮設計。揉合低溫脫水處理的焦糖色玫瑰、乾燥芒草、小松果與褐色羽毛。帶有濃郁的復古文藝與沉靜氣息，特別適合復古緞面長袖婚紗造型。" data-icon="fa-feather">
+          <div class="gallery-img-container">
+            <i class="fa-solid fa-feather"></i>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-cat">手作新娘捧花 Bouquet</span>
+            <h3 class="gallery-title">復古焦糖色乾燥秋意捧花</h3>
+            <p class="gallery-desc">秋季限定乾燥芒草與焦糖玫瑰，展現沉靜典雅的復古風華。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close">&times;</button>
+      <div class="lightbox-body">
+        <div class="lightbox-icon-wrap">
+          <i class="fa-solid fa-gem" id="modal-icon"></i>
+        </div>
+        <h3 id="modal-title" style="font-size: 26px; margin-bottom: 12px; font-family: var(--font-display);">作品標題</h3>
+        <span id="modal-category" style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-color); font-weight: 700; display: block; margin-bottom: 24px;">類別</span>
+        <p id="modal-desc" style="font-size: 15px; color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.8;">作品的詳細佈置理念與花材設計理念...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FLORA PROMISE</div>
+          <div class="logo-sub">Wedding Flowers</div>
+          <p>高端客製化婚禮花藝會場設計，為每對新人締造夢想中的婚宴舞台，留下永恆的雋永瞬間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌精神</a></li>
+            <li><a href="services.html">服務方案</a></li>
+            <li><a href="portfolio.html">主題相簿</a></li>
+            <li><a href="process.html">籌備流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>顧客服務</h3>
+          <ul>
+            <li><a href="reviews.html">幸福見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>展間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary-color); margin-right: 8px;"></i> 台北市信義區忠孝東路五段 280 號 3 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--primary-color); margin-right: 8px;"></i> 02-2766-5588</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary-color); margin-right: 8px;"></i> info@florapromise.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flora Promise. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">花藝秘書 Flora Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        您好，我是花樣約定的線上花藝小秘書。很高興為您服務！請問您今天想了解「諮詢預約流程」、「低消預算」還是「婚禮設計風格」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 1. Filter Logic
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.gallery-card');
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          filterButtons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+
+          const filterValue = this.getAttribute('data-filter');
+
+          cards.forEach(card => {
+            const cardFilter = card.getAttribute('data-filter');
+            if (filterValue === 'all' || cardFilter === filterValue) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // 2. Lightbox Modal Logic
+      const modal = document.getElementById('lightbox-modal');
+      const closeBtn = document.getElementById('lightbox-close');
+      const modalTitle = document.getElementById('modal-title');
+      const modalCategory = document.getElementById('modal-category');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalIcon = document.getElementById('modal-icon');
+
+      cards.forEach(card => {
+        card.addEventListener('click', function() {
+          const title = this.getAttribute('data-title');
+          const category = this.getAttribute('data-category');
+          const desc = this.getAttribute('data-desc');
+          const iconClass = this.getAttribute('data-icon');
+
+          modalTitle.textContent = title;
+          modalCategory.textContent = category;
+          modalDesc.textContent = desc;
+          modalIcon.className = `fa-solid ${iconClass}`;
+
+          modal.classList.add('active');
+        });
+      });
+
+      closeBtn.addEventListener('click', function() {
+        modal.classList.remove('active');
+      });
+
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

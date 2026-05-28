@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAISON MINIMAL | 極簡高奢服飾與時尚畫冊</title>
+    <meta name="description" content="MAISON MINIMAL 專注於極簡設計師高訂女裝與手工皮件。大圖留白與不對稱 Lookbook，預約專屬新秀發表會。">
+    
+    <!-- OG Meta -->
+    <meta property="og:title" content="MAISON MINIMAL | 極簡高奢服飾與時尚畫冊">
+    <meta property="og:description" content="極簡黑白灰美學，大圖留白與不對稱設計師 Lookbook 網格。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800">
+
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "MAISON MINIMAL 精品時尚",
+      "url": "index.html",
+      "logo": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=200",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+886-2-2555-9999",
+        "contactType": "vip reservation"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Minimalist Center-Logo Nav -->
+    <header class="fashion-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Left links -->
+            <nav class="d-none d-lg-flex gap-2">
+                <a href="index.html" class="fashion-nav-link active">首頁</a>
+                <a href="about.html" class="fashion-nav-link">概念</a>
+                <a href="services.html" class="fashion-nav-link">系列</a>
+                <a href="portfolio.html" class="fashion-nav-link">畫冊</a>
+                <a href="reviews.html" class="fashion-nav-link">故事</a>
+            </nav>
+
+            <a href="index.html" class="fashion-logo">M_M</a>
+
+            <!-- Right links -->
+            <nav class="d-none d-lg-flex gap-2">
+                <a href="faq.html" class="fashion-nav-link">問答</a>
+                <a href="booking.html" class="fashion-nav-link">預約</a>
+                <a href="process.html" class="fashion-nav-link">流程</a>
+                <a href="blog.html" class="fashion-nav-link">專欄</a>
+                <a href="contact.html" class="fashion-nav-link">展間</a>
+            </nav>
+
+            <button class="hamburger-toggle" id="fashion-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="fashion-overlay" id="fashion-overlay"></div>
+    <div class="fashion-drawer" id="fashion-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="fashion-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="fashion-nav-link active">首頁</a>
+        <a href="about.html" class="fashion-nav-link">概念</a>
+        <a href="services.html" class="fashion-nav-link">系列</a>
+        <a href="portfolio.html" class="fashion-nav-link">畫冊</a>
+        <a href="reviews.html" class="fashion-nav-link">故事</a>
+        <a href="faq.html" class="fashion-nav-link">問答</a>
+        <a href="booking.html" class="fashion-nav-link">預約</a>
+        <a href="process.html" class="fashion-nav-link">流程</a>
+        <a href="blog.html" class="fashion-nav-link">專欄</a>
+        <a href="contact.html" class="fashion-nav-link">展間</a>
+    </div>
+
+    <!-- Main -->
+    <main>
+        <!-- Hero Slider Carousel Mockup -->
+        <section class="fashion-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600');">
+            <div class="fashion-hero-overlay"></div>
+            <div class="container relative z-index-1 text-center">
+                <span class="text-uppercase text-white small tracking-widest mb-3 d-inline-block" style="letter-spacing: 0.3em;">Collection 2026 // Spring Summer</span>
+                <h1 class="display-3 font-serif text-white mb-4">線條的極限留白</h1>
+                <p class="text-muted mx-auto mb-5" style="max-width: 600px; letter-spacing: 0.1em;">
+                    捨棄無意義裝飾，讓剪裁與天然羊毛絲綢說話。我們為追求極致純粹的您，呈獻本季高階沙龍系列。
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-column flex-sm-row">
+                    <a href="portfolio.html" class="fashion-btn fashion-btn-white">瀏覽春夏畫冊</a>
+                    <a href="booking.html" class="fashion-btn fashion-btn-outline">預約私人試衣</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Second Slide (Managed by JS toggle) -->
+        <section class="fashion-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1600');">
+            <div class="fashion-hero-overlay"></div>
+            <div class="container relative z-index-1 text-center">
+                <span class="text-uppercase text-white small tracking-widest mb-3 d-inline-block" style="letter-spacing: 0.3em;">Bespoke Atelier // 手工高訂</span>
+                <h1 class="display-3 font-serif text-white mb-4">一針一線的對稱美學</h1>
+                <p class="text-muted mx-auto mb-5" style="max-width: 600px; letter-spacing: 0.1em;">
+                    在內湖概念工坊，工藝師以數十小時的精雕細琢，量身剪裁出您最獨特的氣場。
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-column flex-sm-row">
+                    <a href="process.html" class="fashion-btn fashion-btn-white">了解高訂流程</a>
+                    <a href="booking.html" class="fashion-btn fashion-btn-outline">立即預約量身</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Editorial Intro -->
+        <section class="fashion-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5">
+                        <span class="text-muted small text-uppercase">// The Philosophy</span>
+                        <h2 class="font-serif display-6 mt-2 mb-4 text-white">回歸純粹裁縫藝術</h2>
+                        <p class="text-muted" style="line-height: 1.8;">
+                            MAISON MINIMAL 深信，真正的奢華不需要繁複的花紋喧賓奪主。我們專注於選用義大利科莫湖畔的真絲、蘇格蘭高地的天然羊絨，藉由不對稱的幾何懸垂結構，勾勒出人體活動時最自然的光影流動。
+                        </p>
+                        <a href="about.html" class="fashion-btn fashion-btn-outline mt-4">深入設計思維</a>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="lookbook-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=1000" alt="高級成衣特寫" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050505; border-top: 1px solid var(--fashion-border);">
+        <div class="container">
+            <div class="row g-4 text-center text-md-start">
+                <div class="col-md-4">
+                    <a href="index.html" class="fashion-logo fs-4">MAISON MINIMAL</a>
+                    <p class="text-muted small mt-2">極簡留白，演繹純粹線條的美學大師。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-serif">SHOWROOM</h5>
+                    <p class="text-muted small mb-1">台北市大安區敦化南路一段 200 號</p>
+                    <p class="text-muted small">預約專線：02-2555-9999</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 MAISON MINIMAL. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

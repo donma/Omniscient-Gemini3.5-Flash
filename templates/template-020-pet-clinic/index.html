@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁 | 溫馨寵物醫院 Warm Pet Clinic</title>
+  <meta name="description" content="溫馨寵物醫院專注於毛孩全方位健檢、貓咪友善門診、微創結紮與夜間急診。提供溫馨親切的診療環境，守護您最親愛的家人。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom home elements */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+      text-align: left;
+    }
+    
+    .hero-canvas-visual {
+      background: linear-gradient(135deg, #198754 0%, #ffc107 100%);
+      border-radius: var(--border-radius);
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 32px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .hero-canvas-visual i {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .feline-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: var(--accent-color);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .service-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px 20px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .service-box:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+
+    .service-icon-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: rgba(25, 135, 84, 0.1);
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 20px;
+    }
+
+    /* Duty Schedule */
+    .schedule-table-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 50px;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .schedule-table th, .schedule-table td {
+      padding: 15px;
+      border: 1px solid var(--border-color);
+      font-size: 14px;
+    }
+
+    .schedule-table th {
+      background-color: var(--bg-darker);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .schedule-table td.duty-dr {
+      background-color: rgba(25, 135, 84, 0.04);
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    /* Vet Cards */
+    .vet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .vet-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vet-avatar-placeholder {
+      height: 250px;
+      background: linear-gradient(135deg, #e8f5e9 0%, #ffc107 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vet-avatar-placeholder i {
+      font-size: 80px;
+      color: var(--primary-color);
+      opacity: 0.8;
+    }
+
+    .vet-info {
+      padding: 25px;
+      text-align: center;
+    }
+
+    /* Quiz block */
+    .quiz-block {
+      background-color: var(--bg-darker);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    @media (max-width: 992px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .service-boxes {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .vet-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .service-boxes {
+        grid-template-columns: 1fr;
+      }
+      .schedule-table-wrap {
+        padding: 20px;
+        overflow-x: auto;
+      }
+      .schedule-table {
+        min-width: 500px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <span>🚨 夜間急診綠色通道專線：(02) 2362-9988（每日 21:30 - 翌日 08:30）</span>
+      <a href="contact.html">查看交通指引 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</span>
+          <span class="logo-sub">溫馨寵物醫院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="active">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">醫療項目</a></li>
+        <li><a href="portfolio.html">康復案例</a></li>
+        <li><a href="process.html">看診流程</a></li>
+        <li><a href="reviews.html">飼主好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">預約掛號</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-split">
+        <div>
+          <span class="hero-subtitle">🐱 ISFM 貓咪友善診所認證</span>
+          <h1 class="hero-title">用溫暖與專業，守護他<span>最單純的陪伴</span></h1>
+          <p class="hero-description">溫馨寵物醫院創立於大安區，以「無恐懼就診環境」為核心。我們設有獨立貓咪看診室與住院區，提供一般門診、微創結紮、全套健檢與 24H 夜間緊急救治服務。</p>
+          <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: flex-start;" class="hero-ctas">
+            <a href="booking.html" class="btn btn-primary">線上預約掛號</a>
+            <a href="tel:0223629988" class="btn btn-accent"><i class="fa-solid fa-phone"></i> 夜間急診專線</a>
+          </div>
+        </div>
+        <div class="hero-canvas-visual">
+          <div class="feline-badge"><i class="fa-solid fa-cat"></i> Feline Friendly</div>
+          <i class="fa-solid fa-hand-holding-heart"></i>
+          <span style="font-family: var(--font-display);">WARM VET CLINIC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>我們提供的<span>醫療服務</span></h2>
+        <p>從預防接種、日常洗牙到精密微創外科手術，為您的愛寵提供高標準的家庭照護。</p>
+      </div>
+
+      <div class="service-boxes">
+        <!-- S1 -->
+        <div class="service-box">
+          <div class="service-icon-wrap"><i class="fa-solid fa-briefcase-medical"></i></div>
+          <h3 style="font-size: 18px; margin-bottom: 10px;">預防針與保健</h3>
+          <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">貓三合一、狗十合一疫苗，定期寄生蟲預防與健康諮詢。</p>
+          <a href="service-detail.html" style="font-size: 12px; margin-top: 15px; display: inline-block; font-weight: 700;">詳情大綱 <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+
+        <!-- S2 -->
+        <div class="service-box">
+          <div class="service-icon-wrap"><i class="fa-solid fa-cat"></i></div>
+          <h3 style="font-size: 18px; margin-bottom: 10px;">貓咪行為與專科</h3>
+          <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">設有專屬獨立貓診室，減輕貓咪出門看診的緊迫壓力。</p>
+          <a href="service-detail.html" style="font-size: 12px; margin-top: 15px; display: inline-block; font-weight: 700;">詳情大綱 <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+
+        <!-- S3 -->
+        <div class="service-box">
+          <div class="service-icon-wrap"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3 style="font-size: 18px; margin-bottom: 10px;">全方位健康檢查</h3>
+          <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">先進數位X光、心臟超音波與生化血液篩檢分析。</p>
+          <a href="services.html" style="font-size: 12px; margin-top: 15px; display: inline-block; font-weight: 700;">詳情大綱 <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+
+        <!-- S4 -->
+        <div class="service-box">
+          <div class="service-icon-wrap"><i class="fa-solid fa-tooth"></i></div>
+          <h3 style="font-size: 18px; margin-bottom: 10px;">微創結紮與洗牙</h3>
+          <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">氣體安全麻醉監控、精細傷口縫合與牙周探針洗牙。</p>
+          <a href="services.html" style="font-size: 12px; margin-top: 15px; display: inline-block; font-weight: 700;">詳情大綱 <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+      </div>
+
+      <!-- Duty Schedule Table -->
+      <div class="schedule-table-wrap">
+        <h3 style="font-size: 24px; text-center: center;" class="text-center">本週門時段與醫師值班表</h3>
+        <p class="text-center" style="color: var(--text-secondary); font-size: 14px; margin-top: 5px;">上午診：09:00-12:00 | 下午診：14:00-17:30 | 晚間診：18:30-21:30</p>
+        
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>時段</th>
+              <th>週一</th>
+              <th>週二</th>
+              <th>週三</th>
+              <th>週四</th>
+              <th>週五</th>
+              <th>週六</th>
+              <th>週日</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>上午診</strong></td>
+              <td class="duty-dr">林醫師 (貓科)</td>
+              <td>張醫師</td>
+              <td class="duty-dr">林醫師 (貓科)</td>
+              <td>張醫師</td>
+              <td class="duty-dr">林醫師 (貓科)</td>
+              <td>陳醫師 (外科)</td>
+              <td>僅急診預約</td>
+            </tr>
+            <tr>
+              <td><strong>下午診</strong></td>
+              <td>陳醫師 (外科)</td>
+              <td class="duty-dr">林醫師 (貓科)</td>
+              <td>張醫師</td>
+              <td class="duty-dr">林醫師 (貓科)</td>
+              <td>陳醫師 (外科)</td>
+              <td>張醫師</td>
+              <td>僅急診預約</td>
+            </tr>
+            <tr>
+              <td><strong>晚間診</strong></td>
+              <td>張醫師</td>
+              <td>陳醫師 (外科)</td>
+              <td>林醫師</td>
+              <td>張醫師</td>
+              <td>陳醫師 (外科)</td>
+              <td>輪值醫師</td>
+              <td>僅急診預約</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Veterinarian Team -->
+      <div class="page-intro" style="margin-top: 80px;">
+        <h2>專業親切的<span>獸醫團隊</span></h2>
+        <p>每位主治醫師均具有多年臨床診療實務經驗，且持有貓友善國際ISFM執照認證。</p>
+      </div>
+
+      <div class="vet-grid">
+        <div class="vet-card">
+          <div class="vet-avatar-placeholder"><i class="fa-solid fa-user-doctor"></i></div>
+          <div class="vet-info">
+            <h3 style="font-size: 20px; margin-bottom: 5px;">林家瑜 院長</h3>
+            <span style="font-size: 13px; color: var(--accent-color); font-weight: 700; display: block; margin-bottom: 12px;">專科：ISFM貓科醫學、內分泌疾病</span>
+            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">「用貓咪的視角看世界，就診可以像回家般放鬆。」</p>
+          </div>
+        </div>
+
+        <div class="vet-card">
+          <div class="vet-avatar-placeholder"><i class="fa-solid fa-user-doctor"></i></div>
+          <div class="vet-info">
+            <h3 style="font-size: 20px; margin-bottom: 5px;">陳建宏 主治醫師</h3>
+            <span style="font-size: 13px; color: var(--accent-color); font-weight: 700; display: block; margin-bottom: 12px;">專科：微創絕育手術、小動物骨科</span>
+            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">「精細的微創縫合，是讓毛孩在術後能光速康復的關鍵。」</p>
+          </div>
+        </div>
+
+        <div class="vet-card">
+          <div class="vet-avatar-placeholder"><i class="fa-solid fa-user-doctor"></i></div>
+          <div class="vet-info">
+            <h3 style="font-size: 20px; margin-bottom: 5px;">張少婷 主治醫師</h3>
+            <span style="font-size: 13px; color: var(--accent-color); font-weight: 700; display: block; margin-bottom: 12px;">專科：超音波影像診斷、老年動物照護</span>
+            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">「定期做健康檢查，陪伴老年毛孩度過舒適、尊嚴的晚年。」</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Interactive Quiz Block -->
+      <div class="quiz-block">
+        <h3 style="font-size: 24px; margin-bottom: 10px;">🐾 30秒毛孩健康程度評估</h3>
+        <p style="font-size: 15px; color: var(--text-secondary); margin-bottom: 20px;">想知道毛孩目前需要「預防針補打」、「洗牙」還是「日常照護」諮詢嗎？</p>
+        <a href="booking.html" class="btn btn-primary">進入健康程度檢測</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</div>
+          <div class="logo-sub">溫馨寵物醫院</div>
+          <p>以溫馨親切色彩與貓友善ISFM專業認證為基礎，提供大安區居民高成效、透明化的小動物與貓科全方位醫療照護服務。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">核心醫療</a></li>
+            <li><a href="portfolio.html">康復案例</a></li>
+            <li><a href="process.html">看診流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>飼主專區</h3>
+          <ul>
+            <li><a href="reviews.html">飼主好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約掛號</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>分校資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 120 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> care@warmvet.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Warm Vet Clinic. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">溫馨醫療小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與急診綠色通道指示</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到溫馨寵物醫院！我是您的線上健康小管家。今天想了解關於「預防針施打規定」、「洗牙與全套健檢費用」還是「夜間緊急送診流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

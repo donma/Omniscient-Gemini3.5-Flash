@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聯絡我們 | STUDIO NOIR GALLERY 當代藝術畫廊</title>
+    <meta name="description" content="聯絡 STUDIO NOIR GALLERY 策展團隊：展覽合作洽詢、藝術品收藏評估、媒體採訪申請與一般觀展問題。">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="gallery-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="gallery-logo">NOIR<span>.</span>GALLERY</a>
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="gallery-nav-link">首頁</a>
+                <a href="about.html" class="gallery-nav-link">展館理念</a>
+                <a href="services.html" class="gallery-nav-link">展覽目錄</a>
+                <a href="portfolio.html" class="gallery-nav-link">展品畫廊</a>
+                <a href="reviews.html" class="gallery-nav-link">藝評反饋</a>
+                <a href="faq.html" class="gallery-nav-link">常見問題</a>
+                <a href="booking.html" class="gallery-nav-link">預約導覽</a>
+                <a href="process.html" class="gallery-nav-link">參觀動線</a>
+                <a href="blog.html" class="gallery-nav-link">藝評專欄</a>
+                <a href="contact.html" class="gallery-nav-link active">聯絡我們</a>
+            </nav>
+            <button class="gallery-hamburger d-lg-none" id="gallery-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <div class="gallery-overlay" id="gallery-overlay"></div>
+    <div class="gallery-drawer" id="gallery-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="gallery-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="gallery-nav-link">首頁</a>
+        <a href="about.html" class="gallery-nav-link">展館理念</a>
+        <a href="services.html" class="gallery-nav-link">展覽目錄</a>
+        <a href="portfolio.html" class="gallery-nav-link">展品畫廊</a>
+        <a href="reviews.html" class="gallery-nav-link">藝評反饋</a>
+        <a href="faq.html" class="gallery-nav-link">常見問題</a>
+        <a href="booking.html" class="gallery-nav-link">預約導覽</a>
+        <a href="process.html" class="gallery-nav-link">參觀動線</a>
+        <a href="blog.html" class="gallery-nav-link">藝評專欄</a>
+        <a href="contact.html" class="gallery-nav-link active">聯絡我們</a>
+    </div>
+
+    <main>
+        <!-- Page Hero -->
+        <section class="py-5" style="background:radial-gradient(circle at bottom left, rgba(249,115,22,0.08) 0%, #060608 60%); border-bottom:1px solid var(--gallery-border); min-height:36vh; display:flex; align-items:center;">
+            <div class="container">
+                <div class="gallery-breadcrumb"><a href="index.html">首頁</a> / 聯絡我們</div>
+                <span class="small text-uppercase font-display" style="color:var(--gallery-primary);">// Get In Touch</span>
+                <h1 class="font-serif text-white display-5 mt-2 mb-3">聯絡策展團隊</h1>
+                <p class="text-muted" style="max-width:560px;">無論是展覽合作、藝術家申請、媒體採訪或一般觀展問題，我們在 2 個工作天內回覆所有聯繫。</p>
+            </div>
+        </section>
+
+        <!-- Contact Layout -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-5">
+                    <!-- Contact Form -->
+                    <div class="col-lg-7">
+                        <h2 class="font-display text-white fs-5 mb-4" style="letter-spacing:0.1em;">傳送訊息給我們</h2>
+                        <form id="contact-form" novalidate>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label text-white small font-display">姓名 Name *</label>
+                                    <input type="text" class="form-control gallery-input" id="contact-name" placeholder="請輸入您的姓名" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-white small font-display">電子信箱 Email *</label>
+                                    <input type="email" class="form-control gallery-input" id="contact-email" placeholder="example@email.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-white small font-display">聯絡電話 Phone</label>
+                                    <input type="tel" class="form-control gallery-input" id="contact-phone" placeholder="0912-345-678">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-white small font-display">聯繫類別 Inquiry Type *</label>
+                                    <select class="form-select gallery-input" id="contact-type" required>
+                                        <option value="" style="color:#fff;">請選擇聯繫原因</option>
+                                        <option value="visit" style="color:#fff;">一般觀展問題</option>
+                                        <option value="booking" style="color:#fff;">導覽預約協助</option>
+                                        <option value="collection" style="color:#fff;">藝術品收藏洽詢</option>
+                                        <option value="artist" style="color:#fff;">藝術家合作申請</option>
+                                        <option value="corporate" style="color:#fff;">企業 VIP 包場洽詢</option>
+                                        <option value="media" style="color:#fff;">媒體採訪申請</option>
+                                        <option value="other" style="color:#fff;">其他事項</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-white small font-display">主旨 Subject</label>
+                                    <input type="text" class="form-control gallery-input" id="contact-subject" placeholder="簡述您的聯繫主旨">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-white small font-display">訊息內容 Message *</label>
+                                    <textarea class="form-control gallery-input" id="contact-message" rows="5" placeholder="請詳述您的問題或合作需求，我們將指派最適合的團隊成員回覆您。" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="contact-newsletter">
+                                        <label class="form-check-label text-muted small ms-2" for="contact-newsletter">
+                                            訂閱 STUDIO NOIR 展覽資訊電子報與藝術家訪談週報
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="gallery-btn gallery-btn-primary">送出訊息</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="col-lg-5">
+                        <h2 class="font-display text-white fs-5 mb-4" style="letter-spacing:0.1em;">直接聯絡方式</h2>
+
+                        <div class="gallery-box mb-4">
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="fs-4" style="color:var(--gallery-primary); min-width:32px;"><i class="bi bi-telephone-fill"></i></div>
+                                <div>
+                                    <div class="text-white font-display" style="font-size:0.8rem; letter-spacing:0.08em;">主線電話</div>
+                                    <div class="text-white" style="font-size:1.1rem;">02-2550-7777</div>
+                                    <div class="text-muted small">週二至週日 10:00 — 18:00</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="fs-4" style="color:var(--gallery-primary); min-width:32px;"><i class="bi bi-envelope-fill"></i></div>
+                                <div>
+                                    <div class="text-white font-display" style="font-size:0.8rem; letter-spacing:0.08em;">一般查詢</div>
+                                    <div class="text-white">info@studionoir.com.tw</div>
+                                    <div class="text-muted small">2 個工作天內回覆</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="fs-4" style="color:var(--gallery-primary); min-width:32px;"><i class="bi bi-briefcase-fill"></i></div>
+                                <div>
+                                    <div class="text-white font-display" style="font-size:0.8rem; letter-spacing:0.08em;">展覽合作</div>
+                                    <div class="text-white">curator@studionoir.com.tw</div>
+                                    <div class="text-muted small">藝術家申請及策展提案</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <div class="fs-4" style="color:var(--gallery-primary); min-width:32px;"><i class="bi bi-camera-fill"></i></div>
+                                <div>
+                                    <div class="text-white font-display" style="font-size:0.8rem; letter-spacing:0.08em;">媒體公關</div>
+                                    <div class="text-white">pr@studionoir.com.tw</div>
+                                    <div class="text-muted small">採訪申請及圖像授權</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-box mb-4">
+                            <h3 class="font-display text-white fs-6 mb-3"><i class="bi bi-geo-alt-fill me-2" style="color:var(--gallery-primary);"></i>展館地址</h3>
+                            <p class="text-muted small mb-2">台北市信義區基隆路一段 180 號 B1-3F<br>STUDIO NOIR GALLERY</p>
+                            <p class="text-muted small mb-0">鄰近捷運信義安和站 3 號出口步行約 8 分鐘</p>
+                        </div>
+
+                        <div class="gallery-box">
+                            <h3 class="font-display text-white fs-6 mb-3">社群媒體</h3>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="gallery-btn gallery-btn-outline" style="padding:0.5rem 0.8rem; font-size:1.1rem;"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="gallery-btn gallery-btn-outline" style="padding:0.5rem 0.8rem; font-size:1.1rem;"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="gallery-btn gallery-btn-outline" style="padding:0.5rem 0.8rem; font-size:1.1rem;"><i class="bi bi-twitter-x"></i></a>
+                                <a href="#" class="gallery-btn gallery-btn-outline" style="padding:0.5rem 0.8rem; font-size:1.1rem;"><i class="bi bi-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map placeholder -->
+        <section style="background:#040405; border-top:1px solid var(--gallery-border);">
+            <div style="width:100%; height:300px; background: linear-gradient(135deg, #0a0a0e 0%, #101013 100%); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem;">
+                <div style="color:var(--gallery-primary); font-size:2.5rem;"><i class="bi bi-pin-map-fill"></i></div>
+                <div class="text-white font-display" style="letter-spacing:0.1em; font-size:0.85rem;">STUDIO NOIR GALLERY — 台北信義區</div>
+                <div class="text-muted small">台北市信義區基隆路一段 180 號</div>
+                <a href="https://maps.google.com" target="_blank" rel="noopener" class="gallery-btn gallery-btn-outline" style="font-size:0.75rem;">在 Google Maps 開啟</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background:#040405; border-top:1px solid var(--gallery-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="gallery-logo fs-4">NOIR<span>.</span>GALLERY</a>
+                    <p class="text-muted small mt-2">提供高端當代藝術展覽、新媒體數位裝置策劃、以及藝術品VIP投資收藏評估服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">GALLERY OFFICE</h5>
+                    <p class="text-muted small">貴賓策展預約專線：<br><span class="text-white">02-2550-7777</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 STUDIO NOIR GALLERY. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('感謝您的來信！我們的策展團隊將在 2 個工作天內回覆您。');
+        });
+    </script>
+</body>
+</html>

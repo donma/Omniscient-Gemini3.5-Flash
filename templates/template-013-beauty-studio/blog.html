@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日常保養沙龍專欄 | BEAUTY STUDIO - 屏障修護知識庫</title>
+    <meta name="description" content="閱讀 BEAUTY STUDIO 的美容專欄。與您分享季節性敏感防護、無添加保養成分解析、以及如何做好日常防曬。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="beauty-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="beauty-logo">BEAUTY STUDIO</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 beauty-nav-menu">
+                <a href="index.html" class="beauty-nav-link">首頁</a>
+                <a href="about.html" class="beauty-nav-link">品牌故事</a>
+                <a href="services.html" class="beauty-nav-link">服務項目</a>
+                <a href="portfolio.html" class="beauty-nav-link">成果案例</a>
+                <a href="reviews.html" class="beauty-nav-link">顧客口碑</a>
+                <a href="faq.html" class="beauty-nav-link">預約須知</a>
+                <a href="booking.html" class="beauty-nav-link">線上預約</a>
+                <a href="process.html" class="beauty-nav-link">服務流程</a>
+                <a href="blog.html" class="beauty-nav-link active">美容專欄</a>
+                <a href="contact.html" class="beauty-nav-link">聯絡我們</a>
+            </nav>
+            <button class="hamburger-toggle" id="beauty-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="beauty-overlay" id="beauty-overlay"></div>
+    <div class="beauty-drawer" id="beauty-drawer">
+        <button class="drawer-close-btn btn btn-close" id="beauty-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="beauty-nav-link">首頁</a>
+        <a href="about.html" class="beauty-nav-link">品牌故事</a>
+        <a href="services.html" class="beauty-nav-link">服務項目</a>
+        <a href="portfolio.html" class="beauty-nav-link">成果案例</a>
+        <a href="reviews.html" class="beauty-nav-link">顧客口碑</a>
+        <a href="faq.html" class="beauty-nav-link">預約須知</a>
+        <a href="booking.html" class="beauty-nav-link">線上預約</a>
+        <a href="process.html" class="beauty-nav-link">服務流程</a>
+        <a href="blog.html" class="beauty-nav-link active">美容專欄</a>
+        <a href="contact.html" class="beauty-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-peach border-bottom" style="border-color: var(--border-gold) !important;">
+            <div class="container py-4">
+                <span class="text-uppercase tracking-wider small" style="color: var(--primary-rose); font-weight:600;">Skincare Blog</span>
+                <h1 class="text-dark mt-2">肌膚理療美學沙龍</h1>
+            </div>
+        </section>
+
+        <!-- Articles -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Post 1 -->
+                    <div class="col-md-6">
+                        <div class="treatment-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-2 border rounded-4 bg-light mb-4" style="border-color: var(--border-light) !important;">
+                                    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600" alt="Blog 1" class="img-fluid rounded-3">
+                                </div>
+                                <span class="text-rose small" style="color: var(--primary-rose);">2026-05-18 | 術後護理</span>
+                                <h3 class="text-dark h4 my-2">做好醫美術後保養，延長水光療程成效</h3>
+                                <p class="text-muted small">解析做完皮秒雷射或中胚層水光導入後，如何進行 72 小時黃金修護與神經醯胺修護鎖水，避開泛紅雷區。</p>
+                            </div>
+                            <a href="blog-detail.html" class="btn-outline-rose w-100 mt-4 text-center text-decoration-none">閱讀專題</a>
+                        </div>
+                    </div>
+
+                    <!-- Post 2 -->
+                    <div class="col-md-6">
+                        <div class="treatment-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-2 border rounded-4 bg-light mb-4" style="border-color: var(--border-light) !important;">
+                                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600" alt="Blog 2" class="img-fluid rounded-3">
+                                </div>
+                                <span class="text-rose small" style="color: var(--primary-rose);">2026-05-05 | 護膚指南</span>
+                                <h3 class="text-dark h4 my-2">拒絕換季泛紅：敏感肌的精簡防禦守則</h3>
+                                <p class="text-muted small">換季氣溫濕度驟變，您的肌膚防線正在拉警報？教您如何精簡保養品項，運用洋甘菊純露修復皮脂膜。</p>
+                            </div>
+                            <a href="blog-detail.html" class="btn-outline-rose w-100 mt-4 text-center text-decoration-none">閱讀專題</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-white border-top" style="border-color: var(--border-light) !important;">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="beauty-logo">BEAUTY STUDIO</div>
+                    <p class="text-muted small mt-2">溫柔奶茶色皮膚管理與美妝美業展示站。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="mb-3">店址與聯絡方式</h5>
+                    <p class="text-muted small mb-1">台北市大安區安和路一段 99 號</p>
+                    <p class="text-muted small">管家專線：02-1234-5678</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="mb-3">追蹤動態</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5 mb-2">
+                        <a href="#" class="text-dark opacity-75"><i class="bi bi-instagram"></i></a>
+                    </div>
+                    <p class="text-muted small">&copy; 2026 BEAUTY STUDIO. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

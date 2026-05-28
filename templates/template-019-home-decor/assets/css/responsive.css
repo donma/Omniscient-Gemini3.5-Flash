@@ -1,0 +1,25 @@
+/* Responsive rules for T019 Home Decor */
+
+@media (max-width: 991px) {
+    .editorial-title {
+        font-size: 3.2rem;
+    }
+    
+    .asymmetric-section {
+        padding: 70px 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .editorial-title {
+        font-size: 2.5rem;
+    }
+    
+    .btn-charcoal, .btn-outline-charcoal {
+        padding: 12px 25px;
+        font-size: 0.85rem;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+}

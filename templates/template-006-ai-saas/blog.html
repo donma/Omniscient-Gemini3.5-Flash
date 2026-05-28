@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 技術與 SaaS 自動化專欄 | AI SAAS - 前沿數位思維</title>
+    <meta name="description" content="閱讀 AI SAAS 專題文章。與您探討企業數位轉型、自動化工作代理的前沿趨勢、以及 AI 驅動的商業模式轉型。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="tech-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="tech-logo">AI SAAS</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 tech-nav-menu">
+                <a href="index.html" class="tech-nav-link">首頁</a>
+                <a href="about.html" class="tech-nav-link">關於願景</a>
+                <a href="services.html" class="tech-nav-link">解決方案</a>
+                <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+                <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+                <a href="faq.html" class="tech-nav-link">常見問題</a>
+                <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+                <a href="process.html" class="tech-nav-link">導入流程</a>
+                <a href="blog.html" class="tech-nav-link active">AI 專欄</a>
+                <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+            </nav>
+            <div class="d-flex align-items-center gap-2">
+                <a href="booking.html" class="btn-neon-pill d-none d-sm-inline-block">免費試用</a>
+                <button class="hamburger-btn" id="tech-burger-btn"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="tech-overlay" id="tech-overlay"></div>
+    <div class="tech-drawer" id="tech-drawer">
+        <button class="tech-drawer-close btn btn-close-white" id="tech-drawer-close" style="background:none; border:none; color:white; font-size:2rem; align-self:flex-end;">&times;</button>
+        <a href="index.html" class="tech-nav-link">首頁</a>
+        <a href="about.html" class="tech-nav-link">關於願景</a>
+        <a href="services.html" class="tech-nav-link">解決方案</a>
+        <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+        <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+        <a href="faq.html" class="tech-nav-link">常見問題</a>
+        <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+        <a href="process.html" class="tech-nav-link">導入流程</a>
+        <a href="blog.html" class="tech-nav-link active">AI 專欄</a>
+        <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-100 border-bottom border-secondary">
+            <div class="container">
+                <span class="hero-tagline">AI Salon Blog</span>
+                <h1 class="text-light mt-2">數位自動化思維沙龍</h1>
+            </div>
+        </section>
+
+        <!-- Blog Grid -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Post 1 -->
+                    <div class="col-md-6">
+                        <div class="bento-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-2 border border-secondary rounded-4 mb-4">
+                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt="Blog 1" class="img-fluid rounded-3">
+                                </div>
+                                <span class="text-info small">2026-05-20 | 生產力革新</span>
+                                <h3 class="text-light h4 my-2">如何利用 AI 工作流代理，讓團隊效率躍增 300%</h3>
+                                <p class="text-muted small">解析企業自動化趨勢下，AI 代理如何擺脫傳統 RPA 腳本的框架，實現具備邏輯思考的複雜任務鏈接。</p>
+                            </div>
+                            <a href="blog-detail.html" class="btn-outline-neon w-100 mt-4 text-center">閱讀專題</a>
+                        </div>
+                    </div>
+
+                    <!-- Post 2 -->
+                    <div class="col-md-6">
+                        <div class="bento-card d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <div class="p-2 border border-secondary rounded-4 mb-4">
+                                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600" alt="Blog 2" class="img-fluid rounded-3">
+                                </div>
+                                <span class="text-info small">2026-05-10 | 技術安全</span>
+                                <h3 class="text-light h4 my-2">大語言模型微調（Fine-Tuning）於金融領域的安全防護</h3>
+                                <p class="text-muted small">探討金融機構導入 AI 時，如何通過閉環沙盒、本地化向量庫以及隱私遮罩機制，化解商業機密洩漏危機。</p>
+                            </div>
+                            <a href="blog-detail.html" class="btn-outline-neon w-100 mt-4 text-center">閱讀專題</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-black border-top border-secondary">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="tech-logo">AI SAAS</div>
+                    <p class="text-muted small">智能化工作流程自動化平台。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-light mb-3">技術中心</h5>
+                    <p class="text-muted small">台北市信義區忠孝東路五段 101 號</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-light mb-3">資源連結</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5">
+                        <a href="#" class="text-light opacity-75"><i class="bi bg-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="text-center text-muted small">&copy; 2026 AI SAAS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

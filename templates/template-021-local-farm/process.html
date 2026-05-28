@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>配送故事 | 禾光農場 Golden Ray Farm</title>
+  <meta name="description" content="跟隨禾光農場的產地配送故事，了解蔬菜箱從泥土發酵、草生栽培、清晨帶露採收、8°C冷鏈預冷，到配送至您家餐桌的6大嚴格環節。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Storytelling Scroll layout styling */
+    .process-timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 50px auto 0;
+      padding: 20px 0;
+    }
+    
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--border-color);
+      transform: translateX(-50%);
+    }
+    
+    .process-node {
+      position: relative;
+      width: 100%;
+      margin-bottom: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .process-node:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    
+    .process-badge-circle {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      border: 4px solid var(--primary-color);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 16px;
+      z-index: 5;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .process-content-card {
+      width: 45%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    
+    .process-content-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .process-visual-placeholder {
+      width: 45%;
+      height: 250px;
+      background: linear-gradient(135deg, #e5ecd8 0%, #dbe5dd 100%);
+      border-radius: var(--border-radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 50px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .process-visual-placeholder span {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 15px;
+      color: var(--text-secondary);
+    }
+    
+    .process-content-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .process-content-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .process-details-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(27, 50, 30, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .process-details-modal.active {
+      display: flex;
+    }
+    
+    .modal-card {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 2px solid var(--primary-color);
+      max-width: 600px;
+      width: 90%;
+      padding: 40px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    
+    .modal-close:hover {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .process-timeline::before {
+        left: 30px;
+      }
+      .process-node {
+        flex-direction: column !important;
+        align-items: flex-start;
+        padding-left: 70px;
+        margin-bottom: 50px;
+      }
+      .process-badge-circle {
+        left: 30px;
+        top: 10px;
+      }
+      .process-content-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      .process-visual-placeholder {
+        width: 100%;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GOLDEN RAY</span>
+          <span class="logo-sub">禾光農場</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="portfolio.html">四季圖鑑</a></li>
+        <li><a href="process.html" class="active">配送故事</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">線上預約</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">FARM TO TABLE</span>
+      <h1 class="hero-title">從泥土到餐桌的<span>新鮮配送故事</span></h1>
+      <p class="hero-description">每一盒蔬菜箱都有它的生命履歷。我們堅持 6 道嚴苛環節，將大自然最真實的美味帶給您。</p>
+    </div>
+  </section>
+
+  <!-- Supply Chain Timeline -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <div class="page-intro">
+        <h2>點擊下方步驟<span>閱讀深度故事</span></h2>
+        <p>我們將傳統繁瑣的產銷環節精簡化，讓您吃到的每一口蔬菜，都帶著清晨田園的溫度。</p>
+      </div>
+
+      <div class="process-timeline">
+        
+        <!-- Step 1 -->
+        <div class="process-node">
+          <div class="process-badge-circle">1</div>
+          <div class="process-content-card" onclick="openStory(1)">
+            <h3><i class="fa-solid fa-seedling"></i> 土地養分發酵</h3>
+            <p>我們向市民收集無毒花木落葉，混入米糠與溫泉泥，靜置發酵 180 天。這使土壤充滿活性微生物，為種子提供最充足的有機營養基石...</p>
+            <span style="font-size: 12px; color: var(--primary-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-seedling" style="color: #8d6e63;"></i>
+            <span>SOIL PREPARATION</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="process-node">
+          <div class="process-badge-circle">2</div>
+          <div class="process-content-card" onclick="openStory(2)">
+            <h3><i class="fa-solid fa-bug"></i> 自然草生耕作</h3>
+            <p>堅持人工除草，拒絕噴灑任何化學除草劑與農藥。我們保留田間杂草以調節溫濕度，並人工釋放瓢蟲及寄生蜂進行天敵病蟲防治...</p>
+            <span style="font-size: 12px; color: var(--primary-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-bug" style="color: #388e3c;"></i>
+            <span>ECO-FRIENDLY FARMING</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="process-node">
+          <div class="process-badge-circle">3</div>
+          <div class="process-content-card" onclick="openStory(3)">
+            <h3><i class="fa-solid fa-clock"></i> 5:00 AM 帶露採收</h3>
+            <p>當清晨第一道晨光亮起、朝露尚未蒸發前，農夫便開始手工採摘。此時蔬菜體內的水分與微量元素最為飽滿，纖維脆嫩無比...</p>
+            <span style="font-size: 12px; color: var(--primary-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-clock" style="color: #fbc02d;"></i>
+            <span>DAWN HARVEST</span>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="process-node">
+          <div class="process-badge-circle">4</div>
+          <div class="process-content-card" onclick="openStory(4)">
+            <h3><i class="fa-solid fa-snowflake"></i> 8°C 冷鏈預冷裝箱</h3>
+            <p>採摘後的蔬菜在 10 分鐘內送入農場的預冷冷藏庫。進行人工去枯葉、分級、以低碳紙箱包裝，把鮮活的水分完全鎖定在纖維中...</p>
+            <span style="font-size: 12px; color: var(--primary-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-snowflake" style="color: #0288d1;"></i>
+            <span>COLD ROOM PROCESSING</span>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="process-node">
+          <div class="process-badge-circle">5</div>
+          <div class="process-content-card" onclick="openStory(5)">
+            <h3><i class="fa-solid fa-truck"></i> 自有車隊低溫配送</h3>
+            <p>我們拒絕常溫外包快遞，一律由禾光專屬冷鏈宅配車隊配送。從出庫到大樓管理室或您的手中，全程溫度嚴格控制在 8°C - 10°C 之間...</p>
+            <span style="font-size: 12px; color: var(--primary-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-truck" style="color: #7b1fa2;"></i>
+            <span>COLD CHAIN DELIVERY</span>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="process-node">
+          <div class="process-badge-circle">6</div>
+          <div class="process-content-card" onclick="openStory(6)">
+            <h3><i class="fa-solid fa-utensils"></i> 餐桌上的天然旬味</h3>
+            <p>送達您的廚房時，作物依然保持清晨被摘下的原貌與活力。不管是簡單涼拌、清炒，都充滿了大地的甘甜與陽光的能量...</p>
+            <span style="font-size: 12px; color: var(--primary-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-utensils" style="color: #d84315;"></i>
+            <span>FRESHNESS ENJOYED</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Details Modal -->
+  <div class="process-details-modal" id="story-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeStory()">&times;</button>
+      <div id="modal-content-area">
+        <!-- Dynamic content injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GOLDEN RAY</div>
+          <div class="logo-sub">禾光農場</div>
+          <p>以質樸大地色調與長卷軸土地故事為基礎，倡導「地產地消、自然農法」，為台北家庭提供最安心新鮮的有機生鮮配送與親子食農教育。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">四季圖鑑</a></li>
+            <li><a href="process.html">配送故事</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>農場資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區臥龍街 188 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2732-5566</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@goldenrayfarm.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Ray Farm. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">田園小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與蔬菜箱訂閱說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到禾光農場！我是您的線上田園小管家。今天想了解關於「旬味有機蔬菜箱定價」、「本季草莓番茄採摘」還是「週末親子手作DIY體驗時間」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const stories = {
+      1: {
+        title: "第一步：落葉循環與大地有機發酵",
+        desc: "健康的蔬菜源自活化的土壤。禾光農場每年回收大安區社區剪修下來的無毒樟木、荔枝木及花草落葉，運送回場進行碾碎。我們在堆肥中混入粗米糠、火山泥岩粉以及特製的有機良菌，在大雨防護棚下每兩週人工翻堆一次。經過 180 天的充分發酵，落葉完全轉化為散發森林土壤幽香的極佳有機堆肥。這不僅減少了城市垃圾，更將碳永久鎖定在土地中，回饋出最純粹的微量營養元素。"
+      },
+      2: {
+        title: "第二步：草生栽培與生物多樣性天敵防治",
+        desc: "我們拒絕使用除草劑與殺蟲劑。在禾光，田間野草是保水與維持益菌的功臣。我們只進行人工除草，並將除下的草鋪在田埂以防水分過快蒸發。在防病蟲方面，我們採取「生物天敵鏈」策略：在番茄與草莓溫室釋放捕植蟎防治紅蜘蛛，種植薄荷與萬壽菊以天然氣味驅逐蚜蟲。被蟲親吻過的蔬菜雖然帶有自然的小孔，但它的健康度與抗氧化多酚遠超基因改造的無孔工業菜。"
+      },
+      3: {
+        title: "第三步：清晨 5:00 露水未乾時的帶露採收",
+        desc: "大自然有它運行的時間表。每日清晨 5 點，當天剛濛濛亮、空氣最為清冷時，我們的農人已經戴著手套下田採收。此時植物的蒸散作用尚未開始，葉菜的水分與葡萄糖能量全部鎖在纖維中，吃起來口感最清脆甜嫩。如果等太陽升起後採摘，蔬菜會因為光合蒸騰作用而流失高達 20% 的水分，纖維也會變硬。因此，禾光的菜箱始終堅持只配送清晨第一道露水採收的生鮮。"
+      },
+      4: {
+        title: "第四步：10分鐘送抵 8°C 預冷室人工包裝",
+        desc: "採摘之後的新鮮度流失是極快的。所以我們在田埂旁配置了預冷站。蔬菜採摘後 10 分鐘內即送進 8°C 的強風預冷庫。通過快速預冷降低作物的呼吸速率，封存水分與甜度。隨後由農家阿姨在 12°C 的包裝室中進行手工分級，剪除發黃枯葉，並放入透氣的環保牛皮紙袋中包裝。我們不用塑料包裝袋，防止蔬菜在水氣積累下滋生菌斑腐爛。"
+      },
+      5: {
+        title: "第五步：自有冷鏈物流車隊 8°C - 10°C 配送",
+        desc: "一般的常溫快遞配送很容易在貨車車廂中達到 40°C 高溫，這會徹底摧毀有機蔬菜的葉綠素與脆度。因此，禾光農場購置了專屬冷藏配送車隊，車廂溫度維持在穩定的 8°C - 10°C。配送司機熟悉台北的大街小巷，每週三與週六定時直達您的社區大樓。不論是交給管理室冰箱暫存，還是親手交到您的手中，冷鏈從產地到廚房絕不斷鏈。"
+      },
+      6: {
+        title: "第六步：餐桌上的天然旬味",
+        desc: "當您打開禾光蔬菜箱時，您會發現葉菜挺拔、根莖飽滿，甚至還帶有一點大自然泥土的芬芳。這就是我們整個配送故事的終點。您可以用大火快速清炒，或直接切片做沙拉，不需要繁複的調味，入口即能品嚐到那股充滿泥土深厚底蘊的甘甜與清新。吃當季、吃在地，這是禾光獻給每一個台北家庭的大地心意。"
+      }
+    };
+
+    function openStory(stepId) {
+      const story = stories[stepId];
+      if (!story) return;
+
+      const contentArea = document.getElementById('modal-content-area');
+      contentArea.innerHTML = `
+        <h2 style="font-size: 24px; color: var(--primary-color); margin-bottom: 20px; font-family: var(--font-display); font-weight: 800;">${story.title}</h2>
+        <p style="font-size: 15px; color: var(--text-secondary); line-height: 1.8; text-align: justify; margin-bottom: 25px;">${story.desc}</p>
+        <div style="text-align: right;">
+          <button class="btn btn-primary" onclick="closeStory()">我了解了</button>
+        </div>
+      `;
+
+      document.getElementById('story-modal').classList.add('active');
+    }
+
+    function closeStory() {
+      document.getElementById('story-modal').classList.remove('active');
+    }
+
+    // Close modal on overlay click
+    document.getElementById('story-modal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('story-modal')) {
+        closeStory();
+      }
+    });
+  </script>
+</body>
+</html>

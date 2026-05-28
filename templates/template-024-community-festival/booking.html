@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>線上預約與招商 | 草地生活節 Grassland Life Festival</title>
+  <meta name="description" content="線上預約草地生活節熱門手作工作坊與親子生態導覽席位，或在線提交文創市集攤位招募申請。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .booking-container {
+      max-width: 800px;
+      margin: 40px auto 0;
+    }
+    
+    .tabs-nav {
+      display: flex;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 40px;
+    }
+    
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 15px 20px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+    
+    .tab-btn:hover {
+      color: var(--primary-color);
+    }
+    
+    .tab-btn.active {
+      color: var(--primary-color);
+    }
+    
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--primary-color);
+    }
+    
+    .form-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .form-tab-content {
+      display: none;
+    }
+    
+    .form-tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    
+    .form-control {
+      width: 100%;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition);
+      color: var(--text-primary);
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary-color);
+      background-color: #ffffff;
+    }
+    
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    
+    .checkbox-group input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    
+    /* Success Modal Styles */
+    .success-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(46, 37, 32, 0.6);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .success-modal {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: modalScale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    @keyframes modalScale {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: rgba(56, 142, 60, 0.1);
+      color: var(--secondary-color);
+      font-size: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    
+    .success-modal h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .success-modal p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .form-box {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Mobile Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GRASSLAND FESTIVAL</span>
+          <span class="logo-sub">草地生活節</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="service-detail.html">手作細節</a></li>
+        <li><a href="portfolio.html">市集圖鑑</a></li>
+        <li><a href="process.html">籌備幕後</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li><a href="booking.html" class="active">線上報名</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- subpage banner -->
+  <section class="subpage-banner" style="background: radial-gradient(circle at 10% 20%, rgba(56, 142, 60, 0.1) 0%, rgba(230, 74, 25, 0.05) 90%); padding: 80px 0; border-bottom: 1px solid var(--border-color); text-align: center;">
+    <div class="container">
+      <h1>線上預約，<span>與美好相約</span></h1>
+      <p>無論是預訂手作工作坊的名額，還是申請成為市集攤主，都可以在此輕鬆完成提交。</p>
+    </div>
+  </section>
+
+  <!-- Booking form section -->
+  <section class="section-padding">
+    <div class="container booking-container">
+      
+      <!-- Tab Navigation -->
+      <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('workshop')">🎪 手作與導覽預約</button>
+        <button class="tab-btn" onclick="switchTab('vendor')">💼 市集攤商招商申請</button>
+      </div>
+      
+      <!-- Form Box Container -->
+      <div class="form-box">
+        
+        <!-- Tab 1: Workshop Booking Form -->
+        <div class="form-tab-content active" id="workshop-tab">
+          <form id="workshop-form" onsubmit="handleWorkshopSubmit(event)">
+            <h2 style="font-size: 20px; margin-bottom: 25px; color: var(--text-primary); border-left: 4px solid var(--primary-color); padding-left: 10px;">手作體驗及親子導覽預約</h2>
+            
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="w-name">姓名</label>
+                <input type="text" id="w-name" class="form-control" placeholder="請輸入聯絡人姓名" required>
+              </div>
+              <div class="form-group">
+                <label for="w-phone">聯絡電話</label>
+                <input type="tel" id="w-phone" class="form-control" placeholder="例如: 0912345678" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="w-email">電子信箱</label>
+              <input type="email" id="w-email" class="form-control" placeholder="請輸入您的信箱地址" required>
+            </div>
+            
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="w-type">預約項目</label>
+                <select id="w-type" class="form-control" required>
+                  <option value="">-- 請選擇體驗項目 --</option>
+                  <option value="大屯山植物手作染工作坊">大屯山植物手作染工作坊 (材料費 NT$350)</option>
+                  <option value="傳統竹草編藤工藝坊">傳統竹草編藤工藝坊 (材料費 NT$250)</option>
+                  <option value="親子生態尋寶解說導覽">親子生態尋寶解說導覽 (材料費 NT$150)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="w-session">場次時間</label>
+                <select id="w-session" class="form-control" required>
+                  <option value="">-- 請選擇場次時間 --</option>
+                  <option value="6月19日 (五) 11:00">6月19日 (五) 11:00</option>
+                  <option value="6月19日 (五) 14:00">6月19日 (五) 14:00</option>
+                  <option value="6月20日 (六) 11:00">6月20日 (六) 11:00</option>
+                  <option value="6月20日 (六) 14:00">6月20日 (六) 14:00</option>
+                  <option value="6月20日 (六) 16:30">6月20日 (六) 16:30</option>
+                  <option value="6月21日 (日) 11:00">6月21日 (日) 11:00</option>
+                  <option value="6月21日 (日) 14:00">6月21日 (日) 14:00</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="w-people">預約人數</label>
+                <input type="number" id="w-people" class="form-control" min="1" max="5" value="1" required>
+              </div>
+              <div class="form-group" style="display: flex; align-items: flex-end; padding-bottom: 8px;">
+                <div class="checkbox-group">
+                  <input type="checkbox" id="w-agree" required>
+                  <label for="w-agree" style="margin-bottom: 0; cursor: pointer;">我已確認上述場次並同意大會規範</label>
+                </div>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">確認提交預約</button>
+          </form>
+        </div>
+        
+        <!-- Tab 2: Vendor Application Form -->
+        <div class="form-tab-content" id="vendor-tab">
+          <form id="vendor-form" onsubmit="handleVendorSubmit(event)">
+            <h2 style="font-size: 20px; margin-bottom: 25px; color: var(--text-primary); border-left: 4px solid var(--secondary-color); padding-left: 10px;">市集攤商招募申請</h2>
+            
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="v-brand">品牌名稱</label>
+                <input type="text" id="v-brand" class="form-control" placeholder="請輸入品牌或攤商名稱" required>
+              </div>
+              <div class="form-group">
+                <label for="v-owner">負責人姓名</label>
+                <input type="text" id="v-owner" class="form-control" placeholder="請輸入主要聯絡人" required>
+              </div>
+            </div>
+            
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="v-phone">聯絡電話</label>
+                <input type="tel" id="v-phone" class="form-control" placeholder="例如: 0912345678" required>
+              </div>
+              <div class="form-group">
+                <label for="v-email">電子信箱</label>
+                <input type="email" id="v-email" class="form-control" placeholder="請輸入電子信箱" required>
+              </div>
+            </div>
+            
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="v-cat">攤位類別</label>
+                <select id="v-cat" class="form-control" required>
+                  <option value="">-- 請選擇商品類別 --</option>
+                  <option value="原創手作工藝">原創手作工藝 (皮件、陶藝、織品等)</option>
+                  <option value="生態在地小農">生態在地小農 (果醬、茶葉、有機作物)</option>
+                  <option value="特色原味餐飲">特色原味餐飲 (熟食點心、烘焙小點)</option>
+                  <option value="植栽花藝微景">植栽花藝微景 (盆栽、苔球、綠植擺件)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="v-link">社群或官網連結</label>
+                <input type="url" id="v-link" class="form-control" placeholder="IG、FB粉專或品牌網站" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="v-desc">品牌理念與特色商品描述</label>
+              <textarea id="v-desc" class="form-control" rows="5" placeholder="請簡述您的品牌理念、使用原料及主要產品，並說明如何配合「零塑料無痕市集」規範..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="v-agree" required>
+                <label for="v-agree" style="margin-bottom: 0; cursor: pointer;">我已詳細閱讀並同意遵守大會「綠色無痕市集憲章」</label>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; background-color: var(--secondary-color); margin-top: 10px;">提交招募申請書</button>
+          </form>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Modal Overlay -->
+  <div class="success-modal-overlay" id="success-modal">
+    <div class="success-modal">
+      <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 id="modal-title">提交成功</h3>
+      <p id="modal-message">我們已經收到了您的資料，大會秘書處將會在兩個工作天內通過簡訊或 Email 發送確認明細。請注意查收！</p>
+      <button class="btn btn-primary" onclick="closeModal()">確認並關閉</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GRASSLAND FESTIVAL</div>
+          <div class="logo-sub">草地生活節</div>
+          <p>大安森林公園年度大型社區文創節慶。匯聚在地市集、民俗手作、草地音樂會，致力於傳承在地文化與社區融合。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">市集圖鑑</a></li>
+            <li><a href="process.html">籌備幕後</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員與招商</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大會資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安森林公園中央大草坪</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2735-8899</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@grasslandfestival.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Grassland Life Festival. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">節慶小助手</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與手作課程預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到草地生活節！我是您的線上節慶小助手。今天想了解關於「手作工作坊預約」、「市集攤商招募申請」、「音樂會時程表」還是「大會地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Tab switching logic
+    function switchTab(type) {
+      const wBtn = document.querySelectorAll('.tab-btn')[0];
+      const vBtn = document.querySelectorAll('.tab-btn')[1];
+      const wContent = document.getElementById('workshop-tab');
+      const vContent = document.getElementById('vendor-tab');
+      
+      if (type === 'workshop') {
+        wBtn.classList.add('active');
+        vBtn.classList.remove('active');
+        wContent.classList.add('active');
+        vContent.classList.remove('active');
+      } else {
+        wBtn.classList.remove('active');
+        vBtn.classList.add('active');
+        wContent.classList.remove('active');
+        vContent.classList.add('active');
+      }
+    }
+    
+    // Modal toggle helpers
+    const modal = document.getElementById('success-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modal-message');
+    
+    function showModal(title, message) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modal.style.display = 'flex';
+    }
+    
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+    
+    // Form submission handlers
+    function handleWorkshopSubmit(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('w-name').value;
+      const type = document.getElementById('w-type').value;
+      const session = document.getElementById('w-session').value;
+      const people = document.getElementById('w-people').value;
+      
+      showModal(
+        '預約登記完成', 
+        `親愛的 ${name} 您好！您已預約「${type}」共 ${people} 位，時間為 ${session}。我們已將預約明細與材料費支付簡訊發送至您的聯絡電話，請在 24 小時內完成付款以鎖定席位！`
+      );
+      
+      // Clear inputs
+      document.getElementById('workshop-form').reset();
+    }
+    
+    function handleVendorSubmit(e) {
+      e.preventDefault();
+      
+      const brand = document.getElementById('v-brand').value;
+      const cat = document.getElementById('v-cat').value;
+      
+      showModal(
+        '申請書已送出', 
+        `感謝品牌「${brand}」對草地生活節的關注！您的「${cat}」招商申請表已成功送交大會評選委員會。第一階段盲選評估預計在兩個工作日內完成，評選結果將透過郵件通知，請密切留意您的信箱。`
+      );
+      
+      // Clear inputs
+      document.getElementById('vendor-form').reset();
+    }
+  </script>
+</body>
+</html>

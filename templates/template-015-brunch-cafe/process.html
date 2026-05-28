@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小農溯源 | 晨光漫步早午餐 Linger Cafe & Brunch</title>
+  <meta name="description" content="探索晨光漫步從小農契作田野到您餐桌的食材溯源旅程。我們支持永續耕作與地產地消，為您把關每一份安心。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Process Roadmap Styles */
+    .roadmap-container {
+      position: relative;
+      margin-top: 50px;
+    }
+    .roadmap-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      position: relative;
+    }
+    .roadmap-list::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 40px;
+      width: 2px;
+      background-color: var(--border-color);
+    }
+    .roadmap-item {
+      display: flex;
+      gap: 30px;
+      position: relative;
+      align-items: flex-start;
+    }
+    .roadmap-node {
+      width: 80px;
+      height: 80px;
+      background-color: var(--bg-card);
+      border: 2px solid var(--primary-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--primary-color);
+      z-index: 1;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .roadmap-item:hover .roadmap-node {
+      background-color: var(--primary-color);
+      color: var(--bg-color);
+      transform: scale(1.05);
+    }
+    .roadmap-content-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      flex: 1;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .roadmap-item:hover .roadmap-content-card {
+      transform: translateX(10px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-color);
+    }
+    .roadmap-step-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--accent-color);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .roadmap-step-title {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .roadmap-step-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    /* Farmers Grid Section */
+    .farmers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .farmer-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .farmer-avatar-placeholder {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #faedcd 0%, #d4a373 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: var(--primary-color);
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+    }
+    .farmer-info h4 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .farmer-info .sub {
+      font-size: 12px;
+      color: var(--accent-color);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .farmer-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .farmers-grid {
+        grid-template-columns: 1fr;
+      }
+      .farmer-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links left-links" id="left-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">美味菜單</a></li>
+        <li><a href="portfolio.html">日光空間</a></li>
+      </ul>
+      <div class="logo">
+        <a href="index.html">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+        </a>
+      </div>
+      <ul class="nav-links right-links" id="right-links">
+        <li><a href="process.html">小農溯源</a></li>
+        <li><a href="reviews.html">饕客評價</a></li>
+        <li><a href="blog.html">晨光手札</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">TRACEABILITY</span>
+      <h1 class="hero-title">從產地到餐桌的幸福履歷</h1>
+      <p class="hero-description">每一口純淨美味的背後，都是小農在田野間流汗耕耘的真實故事。</p>
+    </div>
+  </section>
+
+  <!-- Process Timeline Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>食材流轉之旅 Process</h2>
+        <p>跟隨食材的腳步，看見每一道美味晨光是如何誕生的。</p>
+      </div>
+
+      <div class="roadmap-container">
+        <ul class="roadmap-list">
+          <!-- Step 1 -->
+          <li class="roadmap-item">
+            <div class="roadmap-node">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div class="roadmap-content-card">
+              <div class="roadmap-step-num">Step 01</div>
+              <h3 class="roadmap-step-title">小農契作與無毒栽培</h3>
+              <p class="roadmap-step-desc">我們親自拜訪全台友善農法產區，與理念相近的蔬果小農及雞蛋牧場簽訂直供契作。不使用化學肥料與除草劑，讓作物在自然的節奏中健康發育，鎖住最天然的土地甘美。</p>
+            </div>
+          </li>
+
+          <!-- Step 2 -->
+          <li class="roadmap-item">
+            <div class="roadmap-node">
+              <i class="fa-solid fa-truck-ramp-box"></i>
+            </div>
+            <div class="roadmap-content-card">
+              <div class="roadmap-step-num">Step 02</div>
+              <h3 class="roadmap-step-title">晨曦採收與低溫配送</h3>
+              <p class="roadmap-step-desc">每日清晨 5 點，小農在朝露中手工採收新鮮蔬果，並立即裝箱上車。經冷鏈物流低溫配送，於早上 7:30 前直達晨光漫步大安店後廚。省去層層中盤批發，保證新鮮度與營養成分不流失。</p>
+            </div>
+          </li>
+
+          <!-- Step 3 -->
+          <li class="roadmap-item">
+            <div class="roadmap-node">
+              <i class="fa-solid fa-fire-burner"></i>
+            </div>
+            <div class="roadmap-content-card">
+              <div class="roadmap-step-num">Step 03</div>
+              <h3 class="roadmap-step-title">低碳烘焙與匠心沖煮</h3>
+              <p class="roadmap-step-desc">後廚烘焙坊揉製天然酵母酸種麵包，在石板烤箱中烤出香脆外皮；主廚以最低限度的調味（海鹽、冷壓橄欖油）烹製小農時蔬，還原食材本味。吧台咖啡師則精確測量手沖水溫與沖煮參數，喚醒單品豆層次風味。</p>
+            </div>
+          </li>
+
+          <!-- Step 4 -->
+          <li class="roadmap-item">
+            <div class="roadmap-node">
+              <i class="fa-solid fa-face-smile"></i>
+            </div>
+            <div class="roadmap-content-card">
+              <div class="roadmap-step-num">Step 04</div>
+              <h3 class="roadmap-step-title">暖陽伴隨、幸福呈獻</h3>
+              <p class="roadmap-step-desc">當熱騰騰的拼盤與香氣四溢的手沖咖啡端上您面前的木桌，在綠意植物環繞的日光空間中，這趟「從小農田野到您舌尖」的永續美味旅程完美抵達。每一次用餐，都是對在地農業的溫暖支持。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Farmer Partners Section -->
+  <section class="section-padding" style="background-color: #faf7f0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="page-intro">
+        <h2>我們引以為傲的契作夥伴</h2>
+        <p>介紹默默在田間為我們的餐桌把關品質的溫暖職人們。</p>
+      </div>
+
+      <div class="farmers-grid">
+        <!-- Farmer 1 -->
+        <div class="farmer-card">
+          <div class="farmer-avatar-placeholder">
+            <i class="fa-solid fa-wheat-awn"></i>
+          </div>
+          <div class="farmer-info">
+            <h4>大武山樂活牧場</h4>
+            <span class="sub">安心無毒土雞蛋直供</span>
+            <p>位於屏東大武山腳下，採用人道放牧與高規格恆溫環控管理。母雞聆聽古典音樂成長，產出的土雞蛋蛋黃飽滿立體、口感濃郁無腥味，是店內法式滑蛋的美味基石。</p>
+          </div>
+        </div>
+
+        <!-- Farmer 2 -->
+        <div class="farmer-card">
+          <div class="farmer-avatar-placeholder">
+            <i class="fa-solid fa-carrot"></i>
+          </div>
+          <div class="farmer-info">
+            <h4>大安綠野水耕溫室</h4>
+            <span class="sub">無毒溫室水耕生菜</span>
+            <p>台北大安在地直供的水耕生菜基地。使用純淨過濾水與生物防治防蟲技術，生產出完全無農藥殘留的鮮甜生菜，每日清晨鮮採直送，是沙拉拼盤的清脆核心。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+          <p>嚴選小農契作食材與精品手沖咖啡，在台北大安區提供一處充滿日光與慢活節奏的早午餐棲所。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">美味菜單</a></li>
+            <li><a href="portfolio.html">日光空間</a></li>
+            <li><a href="process.html">小農溯源</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>美味專區</h3>
+          <ul>
+            <li><a href="reviews.html">饕客評價</a></li>
+            <li><a href="blog.html">晨光手札</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂位</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>聯絡資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區新生南路三段 108 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9988</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> hello@lingercafe.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Linger Cafe & Brunch. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Toggle & Window -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">晨光助理 Linger Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與訂位說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎光臨晨光漫步早午餐！我是您的晨光AI管家，今天想了解店內的「低消規定」、「營業時間」還是「推薦菜單」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

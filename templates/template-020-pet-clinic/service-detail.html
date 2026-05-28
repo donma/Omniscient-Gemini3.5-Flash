@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>貓咪行為特別專科門診 | 醫療項目 | 溫馨寵物醫院 Warm Pet Clinic</title>
+  <meta name="description" content="溫馨寵物醫院貓咪行為特別門診細節。獲得ISFM貓友善認證，配備獨立防逃脫貓診室與費洛蒙釋放器，提供低緊迫診療。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Service Detail layout */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 2.5fr 1.5fr;
+      gap: 50px;
+    }
+
+    .detail-content-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .detail-section {
+      margin-bottom: 40px;
+    }
+
+    .detail-section h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .syllabus-list {
+      list-style: none;
+    }
+
+    .syllabus-item {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      transition: var(--transition);
+    }
+
+    .syllabus-item:hover {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .syllabus-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .syllabus-badge {
+      background-color: var(--primary-color);
+      color: white;
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    /* Sidebar Quick Booking Card */
+    .sidebar-apply-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--primary-color);
+      border-radius: var(--border-radius);
+      padding: 35px 25px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 110px;
+    }
+
+    .sidebar-apply-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .sidebar-apply-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      background-color: #ffffff;
+    }
+
+    @media (max-width: 992px) {
+      .detail-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-apply-card {
+        position: relative;
+        top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <span>🚨 夜間急診綠色通道專線：(02) 2362-9988（每日 21:30 - 翌日 08:30）</span>
+      <a href="contact.html">查看交通指引 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</span>
+          <span class="logo-sub">溫馨寵物醫院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html" class="active">醫療項目</a></li>
+        <li><a href="portfolio.html">康復案例</a></li>
+        <li><a href="process.html">看診流程</a></li>
+        <li><a href="reviews.html">飼主好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">預約掛號</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">SPECIALTY DETAIL</span>
+      <h1 class="hero-title">貓咪行為特別專科門診</h1>
+      <p class="hero-description">專為極度敏感、容易緊迫或有異常行為（如亂尿、過度舔毛）的貓咪設計的無痛醫療計畫。</p>
+    </div>
+  </section>
+
+  <!-- Detail Content Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="detail-layout">
+        
+        <!-- Left: Details -->
+        <div>
+          <div class="detail-content-panel">
+            <div class="detail-section">
+              <h2>為什麼貓咪需要獨立門診？</h2>
+              <p style="margin-bottom: 15px;">貓咪是領域性極強且對周邊環境變化非常敏感的動物。當他們被迫離開熟悉的家、聞到狗狗的氣味或聽到吵雜聲時，體內皮質醇（壓力荷爾蒙）會急速飆升。這常導致看診時貓咪劇烈掙扎、哈氣甚至抓咬，也使得聽診與血液檢查結果失真。</p>
+              <p>溫馨寵物醫院獲得<strong>國際ISFM貓咪友善銀級認證</strong>。我們在實體校區中設有專為貓咪設計的無痛隔音走廊、防逃脫雙重鎖門診室，並在診療台上覆蓋吸附貓費洛蒙（Feliway）的溫暖軟墊，讓貓咪能在放鬆、尊嚴的氣氛下接受診療。</p>
+            </div>
+
+            <div class="detail-section">
+              <h2>核心診療要點</h2>
+              <ul class="syllabus-list">
+                <li class="syllabus-item">
+                  <div class="syllabus-title">
+                    <span>1. 獨立貓候診與看診專區</span>
+                    <span class="syllabus-badge">物理隔離</span>
+                  </div>
+                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">候診區與狗狗物理隔離，備有木製格柵遮擋。看診間採用溫和漫射光，無刺眼白光，並完全屏蔽狗吠雜音。</p>
+                </li>
+
+                <li class="syllabus-item">
+                  <div class="syllabus-title">
+                    <span>2. 無恐懼（Fear-Free）保定技巧</span>
+                    <span class="syllabus-badge">溫柔診療</span>
+                  </div>
+                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">獸醫師與助教皆接受過低緊迫保定訓練。絕不強行壓制，多採用大毛巾包覆、零食誘導或費洛蒙毛毯包裹方式完成聽診與打針。</p>
+                </li>
+
+                <li class="syllabus-item">
+                  <div class="syllabus-title">
+                    <span>3. 異常行為評估與環境豐富化諮詢</span>
+                    <span class="syllabus-badge">行為醫學</span>
+                  </div>
+                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">針對貓咪亂尿、打架、過度舔毛等壓力反應，提供詳細的行為醫學評估與多貓家庭環境調整建議。</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="detail-section" style="margin-bottom: 0;">
+              <h2>看診前飼主準備須知</h2>
+              <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.7;">- 建議提前3-5天將貓籠放置於家中客廳，放入貓咪熟悉的毛巾，讓貓籠成為安全的躲避所。<br>- 出發前可在貓籠內噴灑貓咪費洛蒙，並用薄毯將貓籠外部完全罩住遮光。<br>- 若貓咪屬於極度緊張類型，可於預約掛號時諮詢醫師，評估是否需在就診前 2 小時服用安全適量抗焦慮口服保健品。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Sidebar Form -->
+        <aside>
+          <div class="sidebar-apply-card">
+            <h3>預約貓科特別門診</h3>
+            <p>填寫以下掛號表單，我們將在 24 小時內指派貓科專科醫師助理與您確認就診時段。</p>
+            
+            <form onsubmit="event.preventDefault(); alert('預約成功！溫馨寵物醫院貓科小助理將於 24 小時內與您聯繫確認看診時段。'); this.reset();">
+              <div class="form-group">
+                <label class="form-label" for="booking-pet-name">貓咪名字 *</label>
+                <input type="text" id="booking-pet-name" class="form-control" placeholder="請輸入貓咪名字" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-owner-name">飼主姓名 *</label>
+                <input type="text" id="booking-owner-name" class="form-control" placeholder="請輸入飼主姓名" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-phone">聯絡電話 *</label>
+                <input type="tel" id="booking-phone" class="form-control" placeholder="0912-345-678" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-reason">就診原因</label>
+                <select id="booking-reason" class="form-control">
+                  <option value="routine">日常健康檢查與預防針</option>
+                  <option value="behavior">亂尿/過度舔毛行為諮詢</option>
+                  <option value="illness">疾病就醫</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-accent" style="width: 100%; color: white; margin-top: 10px;">送出預約掛號</button>
+            </form>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</div>
+          <div class="logo-sub">溫馨寵物醫院</div>
+          <p>以溫馨親切色彩與貓友善ISFM專業認證為基礎，提供大安區居民高成效、透明化的小動物與貓科全方位醫療照護服務。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">核心醫療</a></li>
+            <li><a href="portfolio.html">康復案例</a></li>
+            <li><a href="process.html">看診流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>飼主專區</h3>
+          <ul>
+            <li><a href="reviews.html">飼主好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約掛號</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>分校資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 120 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> care@warmvet.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Warm Vet Clinic. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">溫馨醫療小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與急診綠色通道指示</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到溫馨寵物醫院！我是您的線上健康小管家。今天想了解關於「預防針施打規定」、「洗牙與全套健檢費用」還是「夜間緊急送診流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沙龍講座與服務 | 時光書屋 Time Bookstore</title>
+  <meta name="description" content="瀏覽時光書屋提供的人文服務項目，包含時光閱讀沙龍、二樓專屬深夜讀書座、人文聚會空間場地租借，以及二手珍本估價服務。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Services Layout */
+    .services-grid-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+    
+    .service-item-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    
+    .service-item-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .service-icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-color);
+      font-size: 26px;
+      margin-bottom: 25px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .service-item-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--primary-color);
+    }
+    
+    .service-item-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    
+    .service-price-tag {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-color);
+      margin-bottom: 25px;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .services-grid-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Centered Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">TIME BOOKSTORE</span>
+          <span class="logo-sub">時光書屋</span>
+        </a>
+      </div>
+      <div class="nav-row-links">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於宗旨</a></li>
+          <li><a href="services.html" class="active">沙龍講座</a></li>
+          <li><a href="portfolio.html">店長選書</a></li>
+          <li><a href="process.html">選書旅程</a></li>
+          <li><a href="reviews.html">讀者好評</a></li>
+          <li><a href="faq.html">常見問題</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+          <li>
+            <a href="booking.html" class="btn btn-accent" style="color: white; padding: 6px 18px; font-size: 13px; display: inline-block;">線上預約</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">OUR SERVICES</span>
+      <h1 class="hero-title">激發思想的<span>知識沙龍與空間</span></h1>
+      <p class="hero-description">時光書屋不只陳列書籍，更為您提供安靜寫作的專注座、交流切磋的人文沙龍及古籍鑑定估價服務。</p>
+    </div>
+  </section>
+
+  <!-- Services Grid Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="services-grid-list">
+        
+        <!-- Service 1 -->
+        <div class="service-item-card">
+          <div>
+            <div class="service-icon-box"><i class="fa-solid fa-microphone-lines"></i></div>
+            <h3>時光人文閱讀沙龍</h3>
+            <p>每週五晚間於二樓舉辦，邀請作家、譯者、獨立學者親臨現場。圍繞文學、歷史與哲學著作，在檯燈與咖啡香中，引領大眾展開一場直擊心靈的對話與思辨。</p>
+          </div>
+          <div>
+            <div class="service-price-tag"><i class="fa-solid fa-ticket"></i> 單場門票：NT$ 250 / 人 (附精選單品手沖一杯)</div>
+            <div style="display: flex; gap: 15px;">
+              <a href="service-detail.html" class="btn btn-secondary" style="font-size: 12px; padding: 8px 18px;">了解詳情</a>
+              <a href="booking.html" class="btn btn-primary" style="font-size: 12px; padding: 8px 18px;">立即預約</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-item-card">
+          <div>
+            <div class="service-icon-box"><i class="fa-solid fa-chair"></i></div>
+            <h3>深夜寂靜讀書座租借</h3>
+            <p>書屋二樓特設靜音自修座。配備無眩光護眼檯燈、隔音防噪耳罩、三孔獨立插座與極速無線網路。為需要專心完成論文、備考或深度寫作的創作者提供安靜的自修時光。</p>
+          </div>
+          <div>
+            <div class="service-price-tag"><i class="fa-solid fa-clock"></i> 座位資費：NT$ 50 / 小時 (購書享折扣)</div>
+            <div style="display: flex; gap: 15px;">
+              <a href="service-detail.html" class="btn btn-secondary" style="font-size: 12px; padding: 8px 18px;">了解詳情</a>
+              <a href="booking.html" class="btn btn-primary" style="font-size: 12px; padding: 8px 18px;">立即預約</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-item-card">
+          <div>
+            <div class="service-icon-box"><i class="fa-solid fa-people-roof"></i></div>
+            <h3>人文沙龍空間場地租借</h3>
+            <p>可容納 15-30 人的精緻沙龍區。配備高畫質移動式投影設備、立體音響、無線麥克風與白板。適合讀書會、獨立刊物發表會、讀者線下見面會或私人學術研討。</p>
+          </div>
+          <div>
+            <div class="service-price-tag"><i class="fa-solid fa-tags"></i> 租借費用：NT$ 1,200 / 小時 (附手沖熱水壺)</div>
+            <div style="display: flex; gap: 15px;">
+              <a href="service-detail.html" class="btn btn-secondary" style="font-size: 12px; padding: 8px 18px;">了解詳情</a>
+              <a href="booking.html" class="btn btn-primary" style="font-size: 12px; padding: 8px 18px;">預約場地</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-item-card">
+          <div>
+            <div class="service-icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h3>二手珍本古舊書估價</h3>
+            <p>如果您家中有收藏的絕版人文古籍、舊善本或外文老刊物，想要轉讓給更懂它價值的讀者。我們提供專業的紙質評估、市面稀缺度鑑定與合理的估價回購服務。</p>
+          </div>
+          <div>
+            <div class="service-price-tag"><i class="fa-solid fa-hand-holding-dollar"></i> 估價諮詢：免費 (須提前線上預約時間帶書到店)</div>
+            <div style="display: flex; gap: 15px;">
+              <a href="service-detail.html" class="btn btn-secondary" style="font-size: 12px; padding: 8px 18px;">了解詳情</a>
+              <a href="booking.html" class="btn btn-primary" style="font-size: 12px; padding: 8px 18px;">預約估價</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">TIME BOOKSTORE</div>
+          <div class="logo-sub">時光書屋</div>
+          <p>座落於台北溫州街靜謐巷弄的人文角落，結合選書、獨立出版、學術沙龍與手沖咖啡的複合式閱讀空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">沙龍講座</a></li>
+            <li><a href="portfolio.html">店長選書</a></li>
+            <li><a href="process.html">選書旅程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">讀者好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>書屋資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區溫州街 48 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2365-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@timebookstore.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Time Bookstore. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">書房小助理</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與沙龍講座報名服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到時光書屋！我是您的線上書房小助理。今天想了解關於「近期沙龍講座報名」、「二樓讀書座預約」、「手沖咖啡菜單」還是「二手古舊書估價流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

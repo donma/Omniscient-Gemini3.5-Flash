@@ -1,0 +1,21 @@
+/* Fitness Coach Responsive CSS */
+
+@media (max-width: 991.98px) {
+    .fit-hero {
+        padding: 50px 0;
+        text-align: center;
+    }
+    .fit-hero-img-col {
+        margin-top: 3rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .fit-btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+}

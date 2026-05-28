@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聯絡我們 | 時光書屋 Time Bookstore</title>
+  <meta name="description" content="聯絡時光書屋。獲取溫州街老洋房地址、營業時間、捷運與公車交通指引，或向我們提交場地租借、二手書鑑定與獨立出版物合作等諮詢諮詢。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Contact styling */
+    .contact-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      margin-bottom: 60px;
+    }
+    
+    .contact-details-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .contact-info-item {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      align-items: flex-start;
+    }
+    
+    .contact-info-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-color);
+      font-size: 20px;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+    
+    .contact-info-text h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    
+    .contact-info-text p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    .contact-form-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .form-group-booking {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group-booking label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .form-control-booking {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+    
+    .form-control-booking:focus {
+      border-color: var(--primary-color);
+    }
+    
+    /* Interactive Map Block styling */
+    .map-canvas-container {
+      background: linear-gradient(135deg, #f5f0e6 0%, #e8e2d5 100%);
+      border: 3px solid #ffffff;
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--border-radius);
+      height: 400px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .map-marker-pin {
+      position: absolute;
+      text-align: center;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    .map-marker-pin i {
+      font-size: 48px;
+      color: var(--accent-color);
+      text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .map-info-popup {
+      position: absolute;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 15px 20px;
+      width: 260px;
+      box-shadow: var(--shadow-md);
+      bottom: 240px;
+      text-align: center;
+    }
+    
+    .map-info-popup h4 {
+      font-size: 15px;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+    
+    .map-info-popup p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    .map-metro-badge {
+      display: inline-block;
+      background-color: #00796b;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 992px) {
+      .contact-split-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Centered Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">TIME BOOKSTORE</span>
+          <span class="logo-sub">時光書屋</span>
+        </a>
+      </div>
+      <div class="nav-row-links">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於宗旨</a></li>
+          <li><a href="services.html">沙龍講座</a></li>
+          <li><a href="portfolio.html">店長選書</a></li>
+          <li><a href="process.html">選書旅程</a></li>
+          <li><a href="reviews.html">讀者好評</a></li>
+          <li><a href="faq.html">常見問題</a></li>
+          <li><a href="contact.html" class="active">聯絡我們</a></li>
+          <li>
+            <a href="booking.html" class="btn btn-accent" style="color: white; padding: 6px 18px; font-size: 13px; display: inline-block;">線上預約</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">GET IN TOUCH</span>
+      <h1 class="hero-title">與我們分享您的<span>閱讀與空間想法</span></h1>
+      <p class="hero-description">不論是獨立出版合作、場地租借、二手珍本估價回購、還是對選書的建議，我們隨時傾聽。</p>
+    </div>
+  </section>
+
+  <!-- Contact Form & Details Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="contact-split-grid">
+        
+        <!-- Details Column -->
+        <div class="contact-details-box">
+          <h2 style="font-size: 22px; margin-bottom: 35px; color: var(--primary-color);">書屋基本資訊</h2>
+          
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-info-text">
+              <h3>書屋地址</h3>
+              <p>台北市大安區溫州街 48 號</p>
+              <span class="map-metro-badge"><i class="fa-solid fa-train"></i> 捷運公館站 3 出口步行 6 分鐘</span>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="contact-info-text">
+              <h3>營業時間</h3>
+              <p>每日 11:00 - 21:00</p>
+              <p style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 4px;">⚠️ 每週二為休館讀書日，不對外開放</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-info-text">
+              <h3>客服與諮詢熱線</h3>
+              <p>02-2365-1122</p>
+              <p>場地租借與沙龍團購：0988-777-666</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item" style="margin-bottom: 0;">
+            <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-info-text">
+              <h3>電子郵件信箱</h3>
+              <p>contact@timebookstore.com</p>
+              <p>publish@timebookstore.com (刊物投稿)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="contact-form-box">
+          <h2 style="font-size: 22px; margin-bottom: 30px; text-align: center;">填寫您的<span>諮詢訊息</span></h2>
+          <form id="contact-form" onsubmit="handleContactSubmit(event)">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;" class="row-booking">
+              <div class="form-group-booking">
+                <label for="c-name">您的姓名</label>
+                <input type="text" id="c-name" class="form-control-booking" placeholder="請輸入姓名" required>
+              </div>
+              <div class="form-group-booking">
+                <label for="c-phone">您的電話</label>
+                <input type="tel" id="c-phone" class="form-control-booking" placeholder="例：0912345678" required>
+              </div>
+            </div>
+
+            <div class="form-group-booking">
+              <label for="c-email">您的信箱</label>
+              <input type="email" id="c-email" class="form-control-booking" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="form-group-booking">
+              <label for="c-subject">諮詢主旨</label>
+              <select id="c-subject" class="form-control-booking" style="appearance: none;" required>
+                <option value="獨立刊物上架與出版合作">獨立刊物上架與出版合作</option>
+                <option value="場地租借或沙龍合辦">空間包場租借或沙龍活動合辦</option>
+                <option value="古舊二手善本估價收購">古舊二手珍本估價與收購</option>
+                <option value="其他讀者反饋建議">其他讀者反饋建議</option>
+              </select>
+            </div>
+
+            <div class="form-group-booking" style="margin-bottom: 25px;">
+              <label for="c-msg">詳細說明內容</label>
+              <textarea id="c-msg" class="form-control-booking" rows="4" placeholder="請詳細輸入您的問題，書房小助理會誠實回信..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;" id="c-submit">送出諮詢訊息</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Map section -->
+      <div class="page-intro" style="margin-top: 80px; margin-bottom: 40px;">
+        <h2>交通地圖<span>與公館站指引</span></h2>
+        <p>書屋座落於台北溫州街歷史洋房巷弄，環境幽靜，捷運步行即可抵達。</p>
+      </div>
+
+      <div class="map-canvas-container">
+        <div class="map-info-popup">
+          <h4>🕰️ 時光書屋 Wenzhou St.</h4>
+          <p>台北市大安區溫州街 48 號</p>
+          <span class="map-metro-badge"><i class="fa-solid fa-train"></i> 捷運公館站 3 出口步行 6 分鐘</span>
+        </div>
+        <div class="map-marker-pin" style="bottom: 180px; left: calc(50% - 24px);" onclick="window.showToast('您點擊了時光書屋標記！近台大公館商圈。')">
+          <i class="fa-solid fa-location-pin"></i>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">TIME BOOKSTORE</div>
+          <div class="logo-sub">時光書屋</div>
+          <p>座落於台北溫州街靜謐巷弄的人文角落，結合選書、獨立出版、學術沙龍與手沖咖啡的複合式閱讀空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">沙龍講座</a></li>
+            <li><a href="portfolio.html">店長選書</a></li>
+            <li><a href="process.html">選書旅程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">讀者好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>書屋資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區溫州街 48 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2365-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@timebookstore.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Time Bookstore. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">書房小助理</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與沙龍講座報名服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到時光書屋！我是您的線上書房小助理。今天想了解關於「近期沙龍講座報名」、「二樓讀書座預約」、「手沖咖啡菜單偏好」還是「二手古舊書估價流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      
+      const submitBtn = document.getElementById('c-submit');
+      const originalText = submitBtn.textContent;
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = '發送中...';
+      
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        
+        // Show Toast
+        if (window.showToast) {
+          window.showToast('發送成功！您的諮詢已送達時光信箱。');
+        }
+        
+        // Reset Form
+        document.getElementById('contact-form').reset();
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

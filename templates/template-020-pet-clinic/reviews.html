@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飼主好評 | 溫馨寵物醫院 Warm Pet Clinic</title>
+  <meta name="description" content="閱讀飼主們對溫馨寵物醫院的真實醫療體驗好評，包含急診醫療、貓咪友善候診室與中肯透明收費的評價。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Reviews Grid layout */
+    .reviews-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .review-bubble {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .review-bubble:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+
+    .review-stars {
+      color: #ffc107; /* Bright Star Gold */
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .review-author-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+    }
+
+    .author-avatar-placeholder {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #198754 0%, #ffc107 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .author-name-group h4 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .author-course-tag {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .review-rating-summary {
+      background-color: var(--bg-darker);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .summary-score-block {
+      text-align: center;
+    }
+
+    .summary-score-val {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1;
+    }
+
+    .summary-stars {
+      color: #ffc107;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+
+    .summary-count {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .summary-bar-chart {
+      flex-grow: 1;
+      max-width: 450px;
+    }
+
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .chart-bar-bg {
+      flex-grow: 1;
+      height: 8px;
+      background-color: #dbe2ec;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      background-color: var(--secondary-color);
+      border-radius: 4px;
+    }
+
+    @media (max-width: 992px) {
+      .reviews-masonry {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .reviews-masonry {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <span>🚨 夜間急診綠色通道專線：(02) 2362-9988（每日 21:30 - 翌日 08:30）</span>
+      <a href="contact.html">查看交通指引 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</span>
+          <span class="logo-sub">溫馨寵物醫院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">醫療項目</a></li>
+        <li><a href="portfolio.html">康復案例</a></li>
+        <li><a href="process.html">看診流程</a></li>
+        <li><a href="reviews.html" class="active">飼主好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">預約掛號</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">CLIENT TESTIMONIALS</span>
+      <h1 class="hero-title">飼主們對溫馨的<span>真實評價</span></h1>
+      <p class="hero-description">毛孩不會說話，但他們的身體與快樂表情，還有家長們的感激留言，就是對溫馨醫療質量的最大認證。</p>
+    </div>
+  </section>
+
+  <!-- Summary and Masonry Reviews Grid -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <!-- Summary Block -->
+      <div class="review-rating-summary">
+        <div class="summary-score-block">
+          <span class="summary-score-val">4.9</span>
+          <div class="summary-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <span class="summary-count">基於 320+ 位大安區飼主的真實評價</span>
+        </div>
+        
+        <div class="summary-bar-chart">
+          <!-- 5 star -->
+          <div class="chart-row">
+            <span style="width: 45px;">5 星</span>
+            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 92%;"></div></div>
+            <span style="width: 35px; text-align: right;">92%</span>
+          </div>
+          <!-- 4 star -->
+          <div class="chart-row">
+            <span style="width: 45px;">4 星</span>
+            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 6%;"></div></div>
+            <span style="width: 35px; text-align: right;">6%</span>
+          </div>
+          <!-- 3 star -->
+          <div class="chart-row">
+            <span style="width: 45px;">3 星</span>
+            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 2%;"></div></div>
+            <span style="width: 35px; text-align: right;">2%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Masonry Grid -->
+      <div class="reviews-masonry">
+        <!-- Review 1 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「強烈推薦這裡的貓科門診！我的橘貓以前只要去別家醫院，在大廳聞到狗味就直接尿失禁。溫馨這邊的貓咪專用看診間真的做得很隔音，林醫師看診動作極度溫柔，貓咪全程非常安靜，完全沒有劇烈緊迫反應！」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">張</div>
+            <div class="author-name-group">
+              <h4>張曉琪 (Mimi的媽媽)</h4>
+              <span class="author-course-tag">貓科行為特別門診</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「上禮拜天晚上我的柯基突然急性食物中毒狂吐，在大半夜撥打夜間急診專線，值班醫師五分鐘內就做好了檢預備。醫生冷靜、護士細心，用最短時間洗胃並吊點滴，順利保住了樂樂的命，真的太感激了！」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">林</div>
+            <div class="author-name-group">
+              <h4>林浩宇 (樂樂的爸爸)</h4>
+              <span class="author-course-tag">24H 夜間急診服務</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p class="review-text">「之前帶家裡的黃金獵犬做全套老年健康檢查，收費方案一目了然，醫師還特別叮囑不需要的昂貴檢查就先不做，非常中肯老實。檢驗報告分析得很詳細，大推！」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">陳</div>
+            <div class="author-name-group">
+              <h4>陳世勳 (多多的爸爸)</h4>
+              <span class="author-course-tag">全方位健康篩檢</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「帶毛孩來結紮，醫生微創縫合技術真的厲害，傷口小到幾乎看不到，術後照料包和頭套一應俱全。第二天多多就精神很好，沒有傳統手術後的痛苦表情。」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">李</div>
+            <div class="author-name-group">
+              <h4>李雨婷 (多多媽媽)</h4>
+              <span class="author-course-tag">微創結紮手術</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「環境真的非常乾淨、沒有傳統動物醫院的消毒水和排泄物臭味。大廳明亮，還有很多寵物衛教讀物可以看，工作人員對毛孩和飼主都超級有同理心，五星好評！」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">王</div>
+            <div class="author-name-group">
+              <h4>王宗德 (貓咪飼主)</h4>
+              <span class="author-course-tag">預防醫學保健</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</div>
+          <div class="logo-sub">溫馨寵物醫院</div>
+          <p>以溫馨親切色彩與貓友善ISFM專業認證為基礎，提供大安區居民高成效、透明化的小動物與貓科全方位醫療照護服務。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">核心醫療</a></li>
+            <li><a href="portfolio.html">康復案例</a></li>
+            <li><a href="process.html">看診流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>飼主專區</h3>
+          <ul>
+            <li><a href="reviews.html">飼主好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約掛號</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>分校資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 120 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> care@warmvet.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Warm Vet Clinic. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">溫馨醫療小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與急診綠色通道指示</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到溫馨寵物醫院！我是您的線上健康小管家。今天想了解關於「預防針施打規定」、「洗牙與全套健檢費用」還是「夜間緊急送診流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

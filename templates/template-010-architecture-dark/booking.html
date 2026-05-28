@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空間委託提案線上登記 | STUDIO NOIR</title>
+    <meta name="description" content="線上登記您的土地自建別墅規劃、豪宅空間規劃委託需求，STUDIO NOIR 資深建築師一對一尊榮服務。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="arch-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="arch-logo">STUDIO<span>.</span>NOIR</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="arch-nav-link">首頁</a>
+                <a href="about.html" class="arch-nav-link">工坊理念</a>
+                <a href="services.html" class="arch-nav-link">建案目錄</a>
+                <a href="portfolio.html" class="arch-nav-link">完工相簿</a>
+                <a href="reviews.html" class="arch-nav-link">業主反饋</a>
+                <a href="faq.html" class="arch-nav-link">常見問題</a>
+                <a href="booking.html" class="arch-nav-link active">預約設計</a>
+                <a href="process.html" class="arch-nav-link">委託流程</a>
+                <a href="blog.html" class="arch-nav-link">前衛專欄</a>
+                <a href="contact.html" class="arch-nav-link">聯絡工坊</a>
+            </nav>
+
+            <button class="arch-hamburger d-lg-none" id="arch-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="arch-overlay" id="arch-overlay"></div>
+    <div class="arch-drawer" id="arch-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="arch-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="arch-nav-link">首頁</a>
+        <a href="about.html" class="arch-nav-link">工坊理念</a>
+        <a href="services.html" class="arch-nav-link">建案目錄</a>
+        <a href="portfolio.html" class="arch-nav-link">完工相簿</a>
+        <a href="reviews.html" class="arch-nav-link">業主反饋</a>
+        <a href="faq.html" class="arch-nav-link">常見問題</a>
+        <a href="booking.html" class="arch-nav-link active">預約設計</a>
+        <a href="process.html" class="arch-nav-link">委託流程</a>
+        <a href="blog.html" class="arch-nav-link">前衛專欄</a>
+        <a href="contact.html" class="arch-nav-link">聯絡工坊</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container" style="max-width: 800px;">
+            <nav class="arch-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>預約設計</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--arch-primary);">// Project Briefing</span>
+                <h1 class="font-display text-white mt-2 mb-3">開啟您的空間委託</h1>
+                <p class="text-muted">請填寫下表提交您的基地或空間規劃初步需求。我們將在評估後為您安排專案提案諮詢。</p>
+            </div>
+
+            <!-- Booking Status feedback -->
+            <div id="arch-booking-feedback"></div>
+
+            <div class="p-5 border border-secondary" style="background: var(--arch-panel); border-radius: 4px;">
+                <form id="arch-booking-form">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label for="booking-name" class="form-label font-display small text-white">貴賓姓名 Name *</label>
+                            <input type="text" class="form-control arch-input" id="booking-name" placeholder="例如：施先生" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="booking-phone" class="form-label font-display small text-white">聯絡電話 Phone *</label>
+                            <input type="tel" class="form-control arch-input" id="booking-phone" placeholder="例如：0912-345-678" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="booking-project-type" class="form-label font-display small text-white">委託類別 Category *</label>
+                            <select class="form-select arch-input" id="booking-project-type" required>
+                                <option value="villa" style="color:#fff;" selected>私人別墅清水模規劃設計自建</option>
+                                <option value="penthouse" style="color:#fff;">住宅空間精裝極簡整體規劃</option>
+                                <option value="gallery" style="color:#fff;">藝術空間與公共商用建築</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="booking-scale" class="form-label font-display small text-white">預估基地/設計規模 Size *</label>
+                            <select class="form-select arch-input" id="booking-scale" required>
+                                <option value="small" style="color:#fff;">30 坪（含）以下</option>
+                                <option value="medium" style="color:#fff;" selected>30 - 80 坪</option>
+                                <option value="large" style="color:#fff;">80 - 150 坪</option>
+                                <option value="huge" style="color:#fff;">150 坪（含）以上大型開發</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="booking-notes" class="form-label font-display small text-white">空間細節與特別期許 Notes</label>
+                            <textarea class="form-control arch-input" id="booking-notes" rows="4" placeholder="請填寫您對基地的座落地區、現況概述、預算限制、或對光影與隔間的具體要求。"></textarea>
+                        </div>
+                        <div class="col-12 text-center mt-5">
+                            <button type="submit" class="arch-btn arch-btn-primary w-100">確認送出空間委託需求</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #040405; border-top: 1px solid var(--arch-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="arch-logo fs-4">STUDIO<span>.</span>NOIR</a>
+                    <p class="text-muted small mt-2">提供高端清水模自建、豪華住宅規劃與極簡主義室內空間設計之全案委託服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">STUDIO INQUIRIES</h5>
+                    <p class="text-muted small">專案洽談登記專線：<br><span class="text-white">02-2550-9999</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 STUDIO NOIR. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

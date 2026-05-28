@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>緊急安全應變聯絡中心 | CYBER SHIELD</title>
+    <meta name="description" content="24/7 緊急資安事件應變中心 (Incident Response)。若遭遇勒索軟體、DDoS 攻擊或資料外洩嘗試，請立即聯繫。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="cyber-navbar navbar navbar-expand-lg py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="cyber-logo">CYBER_SHIELD</a>
+            
+            <nav class="d-none d-lg-flex gap-1">
+                <a href="index.html" class="cyber-nav-link">主控台</a>
+                <a href="about.html" class="cyber-nav-link">防禦中心</a>
+                <a href="services.html" class="cyber-nav-link">安全服務</a>
+                <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+                <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+                <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+                <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+                <a href="process.html" class="cyber-nav-link">導入流程</a>
+                <a href="blog.html" class="cyber-nav-link">威脅情報</a>
+                <a href="contact.html" class="cyber-nav-link active">緊急聯絡</a>
+            </nav>
+
+            <button class="hamburger-toggle" id="cyber-burger-btn"><i class="bi bi-cpu"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="cyber-overlay" id="cyber-overlay"></div>
+    <div class="cyber-drawer" id="cyber-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="cyber-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="cyber-nav-link">主控台</a>
+        <a href="about.html" class="cyber-nav-link">防禦中心</a>
+        <a href="services.html" class="cyber-nav-link">安全服務</a>
+        <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+        <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+        <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+        <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+        <a href="process.html" class="cyber-nav-link">導入流程</a>
+        <a href="blog.html" class="cyber-nav-link">威脅情報</a>
+        <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+    </div>
+
+    <!-- Main -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="cyber-breadcrumb">
+                <a href="index.html">控制台</a> &gt; <span>緊急事件應變 (Incident Response)</span>
+            </nav>
+
+            <div class="row g-5">
+                <!-- Left Details -->
+                <div class="col-lg-6">
+                    <div class="cyber-panel" style="border-color: var(--cyber-danger) !important;">
+                        <span class="status-indicator"><span class="status-dot danger blink"></span>IR_ROOM_ONLINE</span>
+                        <h2 class="text-white mt-3" style="font-family: var(--font-mono); color: var(--cyber-danger);">24/7 緊急資安事件通報熱線</h2>
+                        <p class="text-muted mt-3">
+                            若您的企業當前面臨<strong>進行中的網路攻擊、伺服器異常大量連線、疑似遭到加密勒索軟體綁架</strong>，請立即撥打緊急救援電話：
+                        </p>
+                        <div class="fs-3 fw-bold my-4 text-white font-mono" style="text-shadow: 0 0 10px rgba(255, 0, 85, 0.4);">
+                            <i class="bi bi-telephone-fill text-danger me-2"></i> 0800-999-666
+                        </div>
+                        <p class="text-muted small">
+                            * 此熱線僅限企業級緊急資安事件回應 (IR)。一般業務諮詢或產品購買，請使用右手邊表單或寄信至：<br>
+                            <span class="text-info font-mono">support@cyber-shield.tw</span>
+                        </p>
+                    </div>
+
+                    <div class="cyber-panel mt-4">
+                        <h3 class="text-white font-mono h5 mb-3">// 研發總部地址</h3>
+                        <p class="text-muted mb-1">台北市內湖區瑞光路 222 號 8 樓 (內湖科技園區)</p>
+                        <p class="text-muted">代表號電話：02-2777-1234</p>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <div class="col-lg-6">
+                    <div class="cyber-panel">
+                        <h3 class="text-white mb-3" style="font-family: var(--font-mono);">通報資安威脅事件</h3>
+                        <p class="text-muted small mb-4">在此填寫當前遭遇的異常狀態，SOC 緊急處理小組將立即啟動圍堵方案。</p>
+
+                        <div id="cyber-ir-feedback"></div>
+
+                        <form id="cyber-ir-form" class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small">通報窗口姓名</label>
+                                <input type="text" id="ir-contact" class="cyber-input form-control" required placeholder="例如：林經理">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small">通報窗口電話</label>
+                                <input type="tel" class="cyber-input form-control" required placeholder="09xx-xxx-xxx">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-muted small">受威脅系統主網域 / IP 位址</label>
+                                <input type="text" class="cyber-input form-control" required placeholder="例如：192.168.1.1 或 app.mycompany.com">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-muted small">事件緊急嚴重程度</label>
+                                <select id="ir-level" class="cyber-input form-select" required>
+                                    <option value="CRITICAL">CRITICAL (進行中的全網加密勒索/核心資料外洩)</option>
+                                    <option value="HIGH">HIGH (部分伺服器當機/疑似遭到滲透)</option>
+                                    <option value="MEDIUM">MEDIUM (收到威脅勒索信件/網域遭阻斷解析)</option>
+                                    <option value="LOW">LOW (日常安全性漏洞追蹤)</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-muted small">異常狀態描述 (如錯誤畫面或勒索宣告信內容)</label>
+                                <textarea class="cyber-input form-control" rows="4" placeholder="請詳細描述異常狀況..." required></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="cyber-btn cyber-btn-purple w-100 py-3" style="border-color: var(--cyber-danger); color: var(--cyber-danger);">啟動緊急圍堵應變</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #02040a; border-top: 2px solid var(--cyber-primary);">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="cyber-logo fs-4">CYBER_SHIELD</a>
+                    <p class="text-muted mt-2 small">我們深知安全是一切價值的基石。守護企業資產、防禦境外威脅，是我們不變的使命。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white" style="font-family: var(--font-mono);">SECURITY REPORT</h5>
+                    <p class="text-muted small">緊急漏洞阻堵 (Incident) 24/7 熱線：<br><span style="color: var(--cyber-danger);">0800-999-666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 CYBER SHIELD. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁 | 草地生活節 Grassland Life Festival</title>
+  <meta name="description" content="歡迎光臨草地生活節！在大安森林公園中央草坪，體驗特色文創市集、民俗手作工作坊、以及星光草地音樂會，共享夏日溫暖社區時光。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Index layouts */
+    .countdown-timer-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 40px 0;
+    }
+    
+    .countdown-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      width: 100px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .countdown-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1.2;
+    }
+    
+    .countdown-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    
+    .grid-stalls-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .stall-preview-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    
+    .stall-preview-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .stall-img-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 48px;
+    }
+    
+    .stall-img-placeholder span {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 10px;
+      color: var(--text-secondary);
+    }
+    
+    .stall-info {
+      padding: 25px;
+    }
+    
+    .stall-info h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    
+    .stall-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    .timetable-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 35px;
+    }
+    
+    .timetable-item {
+      display: grid;
+      grid-template-columns: 150px 1fr 180px;
+      align-items: center;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 25px 30px;
+      transition: var(--transition);
+      gap: 20px;
+    }
+    
+    .timetable-item:hover {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .timetable-time {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--secondary-color);
+      border-right: 1.5px solid var(--border-color);
+      padding-right: 20px;
+    }
+    
+    .timetable-info h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    
+    .timetable-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 992px) {
+      .grid-stalls-preview {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .timetable-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .timetable-time {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1.5px solid var(--border-color);
+        padding-bottom: 15px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .grid-stalls-preview {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Mobile Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GRASSLAND FESTIVAL</span>
+          <span class="logo-sub">草地生活節</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="active">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="service-detail.html">手作細節</a></li>
+        <li><a href="portfolio.html">市集圖鑑</a></li>
+        <li><a href="process.html">籌備幕後</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: var(--text-primary); padding: 8px 20px; font-size: 13px; display: inline-block;">立即報名</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-subtitle">🎪 ANNUAL COMMUNITY FESTIVAL</span>
+        <h1 class="hero-title">在繁茂綠意中，<span>共享熱鬧的地方慶典</span></h1>
+        <p class="hero-description">第四屆草地生活節即將在大安森林公園中央草坪拉開帷幕。匯聚 50 家在地原創文創攤位、大屯山植物手作染工作坊及精彩的星光草地音樂會，帶您尋回社區的溫暖生命力。</p>
+        
+        <!-- Countdown Timer -->
+        <div class="countdown-timer-wrap">
+          <div class="countdown-box">
+            <div class="countdown-num" id="days">22</div>
+            <div class="countdown-label">DAYS</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-num" id="hours">14</div>
+            <div class="countdown-label">HRS</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-num" id="minutes">45</div>
+            <div class="countdown-label">MINS</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+          <a href="booking.html" class="btn btn-primary">預約手作工作坊</a>
+          <a href="services.html" class="btn btn-secondary">查看完整體驗項目</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stalls Preview Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>精選市集<span>特色攤位搶先看</span></h2>
+        <p>我們從 100 多家申請者中嚴格篩選出 50 家文創工藝、小農與原民手作攤位。</p>
+      </div>
+
+      <div class="grid-stalls-preview">
+        <!-- Stall 1 -->
+        <div class="stall-preview-card">
+          <div class="stall-img-placeholder">
+            <i class="fa-solid fa-palette" style="color: var(--primary-color);"></i>
+            <span>HANDMADE CRAFTS</span>
+          </div>
+          <div class="stall-info">
+            <h3>大屯山植物手作染</h3>
+            <p>採用陽明山野生大青與梔子花作為天然染料，現場展示手染色布與傳統建染工法工藝品。</p>
+          </div>
+        </div>
+
+        <!-- Stall 2 -->
+        <div class="stall-preview-card">
+          <div class="stall-img-placeholder">
+            <i class="fa-solid fa-wheat-awn" style="color: var(--accent-color);"></i>
+            <span>LOCAL FARMERS</span>
+          </div>
+          <div class="stall-info">
+            <h3>貓空茶山小農特產</h3>
+            <p>由木柵在地茶農帶來的正宗鐵觀音冷泡茶、手作茶粿以及茶香牛軋糖，感受土地的芬芳。</p>
+          </div>
+        </div>
+
+        <!-- Stall 3 -->
+        <div class="stall-preview-card">
+          <div class="stall-img-placeholder">
+            <i class="fa-solid fa-cookie-bite" style="color: var(--secondary-color);"></i>
+            <span>LOCAL DELICACIES</span>
+          </div>
+          <div class="stall-info">
+            <h3>原民風味柴燒小米麻糬</h3>
+            <p>花蓮部落青年帶來的傳統石杵搗小米麻糬，現場炭火慢烤，淋上在地百花蜜，口感彈牙。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Music Festival Lineup Section -->
+  <section class="section-padding" style="background-color: var(--bg-darker); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="page-intro">
+        <h2>星光草地<span>音樂會時程表</span></h2>
+        <p>沐浴在夏夜晚風與草地香氣中，聆聽在地獨立樂團與民俗樂人的溫暖吟唱。</p>
+      </div>
+
+      <div class="timetable-list">
+        <!-- Time 1 -->
+        <div class="timetable-item">
+          <div class="timetable-time">
+            <div>DAY 1 (五)</div>
+            <div style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">17:30 - 18:30</div>
+          </div>
+          <div class="timetable-info">
+            <h3>【開幕序曲】山海悠揚：原住民民謠吉他彈唱</h3>
+            <p><i class="fa-solid fa-user-astronaut" style="color: var(--primary-color); margin-right: 5px;"></i> 表演嘉賓：巴奈與阿林吉他組合 | 地點：中央大草坪主舞台</p>
+            <p style="margin-top: 8px; font-size: 13px; color: var(--text-secondary);">以最純粹的雙吉他與清澈嗓音，唱出台東都蘭海岸與山林的故事，拉開節慶帷幕。</p>
+          </div>
+          <div style="text-align: right;">
+            <span class="btn btn-accent" style="font-size: 12px; padding: 6px 15px;">免費入場</span>
+          </div>
+        </div>
+
+        <!-- Time 2 -->
+        <div class="timetable-item">
+          <div class="timetable-time">
+            <div>DAY 2 (六)</div>
+            <div style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">18:00 - 19:30</div>
+          </div>
+          <div class="timetable-info">
+            <h3>【草地微風】都會輕爵士與在地童謠重編</h3>
+            <p><i class="fa-solid fa-guitar" style="color: var(--primary-color); margin-right: 5px;"></i> 表演嘉賓：微風樂團 (Breeze Trio) | 地點：中央大草坪主舞台</p>
+            <p style="margin-top: 8px; font-size: 13px; color: var(--text-secondary);">將經典的台灣童謠融入輕爵士與Bossa Nova風格，帶給市民最輕鬆浪漫的週末黃昏。</p>
+          </div>
+          <div style="text-align: right;">
+            <span class="btn btn-accent" style="font-size: 12px; padding: 6px 15px;">免費入場</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA section -->
+  <section class="section-padding">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center;" class="hero-split">
+        <div>
+          <span class="hero-subtitle">WORKSHOP ENROLLMENT</span>
+          <h2 style="font-size: 32px; margin-bottom: 20px;">親手製作一份屬於這個夏天的民俗記憶</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 24px;">我們相信，節慶的樂趣不僅在於觀看，更在於親身動手參與。本屆草地生活節特設了三個手作工藝區。由地方耆老與年輕工藝家親自指導，帶您用最天然的棉線、苧麻與竹藤，織就出一份獨一無二的節日禮物。每班席位有限，材料包需提前準備，歡迎線上提交預約。</p>
+          <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="booking.html" class="btn btn-primary">預約手作席位</a>
+            <a href="services.html" class="btn btn-secondary">瀏覽手作課程列表</a>
+          </div>
+        </div>
+        <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); height: 350px; border-radius: var(--border-radius); border: 3px solid #ffffff; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-family: var(--font-display); font-size: 32px; position: relative;">
+          <i class="fa-solid fa-palette" style="font-size: 70px; margin-bottom: 15px;"></i>
+          <span>FOLK HANDICRAFTS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GRASSLAND FESTIVAL</div>
+          <div class="logo-sub">草地生活節</div>
+          <p>大安森林公園年度大型社區文創節慶。匯聚在地市集、民俗手作、草地音樂會，致力於傳承在地文化與社區融合。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">市集圖鑑</a></li>
+            <li><a href="process.html">籌備幕後</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員與招商</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大會資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安森林公園中央大草坪</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2735-8899</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@grasslandfestival.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Grassland Life Festival. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">節慶小助手</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與手作課程預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到草地生活節！我是您的線上節慶小助手。今天想了解關於「手作工作坊預約」、「市集攤商招募申請」、「音樂會時程表」還是「大會地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Live countdown timer logic
+    let targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 22); // Target 22 days from now
+    
+    function updateCountdown() {
+      let now = new Date();
+      let diff = targetDate - now;
+      
+      let d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      let h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      let m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    }
+    
+    setInterval(updateCountdown, 60000);
+    updateCountdown();
+  </script>
+</body>
+</html>

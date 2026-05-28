@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手札詳情 | 晨光漫步早午餐 Linger Cafe & Brunch</title>
+  <meta name="description" content="閱讀晨光漫步的精選分享文章，與我們一同深入探索精品咖啡、手藝烘焙與慢活生活哲理。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Blog detail custom styles */
+    .blog-detail-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+    .article-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 50px;
+      box-shadow: var(--shadow-sm);
+    }
+    .article-header {
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 24px;
+      margin-bottom: 30px;
+    }
+    .article-title {
+      font-size: 36px;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .article-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .article-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .article-visual-placeholder {
+      height: 350px;
+      background: linear-gradient(135deg, #faedcd 0%, #d4a373 100%);
+      border-radius: 8px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+    }
+    .article-visual-placeholder i {
+      font-size: 100px;
+      color: var(--primary-color);
+      opacity: 0.8;
+    }
+    .article-body p {
+      font-size: 16px;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      line-height: 1.8;
+      text-align: justify;
+    }
+    .article-body h3 {
+      font-size: 24px;
+      margin: 36px 0 16px 0;
+      color: var(--primary-color);
+    }
+    .article-quote {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-style: italic;
+      color: var(--primary-color);
+      border-left: 3px solid var(--accent-color);
+      padding-left: 24px;
+      margin: 36px 0;
+      line-height: 1.6;
+    }
+    
+    /* Sidebar Widgets */
+    .sidebar-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .widget-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+    .recommend-posts-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .recommend-post-item a {
+      display: block;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .recommend-post-item a:hover {
+      color: var(--accent-color);
+    }
+    .recommend-post-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .blog-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .article-card {
+        padding: 30px 20px;
+      }
+      .article-title {
+        font-size: 28px;
+      }
+      .article-visual-placeholder {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links left-links" id="left-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">美味菜單</a></li>
+        <li><a href="portfolio.html">日光空間</a></li>
+      </ul>
+      <div class="logo">
+        <a href="index.html">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+        </a>
+      </div>
+      <ul class="nav-links right-links" id="right-links">
+        <li><a href="process.html">小農溯源</a></li>
+        <li><a href="reviews.html">饕客評價</a></li>
+        <li><a href="blog.html">晨光手札</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">JOURNAL READING</span>
+      <h1 class="hero-title" id="page-banner-title">閱讀晨光手札</h1>
+      <p class="hero-description">慢下來，泡一杯咖啡，享受安靜的閱讀時刻。</p>
+    </div>
+  </section>
+
+  <!-- Blog Detail Content -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="blog-detail-layout">
+        <!-- Main Article Side -->
+        <article class="article-card">
+          <div class="article-header">
+            <h2 class="article-title" id="post-title">載入中...</h2>
+            <div class="article-meta">
+              <span id="post-date"><i class="fa-solid fa-calendar"></i> -</span>
+              <span id="post-author"><i class="fa-solid fa-user"></i> -</span>
+              <span id="post-tag"><i class="fa-solid fa-tag"></i> -</span>
+            </div>
+          </div>
+
+          <div class="article-visual-placeholder" id="post-visual-box">
+            <i class="fa-solid fa-mug-hot" id="post-icon"></i>
+          </div>
+
+          <div class="article-body" id="post-body">
+            <p>正在載入文章內容，請稍候...</p>
+          </div>
+          
+          <div style="border-top: 1px dashed var(--border-color); padding-top: 30px; margin-top: 40px; display: flex; justify-content: space-between;">
+            <a href="blog.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> 返回手札列表</a>
+            <a href="booking.html" class="btn btn-primary">線上訂位用餐</a>
+          </div>
+        </article>
+
+        <!-- Sidebar Side -->
+        <div>
+          <!-- Recommend Widget -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">推薦閱讀</h3>
+            <ul class="recommend-posts-list">
+              <li class="recommend-post-item">
+                <a href="blog-detail.html?post=yirgacheffe-trip">衣索比亞耶加雪菲：尋訪水蜜桃與茉莉茶香的咖啡之源</a>
+                <span class="recommend-post-date">2026-05-24</span>
+              </li>
+              <li class="recommend-post-item">
+                <a href="blog-detail.html?post=sourdough-secrets">36小時低溫慢速發酵，自家酸種麵包的靈魂所在</a>
+                <span class="recommend-post-date">2026-05-18</span>
+              </li>
+              <li class="recommend-post-item">
+                <a href="blog-detail.html?post=happy-hen">小農日記：屏東大武山腳下的快樂放牧母雞</a>
+                <span class="recommend-post-date">2026-05-12</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Newsletter Widget -->
+          <div class="sidebar-widget" style="background-color: var(--bg-darker);">
+            <h3 class="widget-title">訂閱晨光通訊</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">每週為您奉上最新契作食材優惠、手沖咖啡講堂通知與專屬訂位福利。</p>
+            <form id="newsletter-form">
+              <input type="email" id="news-email" class="form-control" placeholder="輸入您的電子信箱..." style="margin-bottom: 12px; width: 100%;" required>
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 13px;">立即訂閱 Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+          <p>嚴選小農契作食材與精品手沖咖啡，在台北大安區提供一處充滿日光與慢活節奏的早午餐棲所。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">美味菜單</a></li>
+            <li><a href="portfolio.html">日光空間</a></li>
+            <li><a href="process.html">小農溯源</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>美味專區</h3>
+          <ul>
+            <li><a href="reviews.html">饕客評價</a></li>
+            <li><a href="blog.html">晨光手札</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂位</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>聯絡資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區新生南路三段 108 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9988</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> hello@lingercafe.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Linger Cafe & Brunch. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Toggle & Window -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">晨光助理 Linger Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與訂位說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎光臨晨光漫步早午餐！我是您的晨光AI管家，今天想了解店內的「低消規定」、「營業時間」還是「推薦菜單」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Blog data database
+      const blogData = {
+        'yurgacheffe-trip': {
+          title: '衣索比亞耶加雪菲：尋訪水蜜桃與茉莉茶香的咖啡之源',
+          date: '2026-05-24',
+          author: '咖啡師 Leo',
+          tag: '精品咖啡美學',
+          icon: 'fa-mug-hot',
+          bg: 'linear-gradient(135deg, #faedcd 0%, #d4a373 100%)',
+          body: `
+            <p>精品咖啡手沖在近年已成為生活品味的重要符號。而在眾多單品咖啡豆中，衣索比亞的「耶加雪菲」無疑是許多饕客開啟精緻感官之旅的起點。它以其豐富的茉莉花香、輕盈的柑橘酸值，以及細緻優雅的水蜜桃果茶風味聞名。上個月，我們帶領著晨光漫步的吧台烘焙團隊，親自踏上了衣索比亞耶加雪菲高海拔產區的寻根之旅。</p>
+            <h3>海拔兩千公尺的溫柔微氣候</h3>
+            <p>耶加雪菲原本是衣索比亞南部西達摩（Sidamo）省下的一個小城鎮，但因為其生產的咖啡風味太過獨特而自成一格。這裡的海拔高度介於 1,850 至 2,400 公尺之間，高聳的地勢帶來了顯著的日夜溫差與清涼的微氣候。紅土中富含礦物質，加上充足的天然降雨與遮蔭樹的庇護，為咖啡樹的慢速發育提供了最完美的溫室。</p>
+            <div class="article-quote">
+              「當你親自站在耶加雪菲的莊園中，微風吹來的不僅是林間的泥土芬芳，還有一種帶著淡淡柑橘甜香的空氣。」
+            </div>
+            <h3>手工紅櫻桃挑選與水洗精製</h3>
+            <p>我們在莊園中目睹了農夫們的專注態度。在採收季節，他們只挑選外觀呈深紅色、熟度完美的咖啡紅櫻桃果實。 Leo 也親自體驗了手工採摘的繁瑣。採收後的咖啡果迅速送入水洗站，經過脫皮、發酵、清洗並在非洲式高架網床（African Drying Beds）上進行為期兩週的翻動晾曬。正是這種對細節的不妥協，才孕育出明亮乾淨的檸檬酸值與茉莉花香。</p>
+            <h3>晨光漫步自家烘焙哲學</h3>
+            <p>帶回這批耶加雪菲 G1 級別精品生豆後，我們的烘焙坊採用「中淺度烘焙（Light-Medium Roast）」，旨在最大限度保留咖啡豆內部的花香與核果酸質，避免因過度烘焙產生苦澀。手沖時，我們選用 91°C 的純淨過濾水，以細水流溫柔萃取，將那份屬於大自然高原的芬芳與陽光，完美遞送到您桌上的咖啡杯中。</p>
+          `
+        },
+        'sourdough-secrets': {
+          title: '36小時低溫慢速發酵，自家酸種麵包的靈魂所在',
+          date: '2026-05-18',
+          author: '主廚 Baker Max',
+          tag: '烘焙廚房秘辛',
+          icon: 'fa-bread-slice',
+          bg: 'linear-gradient(135deg, #faedcd 0%, #faedcd 100%)',
+          body: `
+            <p>在晨光漫步的經典早午餐拼盤中，那一塊外皮酥脆金黃、內部帶有豐富彈性孔洞的手工麵包，總能收穫無數食客的讚賞。這不是一般的吐司或法國麵包，而是我們堅持每天手工發酵、烘焙的「酸種麵包 (Sourdough)」。</p>
+            <h3>天然野生酵母的生命力</h3>
+            <p>酸種麵包與一般商業酵母麵包最大的差別在於——它是「活的」。我們使用的酵母是創辦人自 2024 年底便開始培養的天然野生酵母（Sourdough Starter）。每天清晨，烘焙師 Max 都需要用優質黑麥粉與過濾水「餵養」它。野生酵母與乳酸菌在空氣中共同發育，孕育出特有的天然微酸氣味，這也是麵包風味深度的來源。</p>
+            <div class="article-quote">
+              「烤麵包就像是與時間、與溫度、與大自然微生物共同創作的藝術。」
+            </div>
+            <h3>36小時低溫慢速發酵的魔法</h3>
+            <p>我們的酸種麵包製程長達 36 小時。揉麵完成後，麵團需在低溫控制的發酵室內靜置 slow fermenting。漫長的時間讓麵粉中的澱粉有充足時間轉化為麥芽糖，乳酸菌同時分解麩質蛋白。這使得烘烤出來的麵包不僅麥香濃郁、外皮無比香脆，而且更容易被人體消化，不易脹氣，非常適合對麩質敏感的健康主義者。</p>
+            <h3>經典拼盤的最佳拍檔</h3>
+            <p>當現烤出爐的酸種麵包切片，塗上一層淡淡的手工發酵奶油，再搭配我們的低溫慢煎蒔蘿鮭魚，酸種的微酸與鮭魚的鮮美油脂交融，口感豐盈而平衡。歡迎您在用餐時，用手指撕下一瓣麵包細細咀嚼，體會那份屬於時間與匠心的純粹芬芳。</p>
+          `
+        },
+        'happy-hen': {
+          title: '小農日記：屏東大武山腳下的快樂放牧母雞',
+          date: '2026-05-12',
+          author: '採購 Wendy',
+          tag: '小農契作日記',
+          icon: 'fa-feather-pointed',
+          bg: 'linear-gradient(135deg, #f5eedc 0%, #c97a7a 100%)',
+          body: `
+            <p>一頓完美的早午餐拼盤，絕對少不了一份蓬鬆、金黃且充滿蛋香的法式滑蛋。為了找到符合晨光漫步永續與健康標準的雞蛋，我們的採購團隊在今年春天特地南下，造訪位於屏東大武山腳下的「樂活牧場」。</p>
+            <h3>聆聽莫札特成長的放牧母雞</h3>
+            <p>踏入樂活牧場，最先聽到的不是刺耳的機器聲，而是悠揚的莫札特鋼琴協奏曲。這裡的母雞不是關在狹窄擁擠的籠子裡，而是在寬敞開闊、鋪滿質樸木屑的沙地上自由奔跑、沙浴和棲息。大武山清澈的水源與充足的南台灣陽光，加上特調的益生菌與五穀飼料，確保了母雞們的健康與快樂。</p>
+            <div class="article-quote">
+              「只有在無壓力、有尊嚴的友善環境中成長的母雞，才能產出最健康、最營養的優質土雞蛋。」
+            </div>
+            <h3>蛋黃飽滿的三層結構</h3>
+            <p>樂活牧場直供的土雞蛋，外殼光滑厚實。打開一顆，你會發現其蛋黃呈現深澄黃色，立體感極強，用牙籤插上數十根都不會破裂。蛋清更是清晰地分為厚蛋白與薄蛋白兩層。這種蛋的蛋香極致濃郁，完全沒有普通籠飼雞蛋的腥味，含有極高的優質蛋白質與維生素D。</p>
+            <h3>為您的身體帶來微笑</h3>
+            <p>在後廚，主廚 Max 只加入少許法國海鹽與有機鮮乳，用溫火慢攪，烹調出如雲朵般蓬鬆、質地細緻的法式滑蛋。當您品嚐這份滑蛋時，感受到的不僅是滑順的口感，更是屏東大武山溫暖陽光與人道對待動物的永續心意。</p>
+          `
+        }
+      };
+
+      // Get parameter
+      const params = new URLSearchParams(window.location.search);
+      const postKey = params.get('post') || 'yirgacheffe-trip';
+
+      const data = blogData[postKey] || blogData['yirgacheffe-trip'];
+
+      // Render
+      document.getElementById('page-banner-title').textContent = data.title;
+      document.getElementById('post-title').textContent = data.title;
+      document.getElementById('post-date').innerHTML = `<i class="fa-solid fa-calendar"></i> ${data.date}`;
+      document.getElementById('post-author').innerHTML = `<i class="fa-solid fa-user"></i> ${data.author}`;
+      document.getElementById('post-tag').innerHTML = `<i class="fa-solid fa-tag"></i> ${data.tag}`;
+      document.getElementById('post-body').innerHTML = data.body;
+      
+      // Icon and bg
+      document.getElementById('post-icon').className = `fa-solid ${data.icon}`;
+      const visualBox = document.getElementById('post-visual-box');
+      visualBox.style.background = data.bg;
+      if (data.icon === 'fa-feather-pointed' || data.icon === 'fa-mug-hot') {
+        document.getElementById('post-icon').style.color = 'white';
+      } else {
+        document.getElementById('post-icon').style.color = 'var(--primary-color)';
+      }
+
+      // Newsletter form handler
+      const form = document.getElementById('newsletter-form');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (typeof showToast === 'function') {
+            showToast("感謝您的訂閱！我們將會不定期發送最新小農食材消息與專屬訂位優惠給你。");
+          }
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

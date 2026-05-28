@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自備容器裸買指南：這 5 個小物件讓減塑日常輕鬆上手 | 綠脈有機生鮮 Green Vein</title>
+  <meta name="description" content="零包裝購買很難嗎？綠脈有機生鮮為您整理初學者必備的5個裸買小道具，從棉網袋、矽膠保鮮袋到玻璃瓶，輕鬆完成減廢購物。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .blog-detail-layout {
+      display: grid;
+      grid-template-columns: 2.8fr 1.2fr;
+      gap: 50px;
+    }
+    
+    .article-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .article-header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 25px;
+      margin-bottom: 30px;
+    }
+    
+    .article-tag {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    
+    .article-title {
+      font-size: 32px;
+      line-height: 1.3;
+      margin-bottom: 15px;
+    }
+    
+    .article-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    
+    .article-visual-placeholder {
+      height: 380px;
+      background: linear-gradient(135deg, #d0f4de 0%, #f0f4c3 100%);
+      border-radius: var(--border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .article-visual-placeholder i {
+      font-size: 100px;
+      color: var(--primary-color);
+      opacity: 0.8;
+    }
+    
+    .article-body {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text-primary);
+    }
+    
+    .article-body p {
+      margin-bottom: 25px;
+    }
+    
+    .article-body h3 {
+      font-size: 22px;
+      margin-top: 40px;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+    
+    .article-quote {
+      border-left: 4px solid var(--accent-color);
+      padding-left: 20px;
+      margin: 30px 0;
+      font-style: italic;
+      color: var(--text-secondary);
+      font-size: 18px;
+      background-color: var(--bg-color);
+      padding: 20px 20px 20px 30px;
+      border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    }
+    
+    .item-list {
+      margin-bottom: 30px;
+      padding-left: 20px;
+    }
+    
+    .item-list li {
+      margin-bottom: 12px;
+    }
+    
+    .item-list strong {
+      color: var(--primary-color);
+    }
+    
+    /* Sidebar Widgets */
+    .sidebar-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .widget-title {
+      font-size: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-color);
+      position: relative;
+    }
+    
+    .widget-title::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background-color: var(--primary-color);
+    }
+    
+    .recent-post-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .recent-post-thumb {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #d0f4de 0%, #f0f4c3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .recent-post-thumb i {
+      font-size: 24px;
+      color: var(--primary-color);
+      opacity: 0.8;
+    }
+    
+    .recent-post-title {
+      font-size: 14px;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+    
+    .recent-post-title a {
+      color: var(--text-primary);
+    }
+    
+    .recent-post-title a:hover {
+      color: var(--primary-color);
+    }
+    
+    .recent-post-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    
+    /* Newsletter Form */
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .newsletter-input {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      padding: 12px 16px;
+      border-radius: var(--border-radius);
+      outline: none;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+    }
+    
+    .newsletter-input:focus {
+      border-color: var(--primary-color);
+    }
+    
+    @media (max-width: 992px) {
+      .blog-detail-layout {
+        grid-template-columns: 1fr;
+      }
+      .article-wrap {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">GREEN VEIN</span>
+          <span class="logo-sub">Organic Market</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">永續理念</a></li>
+        <li><a href="services.html">生鮮目錄</a></li>
+        <li><a href="portfolio.html">契作地圖</a></li>
+        <li><a href="process.html">配送流程</a></li>
+        <li><a href="reviews.html">大眾好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li style="position: relative; margin-left: 10px;">
+          <a href="booking.html" aria-label="Shopping Cart" style="display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-basket-shopping" style="font-size: 18px;"></i>
+            <span id="cart-count" style="display: none; background-color: var(--accent-color); color: white; font-size: 10px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; text-align: center; line-height: 18px; position: absolute; top: -5px; right: -12px;">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner/Hero Minimal -->
+  <section class="hero-banner" style="padding: 50px 0;">
+    <div class="container">
+      <a href="blog.html" style="font-size: 14px; font-weight: 700; color: var(--primary-color); display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+        <i class="fa-solid fa-arrow-left"></i> 返回生活誌列表
+      </a>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="section-padding" style="padding-top: 20px;">
+    <div class="container">
+      <div class="blog-detail-layout">
+        
+        <!-- Left: Article Content -->
+        <div>
+          <article class="article-wrap">
+            <div class="article-header">
+              <span class="article-tag">零廢棄生活</span>
+              <h1 class="article-title">自備容器裸買指南：這 5 個小物件讓減塑日常輕鬆上手</h1>
+              <div class="article-meta">
+                <span><i class="fa-solid fa-calendar"></i> 2026-05-24</span>
+                <span><i class="fa-solid fa-user"></i> 永續推廣組</span>
+                <span><i class="fa-solid fa-eye"></i> 1,280 次閱讀</span>
+              </div>
+            </div>
+
+            <div class="article-visual-placeholder">
+              <i class="fa-solid fa-recycle"></i>
+            </div>
+
+            <div class="article-body">
+              <p>走進綠脈有機生鮮門市，最吸睛的除了水靈欲滴的生鮮有機蔬菜，就屬散發著穀物與堅果香氣的「無包裝裸賣專區」了。許多剛接觸環保概念的朋友常問我們：「我也想嘗試裸買，可是看到一格一格的雜糧桶，到底要怎麼把東西帶回家呢？是不是一定要買很貴的環保罐？」</p>
+              
+              <p>其實，裸買的本質是「利用現有資源」，而非製造新的購買。只要翻翻家裡的櫥櫃，就能找到許多能重複使用的好幫手。今天我們整理出 5 個最推薦的裸買基本道具，讓您輕裝上陣，優雅實踐零廢棄生活！</p>
+
+              <div class="article-quote">
+                「最好的環保容器，不是商店裡全新發亮的矽膠袋，而是你家櫥櫃裡那個洗乾淨的舊果醬玻璃罐。」
+              </div>
+
+              <h3>1. 有機棉網布袋（適合：根莖類蔬菜、水果）</h3>
+              <p>一般的塑膠袋透氣性差，蔬菜放久了容易悶爛。有機棉網布袋不僅輕便、方便折疊收納在隨身包包，且透氣性極佳。採購土豆、洋蔥、胡蘿蔔或蘋果時，直接裝入袋中即可。回家後也可以直接掛在陰涼處通風保存。</p>
+
+              <h3>2. 舊果醬玻璃罐（適合：堅果、五穀雜糧、辛香料）</h3>
+              <p>玻璃罐是裸買界的全能選手。它的密封性極佳，能有效防潮、防蟲。在購買綠脈裸賣專區的有機燕麥、紅豆或無調味堅果前，可以先至櫃檯進行「容器淨重秤重（扣重）」，貼上重量標籤，接著就能直接裝入罐內。結帳時店員會直接扣除罐子重量，既精準又環保。</p>
+
+              <h3>3. 食品級矽膠保鮮袋（適合：葉菜類、豆腐、濕料）</h3>
+              <p>如果您覺得玻璃罐太重不方便攜帶，食品級矽膠袋是最好的替代方案。它耐高溫、可冷凍、且防漏防水。裝稍微帶有水分的有機切塊南瓜、手作豆腐，或是剛洗乾淨的芽菜，都非常安全合適。</p>
+
+              <h3>4. 蜂蠟保鮮膜（適合：包覆切開的蔬果、起司）</h3>
+              <p>蜂蠟保鮮膜是用棉布、蜂蠟與天然植物油製成，具有抗菌與保濕特性。用手溫就能讓它服貼在碗盤或吃剩一半的檸檬、木瓜切面上。它可以重複清洗使用長達一年，完全取代傳統的拋棄式PE塑膠保鮮膜。</p>
+
+              <h3>5. 重複使用乾淨塑膠袋 / 紙袋（防潑水）</h3>
+              <p>請不要覺得帶塑膠袋出門就「不環保」。重複利用原本就有的塑膠袋、網購留下的氣泡袋、或是麵包店的紙袋，延續它們的生命週期，正是最踏實的減廢精神！</p>
+
+              <h3>在綠脈裸買的額外福利</h3>
+              <p>為了鼓勵大家自備容器，綠脈長期推出<strong>【減碳裸買回饋計畫】</strong>：凡自備容器至無包裝專區購買穀物、堅果、茶葉等，<strong>每 100g 即可現場折抵 5 元</strong>！這不只減輕了地球的負擔，也直接回饋到您的皮夾裡。歡迎這週末就帶著您的瓶瓶罐罐，來綠脈門市體驗一場療癒的無塑採購之旅吧！</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right: Sidebar -->
+        <aside>
+          <!-- Author Info -->
+          <div class="sidebar-widget text-center">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #d0f4de 0%, #8d6e63 100%); margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: white;">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h4 style="font-size: 18px; margin-bottom: 5px;">綠脈編輯部</h4>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 15px;">致力於把枯燥的環保數據轉化為溫暖的生活美學，陪您探索安心健康的綠色日常。</p>
+            <a href="about.html" class="btn btn-secondary" style="padding: 6px 16px; font-size: 12px; border-radius: 20px;">關於我們</a>
+          </div>
+
+          <!-- Newsletter Widget -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">訂閱電子報</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px; line-height: 1.6;">每週四為您送上最新的契作小農鮮食到貨情報、限定優惠與低碳食譜！</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('感謝您的訂閱！我們會將最新綠色生活誌寄送至您的信箱。');">
+              <input type="email" placeholder="請輸入您的 Email 地址" class="newsletter-input" required aria-label="Email address">
+              <button type="submit" class="btn btn-primary" style="padding: 10px; width: 100%; font-size: 13px;">訂閱綠脈通訊</button>
+            </form>
+          </div>
+
+          <!-- Recent Posts -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">推薦文章</h3>
+            <div class="recent-post-item">
+              <div class="recent-post-thumb"><i class="fa-solid fa-utensils"></i></div>
+              <div>
+                <h4 class="recent-post-title"><a href="#">清爽初夏提案：三道經典有機冷拌時蔬的美味秘訣</a></h4>
+                <span class="recent-post-date">2026-05-20</span>
+              </div>
+            </div>
+            <div class="recent-post-item">
+              <div class="recent-post-thumb"><i class="fa-solid fa-wheat-awn"></i></div>
+              <div>
+                <h4 class="recent-post-title"><a href="#">尋找真正的甜度：宜蘭三星阿誠伯的水梨夢</a></h4>
+                <span class="recent-post-date">2026-05-15</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GREEN VEIN</div>
+          <div class="logo-sub">Organic Market</div>
+          <p>嚴選契作小農生鮮食材，倡導零廢棄減塑裸賣生活，為台北居民帶來綠色無毒健康滋味。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">永續理念</a></li>
+            <li><a href="services.html">生鮮目錄</a></li>
+            <li><a href="portfolio.html">契作地圖</a></li>
+            <li><a href="process.html">配送流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">大眾好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂購</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>門市資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--bg-darker); margin-right: 8px;"></i> 台北市大安區和平東路二段 46 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--bg-darker); margin-right: 8px;"></i> 02-2368-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--bg-darker); margin-right: 8px;"></i> service@greenvein.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Green Vein Organic Market. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">健康管家 Green Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與宅配說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到綠脈有機生鮮！我是您的線上健康管家，今天想了解關於「免運配送門檻」、「自備容器裸賣折扣」還是「蔬菜有機認證」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

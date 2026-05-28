@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>籌備流程 | 花樣約定婚禮花藝 Flora Promise</title>
+  <meta name="description" content="了解花樣約定的婚禮花藝籌備步驟。從初次風格諮詢、概念繪圖提案、場地實勘到當天架設，與您攜手邁向完美婚宴。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Process timeline list style */
+    .timeline-container {
+      position: relative;
+      margin-top: 50px;
+    }
+    .timeline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      position: relative;
+    }
+    .timeline-list::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 40px;
+      width: 1px;
+      background-color: var(--primary-color);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 30px;
+      position: relative;
+      align-items: flex-start;
+    }
+    .timeline-node {
+      width: 80px;
+      height: 80px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--primary-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--primary-color);
+      z-index: 1;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .timeline-item:hover .timeline-node {
+      background-color: var(--primary-color);
+      color: white;
+      transform: scale(1.05);
+    }
+    .timeline-content-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      flex: 1;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .timeline-item:hover .timeline-content-card {
+      transform: translateX(10px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-color);
+    }
+    .timeline-step {
+      font-family: var(--font-display);
+      font-size: 12px;
+      color: var(--accent-color);
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .timeline-title {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">FLORA PROMISE</span>
+          <span class="logo-sub">Wedding Flowers</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌精神</a></li>
+        <li><a href="services.html">服務方案</a></li>
+        <li><a href="portfolio.html">主題相簿</a></li>
+        <li><a href="process.html">籌備流程</a></li>
+        <li><a href="reviews.html">幸福見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">PREPARATION PROCESS</span>
+      <h1 class="hero-title">婚禮花藝籌備步驟</h1>
+      <p class="hero-description">從初次靈感交談，到婚禮當天的精緻架設，我們提供最嚴謹流暢的貼心服務。</p>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>五大核心階段 steps</h2>
+        <p>為您梳理整個婚禮花藝的對接流程，讓您在繁雜的婚宴籌備中，始終氣定神閒。</p>
+      </div>
+
+      <div class="timeline-container">
+        <ul class="timeline-list">
+          <!-- Step 1 -->
+          <li class="timeline-item">
+            <div class="timeline-node">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+            <div class="timeline-content-card">
+              <div class="timeline-step">Step 01</div>
+              <h3 class="timeline-title">風格諮詢與色調摸索</h3>
+              <p class="timeline-desc">一對一面談或線上視訊。我們會深入了解您的婚宴場地特性、禮服色彩、桌數，並傾聽您的喜好與愛情故事，共同決定婚禮的視覺主色調（Classic White, Boho Garden 等）與氛圍輪廓。</p>
+            </div>
+          </li>
+
+          <!-- Step 2 -->
+          <li class="timeline-item">
+            <div class="timeline-node">
+              <i class="fa-solid fa-compass-drafting"></i>
+            </div>
+            <div class="timeline-content-card">
+              <div class="timeline-step">Step 02</div>
+              <h3 class="timeline-title">手繪提案與預算確認</h3>
+              <p class="timeline-desc">我們的創意團隊會根據諮詢內容，繪製專屬您的手繪概念視覺提案，並附帶詳細的報價清單。雙方確認品項無誤後，簽署合作契約並支付 30% 訂金，正式保留當日設計團隊的服務檔期。</p>
+            </div>
+          </li>
+
+          <!-- Step 3 -->
+          <li class="timeline-item">
+            <div class="timeline-node">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="timeline-content-card">
+              <div class="timeline-step">Step 03</div>
+              <h3 class="timeline-title">場地勘查與細節對接</h3>
+              <p class="timeline-desc">婚禮前 45 天，花藝設計團隊將前往您的宴客飯店進行實地勘查。精確測量牆面長度、挑高、舞台尺寸與燈光死角。隨後與您的婚禮企劃或主持團隊核對流程，確保進撤場動線的流暢安全。</p>
+            </div>
+          </li>
+
+          <!-- Step 4 -->
+          <li class="timeline-item">
+            <div class="timeline-node">
+              <i class="fa-solid fa-truck-ramp-box"></i>
+            </div>
+            <div class="timeline-content-card">
+              <div class="timeline-step">Step 04</div>
+              <h3 class="timeline-title">全球花材採購與理花</h3>
+              <p class="timeline-desc">婚禮前 14 天，我們將正式向國內外花卉市場下訂所需的鮮花品項。婚禮前 3 天，花卉空運直達工作室，由理花師進行修枝、除刺、低溫保鮮與開花度控制，保證在婚禮當天展現花苞最美的姿態。</p>
+            </div>
+          </li>
+
+          <!-- Step 5 -->
+          <li class="timeline-item">
+            <div class="timeline-node">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div class="timeline-content-card">
+              <div class="timeline-step">Step 05</div>
+              <h3 class="timeline-title">現場架設與完美謝幕</h3>
+              <p class="timeline-desc">婚禮當天清晨，花藝總監Emily會帶隊抵達宴席現場，Nicholas組長指揮道具背景鋼架與燈光架設，花藝師現場精心編插鮮花。儀式前半小時由顧問進行最終把關，以最完美的精緻姿態，迎接您與賓客的步入。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FLORA PROMISE</div>
+          <div class="logo-sub">Wedding Flowers</div>
+          <p>高端客製化婚禮花藝會場設計，為每對新人締造夢想中的婚宴舞台，留下永恆的雋永瞬間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌精神</a></li>
+            <li><a href="services.html">服務方案</a></li>
+            <li><a href="portfolio.html">主題相簿</a></li>
+            <li><a href="process.html">籌備流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>顧客服務</h3>
+          <ul>
+            <li><a href="reviews.html">幸福見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>展間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary-color); margin-right: 8px;"></i> 台北市信義區忠孝東路五段 280 號 3 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--primary-color); margin-right: 8px;"></i> 02-2766-5588</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary-color); margin-right: 8px;"></i> info@florapromise.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flora Promise. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">花藝秘書 Flora Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        您好，我是花樣約定的線上花藝小秘書。很高興為您服務！請問您今天想了解「諮詢預約流程」、「低消預算」還是「婚禮設計風格」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

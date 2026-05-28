@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技術導入與整合對接流程 | AI SAAS - 企業數位轉型四步法</title>
+    <meta name="description" content="了解 AI SAAS 的企業自動化系統導入流程。從初期技術評估、客製化管線規劃、沙盒防護測試到正式上線，確保系統無縫運行。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="tech-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="tech-logo">AI SAAS</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 tech-nav-menu">
+                <a href="index.html" class="tech-nav-link">首頁</a>
+                <a href="about.html" class="tech-nav-link">關於願景</a>
+                <a href="services.html" class="tech-nav-link">解決方案</a>
+                <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+                <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+                <a href="faq.html" class="tech-nav-link">常見問題</a>
+                <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+                <a href="process.html" class="tech-nav-link active">導入流程</a>
+                <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+                <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+            </nav>
+            <div class="d-flex align-items-center gap-2">
+                <a href="booking.html" class="btn-neon-pill d-none d-sm-inline-block">免費試用</a>
+                <button class="hamburger-btn" id="tech-burger-btn"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="tech-overlay" id="tech-overlay"></div>
+    <div class="tech-drawer" id="tech-drawer">
+        <button class="tech-drawer-close btn btn-close-white" id="tech-drawer-close" style="background:none; border:none; color:white; font-size:2rem; align-self:flex-end;">&times;</button>
+        <a href="index.html" class="tech-nav-link">首頁</a>
+        <a href="about.html" class="tech-nav-link">關於願景</a>
+        <a href="services.html" class="tech-nav-link">解決方案</a>
+        <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+        <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+        <a href="faq.html" class="tech-nav-link">常見問題</a>
+        <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+        <a href="process.html" class="tech-nav-link active">導入流程</a>
+        <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+        <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-100 border-bottom border-secondary">
+            <div class="container">
+                <span class="hero-tagline">Onboarding Flow</span>
+                <h1 class="text-light mt-2">技術導入與整合對接流程</h1>
+            </div>
+        </section>
+
+        <!-- Process steps -->
+        <section class="py-5">
+            <div class="container" style="max-width: 800px;">
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="bento-card border-start" style="border-left: 4px solid var(--accent-neon) !important; border-radius: 12px;">
+                            <h4 class="text-light">Step 1. 痛點評估與系統稽核</h4>
+                            <p class="text-muted mb-0">我們的解決方案工程師將與您的技術主管核對目前的工作流程，標記最耗費人力的重複操作點，並產出導入可行性評估報告。</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="bento-card border-start" style="border-left: 4px solid var(--accent-neon) !important; border-radius: 12px;">
+                            <h4 class="text-light">Step 2. 串接管線方案規劃</h4>
+                            <p class="text-muted mb-0">根據痛點，為您規劃專屬的 AI 工作流代理，定義資料輸入輸出端、觸發條件與例外處理常式。</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="bento-card border-start" style="border-left: 4px solid var(--accent-neon) !important; border-radius: 12px;">
+                            <h4 class="text-light">Step 3. 沙盒安全與權限測試</h4>
+                            <p class="text-muted mb-0">在隔離的 Sandbox 進行 API 對接與壓力測試，驗證 SOC2 合規性以及 AI 自動化決策的精準度，確保 0 出錯率。</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="bento-card border-start" style="border-left: 4px solid var(--accent-neon) !important; border-radius: 12px;">
+                            <h4 class="text-light">Step 4. 正式上線與自主監控</h4>
+                            <p class="text-muted mb-0">將系統切換至生產環境。AI 儀表板將即時監控 API 狀態與自動化成效，提供 24/7 自動排障支援。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-black border-top border-secondary">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="tech-logo">AI SAAS</div>
+                    <p class="text-muted small">智能化工作流程自動化平台。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-light mb-3">技術中心</h5>
+                    <p class="text-muted small">台北市信義區忠孝東路五段 101 號</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-light mb-3">資源連結</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5">
+                        <a href="#" class="text-light opacity-75"><i class="bi bg-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="text-center text-muted small">&copy; 2026 AI SAAS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

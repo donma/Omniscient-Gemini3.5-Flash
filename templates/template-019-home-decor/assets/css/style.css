@@ -1,0 +1,244 @@
+/* Design System: Home Decor (Nordic Warm White Editorial Magazine) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Outfit', sans-serif;
+    
+    --bg-paper: #faf8f5;        /* Premium paper white */
+    --bg-wood: #f1ede6;         /* Natural light birch wood */
+    --color-charcoal: #1c1b19;   /* High contrast soft black text */
+    --color-muted: #726f6a;      /* Soft ash gray */
+    --border-thin: rgba(28, 27, 25, 0.08);
+    
+    --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    background-color: var(--bg-paper);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--color-charcoal);
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+/* Header */
+.decor-header {
+    background: rgba(250, 248, 245, 0.9);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-thin);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.decor-logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-charcoal) !important;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.decor-nav-link {
+    color: var(--color-muted) !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 16px !important;
+    transition: var(--transition-smooth);
+}
+
+.decor-nav-link:hover, .decor-nav-link.active {
+    color: var(--color-charcoal) !important;
+}
+
+/* Magazine Editorial Cover Hero */
+.editorial-hero {
+    min-height: 100vh;
+    padding-top: 140px;
+    padding-bottom: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.magazine-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: center;
+}
+
+@media (max-width: 991px) {
+    .magazine-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+.editorial-issue {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--color-muted);
+    border-bottom: 1px solid var(--color-charcoal);
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    display: inline-block;
+}
+
+.editorial-title {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 767px) {
+    .editorial-title {
+        font-size: 3rem;
+    }
+}
+
+/* Premium Minimal Buttons */
+.btn-charcoal {
+    background-color: var(--color-charcoal);
+    color: white !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 14px 35px;
+    border-radius: 0;
+    border: none;
+    transition: var(--transition-smooth);
+    letter-spacing: 1px;
+}
+
+.btn-charcoal:hover {
+    background-color: var(--color-muted);
+    transform: translateY(-2px);
+}
+
+.btn-outline-charcoal {
+    background-color: transparent;
+    color: var(--color-charcoal) !important;
+    border: 1px solid var(--color-charcoal);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 13px 34px;
+    border-radius: 0;
+    transition: var(--transition-smooth);
+    letter-spacing: 1px;
+}
+
+.btn-outline-charcoal:hover {
+    background-color: var(--color-charcoal);
+    color: white !important;
+}
+
+/* Asymmetric Section Grid */
+.asymmetric-section {
+    padding: 100px 0;
+}
+
+.bg-wood {
+    background-color: var(--bg-wood);
+}
+
+/* Hamburger toggle */
+.hamburger-toggle {
+    background: none;
+    border: none;
+    color: var(--color-charcoal);
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .decor-nav-menu {
+        display: none !important;
+    }
+    
+    .hamburger-toggle {
+        display: block;
+    }
+}
+
+.decor-drawer {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100vh;
+    background: var(--bg-paper);
+    border-left: 1px solid var(--border-thin);
+    z-index: 2000;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: var(--transition-smooth);
+}
+
+.decor-drawer.open {
+    right: 0;
+}
+
+.decor-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1999;
+    display: none;
+}
+
+.decor-overlay.active {
+    display: block;
+}
+
+/* FAQ Accordion */
+.decor-faq-item {
+    border-bottom: 1px solid var(--border-thin);
+    padding: 20px 0;
+}
+
+.decor-faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+}
+
+.decor-faq-answer {
+    padding-top: 12px;
+    color: var(--color-muted);
+    display: none;
+}
+
+/* Lookbook Card */
+.lookbook-card {
+    background: white;
+    border: 1px solid var(--border-thin);
+    padding: 24px;
+    transition: var(--transition-smooth);
+}
+
+.lookbook-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+}

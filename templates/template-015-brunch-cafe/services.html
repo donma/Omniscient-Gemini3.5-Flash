@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美味菜單 | 晨光漫步早午餐 Linger Cafe & Brunch</title>
+  <meta name="description" content="瀏覽晨光漫步的精緻早午餐、精品手沖咖啡與現烤烘焙甜點菜單。提供全素、無麩質等多樣化健康飲食篩選，為您準備最純淨的美味。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Unique Menu Filter Styles */
+    .menu-filter-container {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .filter-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-right: 10px;
+      min-width: 80px;
+    }
+    .filter-btn {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background-color: var(--primary-color);
+      color: var(--bg-color);
+      border-color: var(--primary-color);
+    }
+    .diet-checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .diet-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .diet-checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-color);
+      cursor: pointer;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .menu-item-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .menu-item-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .menu-item-img {
+      height: 200px;
+      background: linear-gradient(135deg, #faedcd 0%, #d4a373 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .menu-item-img i {
+      font-size: 48px;
+      color: var(--primary-color);
+      opacity: 0.8;
+    }
+    .menu-item-content {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .menu-item-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .menu-tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .menu-tag.diet {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #c8e6c9;
+    }
+    .menu-tag.gf {
+      background-color: #fff3e0;
+      color: #ef6c00;
+      border: 1px solid #ffe0b2;
+    }
+    .menu-tag.nuts {
+      background-color: #efebe9;
+      color: #4e342e;
+      border: 1px solid #d7ccc8;
+    }
+    .menu-item-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .menu-item-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .menu-item-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--primary-color);
+      font-size: 18px;
+      white-space: nowrap;
+    }
+    .menu-item-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1024px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links left-links" id="left-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">美味菜單</a></li>
+        <li><a href="portfolio.html">日光空間</a></li>
+      </ul>
+      <div class="logo">
+        <a href="index.html">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+        </a>
+      </div>
+      <ul class="nav-links right-links" id="right-links">
+        <li><a href="process.html">小農溯源</a></li>
+        <li><a href="reviews.html">饕客評價</a></li>
+        <li><a href="blog.html">晨光手札</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">LINGER MENU</span>
+      <h1 class="hero-title">晨光漫步手作菜單</h1>
+      <p class="hero-description">每一道都充滿小農的溫度與主廚的巧思，歡迎依照您的飲食喜好篩選餐點。</p>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="section-padding">
+    <div class="container">
+      <!-- Interactive Filter -->
+      <div class="menu-filter-container">
+        <div class="filter-group">
+          <span class="filter-label">餐點分類：</span>
+          <button class="filter-btn active" data-category="all">全部餐點</button>
+          <button class="filter-btn" data-category="brunch">經典早午餐</button>
+          <button class="filter-btn" data-category="coffee">精品手沖</button>
+          <button class="filter-btn" data-category="dessert">現烤烘焙</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">飲食偏好：</span>
+          <div class="diet-checkbox-group">
+            <label class="diet-checkbox-label">
+              <input type="checkbox" id="filter-vegan"> 全素友善 (Vegan)
+            </label>
+            <label class="diet-checkbox-label">
+              <input type="checkbox" id="filter-gf"> 無麩質 (Gluten-Free)
+            </label>
+            <label class="diet-checkbox-label">
+              <input type="checkbox" id="filter-nuts"> 不含堅果 (Nut-Free)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menu-grid">
+        <!-- Item 1 -->
+        <div class="menu-item-card" data-category="brunch" data-vegan="false" data-gf="false" data-nuts="true">
+          <div class="menu-item-img" style="background: linear-gradient(135deg, #faedcd 0%, #e9d8b3 100%);">
+            <i class="fa-solid fa-plate-wheat"></i>
+          </div>
+          <div class="menu-item-content">
+            <div>
+              <div class="menu-item-tags">
+                <span class="menu-tag nuts">不含堅果</span>
+              </div>
+              <div class="menu-item-title-row">
+                <h3 class="menu-item-title">晨光小農經典拼盤</h3>
+                <span class="menu-item-price">NT$ 380</span>
+              </div>
+              <p class="menu-item-desc">低溫慢煎蒔蘿鮭魚、有機土雞滑蛋、烤季節小農時蔬、手工酸種麵包。</p>
+            </div>
+            <a href="service-detail.html?item=brunch-classic" class="btn btn-secondary btn-sm" style="text-align: center; padding: 8px 16px; font-size: 13px;">查看風味詳情</a>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="menu-item-card" data-category="brunch" data-vegan="true" data-gf="true" data-nuts="true">
+          <div class="menu-item-img" style="background: linear-gradient(135deg, #faedcd 0%, #faedcd 100%);">
+            <i class="fa-solid fa-leaf" style="color: #606c38;"></i>
+          </div>
+          <div class="menu-item-content">
+            <div>
+              <div class="menu-item-tags">
+                <span class="menu-tag diet">全素友善</span>
+                <span class="menu-tag gf">無麩質</span>
+                <span class="menu-tag nuts">不含堅果</span>
+              </div>
+              <div class="menu-item-title-row">
+                <h3 class="menu-item-title">酪梨奇亞籽暖沙拉</h3>
+                <span class="menu-item-price">NT$ 320</span>
+              </div>
+              <p class="menu-item-desc">精選大安小農契作無毒生菜、新鮮香甜酪梨、豐富奇亞籽，搭配清爽檸檬油醋醬。</p>
+            </div>
+            <a href="service-detail.html?item=avocado-salad" class="btn btn-secondary btn-sm" style="text-align: center; padding: 8px 16px; font-size: 13px;">查看風味詳情</a>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="menu-item-card" data-category="dessert" data-vegan="false" data-gf="false" data-nuts="false">
+          <div class="menu-item-img" style="background: linear-gradient(135deg, #faedcd 0%, #d4a373 100%);">
+            <i class="fa-solid fa-cookie"></i>
+          </div>
+          <div class="menu-item-content">
+            <div>
+              <div class="menu-item-tags">
+                <span class="menu-tag nuts" style="background-color: #ffebee; color: #c62828; border: 1px solid #ffcdd2;">含堅果</span>
+              </div>
+              <div class="menu-item-title-row">
+                <h3 class="menu-item-title">焦糖威士忌肉桂捲</h3>
+                <span class="menu-item-price">NT$ 160</span>
+              </div>
+              <p class="menu-item-desc">每日現烤限量。外酥內軟，淋上香濃焦糖威士忌醬與香脆胡桃碎粒。</p>
+            </div>
+            <a href="service-detail.html?item=cinnamon-roll" class="btn btn-secondary btn-sm" style="text-align: center; padding: 8px 16px; font-size: 13px;">查看風味詳情</a>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="menu-item-card" data-category="coffee" data-vegan="true" data-gf="true" data-nuts="true">
+          <div class="menu-item-img" style="background: linear-gradient(135deg, #faedcd 0%, #8b5a2b 100%);">
+            <i class="fa-solid fa-mug-hot" style="color: white;"></i>
+          </div>
+          <div class="menu-item-content">
+            <div>
+              <div class="menu-item-tags">
+                <span class="menu-tag diet">全素友善</span>
+                <span class="menu-tag gf">無麩質</span>
+                <span class="menu-tag nuts">不含堅果</span>
+              </div>
+              <div class="menu-item-title-row">
+                <h3 class="menu-item-title">衣索比亞 耶加雪菲</h3>
+                <span class="menu-item-price">NT$ 200</span>
+              </div>
+              <p class="menu-item-desc">手沖單品咖啡。帶有優雅迷人的水蜜桃、柑橘與茉莉花香氣，尾韻伴隨輕盈檸檬茶感。</p>
+            </div>
+            <a href="service-detail.html?item=yirgacheffe" class="btn btn-secondary btn-sm" style="text-align: center; padding: 8px 16px; font-size: 13px;">查看風味詳情</a>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="menu-item-card" data-category="coffee" data-vegan="true" data-gf="true" data-nuts="true">
+          <div class="menu-item-img" style="background: linear-gradient(135deg, #f5eedc 0%, #c97a7a 100%);">
+            <i class="fa-solid fa-coffee-roller" style="color: white;"></i>
+          </div>
+          <div class="menu-item-content">
+            <div>
+              <div class="menu-item-tags">
+                <span class="menu-tag diet">全素友善</span>
+                <span class="menu-tag gf">無麩質</span>
+                <span class="menu-tag nuts">不含堅果</span>
+              </div>
+              <div class="menu-item-title-row">
+                <h3 class="menu-item-title">巴拿馬 藝妓 (Geisha)</h3>
+                <span class="menu-item-price">NT$ 350</span>
+              </div>
+              <p class="menu-item-desc">頂級單品手沖。極致細雅的花香與豐富熱帶水果風味，酸度活潑明亮，層次變化無窮。</p>
+            </div>
+            <a href="service-detail.html?item=geisha" class="btn btn-secondary btn-sm" style="text-align: center; padding: 8px 16px; font-size: 13px;">查看風味詳情</a>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="menu-item-card" data-category="dessert" data-vegan="false" data-gf="true" data-nuts="true">
+          <div class="menu-item-img" style="background: linear-gradient(135deg, #faedcd 0%, #faedcd 100%);">
+            <i class="fa-solid fa-cake-candles"></i>
+          </div>
+          <div class="menu-item-content">
+            <div>
+              <div class="menu-item-tags">
+                <span class="menu-tag gf">無麩質</span>
+                <span class="menu-tag nuts">不含堅果</span>
+              </div>
+              <div class="menu-item-title-row">
+                <h3 class="menu-item-title">無麩質法式千層派</h3>
+                <span class="menu-item-price">NT$ 180</span>
+              </div>
+              <p class="menu-item-desc">特製無麩質千層餅皮，層層夾入大溪地香草卡士達醬，口感酥脆滑順、甜而不膩。</p>
+            </div>
+            <a href="service-detail.html?item=mille-feuille" class="btn btn-secondary btn-sm" style="text-align: center; padding: 8px 16px; font-size: 13px;">查看風味詳情</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+          <p>嚴選小農契作食材與精品手沖咖啡，在台北大安區提供一處充滿日光與慢活節奏的早午餐棲所。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">美味菜單</a></li>
+            <li><a href="portfolio.html">日光空間</a></li>
+            <li><a href="process.html">小農溯源</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>美味專區</h3>
+          <ul>
+            <li><a href="reviews.html">饕客評價</a></li>
+            <li><a href="blog.html">晨光手札</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂位</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>聯絡資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區新生南路三段 108 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9988</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> hello@lingercafe.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Linger Cafe & Brunch. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Toggle & Window -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">晨光助理 Linger Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與訂位說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎光臨晨光漫步早午餐！我是您的晨光AI管家，今天想了解店內的「低消規定」、「營業時間」還是「推薦菜單」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Custom logic for Interactive Menu Filter page
+    document.addEventListener('DOMContentLoaded', function() {
+      const categoryButtons = document.querySelectorAll('.filter-btn');
+      const veganCheckbox = document.getElementById('filter-vegan');
+      const gfCheckbox = document.getElementById('filter-gf');
+      const nutsCheckbox = document.getElementById('filter-nuts');
+      const menuCards = document.querySelectorAll('.menu-item-card');
+
+      let currentCategory = 'all';
+
+      // Category filter trigger
+      categoryButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          categoryButtons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          currentCategory = this.getAttribute('data-category');
+          applyFilters();
+        });
+      });
+
+      // Dietary preference trigger
+      [veganCheckbox, gfCheckbox, nutsCheckbox].forEach(chk => {
+        chk.addEventListener('change', applyFilters);
+      });
+
+      function applyFilters() {
+        const isVeganChecked = veganCheckbox.checked;
+        const isGfChecked = gfCheckbox.checked;
+        const isNutsChecked = nutsCheckbox.checked; // If checked, only show items with nuts-free=true
+
+        menuCards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          const isVegan = card.getAttribute('data-vegan') === 'true';
+          const isGf = card.getAttribute('data-gf') === 'true';
+          const isNutsFree = card.getAttribute('data-nuts') === 'true';
+
+          let categoryMatch = (currentCategory === 'all' || cardCategory === currentCategory);
+          let veganMatch = (!isVeganChecked || isVegan);
+          let gfMatch = (!isGfChecked || isGf);
+          let nutsMatch = (!isNutsChecked || isNutsFree);
+
+          if (categoryMatch && veganMatch && gfMatch && nutsMatch) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

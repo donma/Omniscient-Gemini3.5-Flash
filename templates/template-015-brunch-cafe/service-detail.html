@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>餐點詳情 | 晨光漫步早午餐 Linger Cafe & Brunch</title>
+  <meta name="description" content="深入了解晨光漫步每道精緻餐點的食材溯源、烹飪理念與風味層次，讓您的味蕾與健康在慢食中起舞。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Service Detail Specific Styles */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      margin-top: 40px;
+    }
+    .detail-visual {
+      background: linear-gradient(135deg, #faedcd 0%, #d4a373 100%);
+      border-radius: var(--border-radius);
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-visual i {
+      font-size: 120px;
+      color: var(--primary-color);
+      opacity: 0.85;
+    }
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .detail-header {
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    .detail-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .detail-name {
+      font-size: 38px;
+    }
+    .detail-price-badge {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+    .detail-desc-text {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+    .spec-block {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+    .spec-block h4 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: var(--primary-color);
+    }
+    .spec-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .spec-list li {
+      font-size: 14px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nutrition-facts {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 20px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+    }
+    .nutrition-item .num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+    .nutrition-item .unit {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 768px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .detail-visual {
+        min-height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links left-links" id="left-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">美味菜單</a></li>
+        <li><a href="portfolio.html">日光空間</a></li>
+      </ul>
+      <div class="logo">
+        <a href="index.html">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+        </a>
+      </div>
+      <ul class="nav-links right-links" id="right-links">
+        <li><a href="process.html">小農溯源</a></li>
+        <li><a href="reviews.html">饕客評價</a></li>
+        <li><a href="blog.html">晨光手札</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">MENU DETAIL</span>
+      <h1 class="hero-title" id="page-banner-title">風味與故事詳情</h1>
+      <p class="hero-description">每一道餐點背後都是我們對品質的深刻承諾。</p>
+    </div>
+  </section>
+
+  <!-- Detail Content Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="detail-grid">
+        <!-- Visual Side -->
+        <div class="detail-visual" id="item-visual-box">
+          <i class="fa-solid fa-plate-wheat" id="item-icon"></i>
+        </div>
+
+        <!-- Info Side -->
+        <div class="detail-info">
+          <div>
+            <div class="detail-header">
+              <div class="detail-name-row">
+                <h2 class="detail-name" id="item-title">載入中...</h2>
+                <span class="detail-price-badge" id="item-price">...</span>
+              </div>
+              <div id="item-tags-container"></div>
+            </div>
+
+            <p class="detail-desc-text" id="item-description">正在加載餐點的詳細敘述與產地履歷，請稍候...</p>
+
+            <div class="spec-block">
+              <h4>食材與風味指標</h4>
+              <ul class="spec-list" id="item-spec-list">
+                <li><i class="fa-solid fa-check" style="color: var(--accent-color);"></i> 嚴選優質食材</li>
+              </ul>
+              
+              <!-- Nutrition facts -->
+              <div class="nutrition-facts" id="nutrition-area">
+                <div class="nutrition-item">
+                  <span class="num" id="nut-cal">-</span>
+                  <span class="unit">熱量 (kcal)</span>
+                </div>
+                <div class="nutrition-item">
+                  <span class="num" id="nut-pro">-</span>
+                  <span class="unit">蛋白質 (g)</span>
+                </div>
+                <div class="nutrition-item">
+                  <span class="num" id="nut-carbs">-</span>
+                  <span class="unit">碳水化合物 (g)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap;">
+            <a href="services.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> 返回菜單</a>
+            <a href="booking.html" class="btn btn-primary">立即預約用餐</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-title">LINGER</div>
+          <div class="logo-sub">CAFE & BRUNCH</div>
+          <p>嚴選小農契作食材與精品手沖咖啡，在台北大安區提供一處充滿日光與慢活節奏的早午餐棲所。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">美味菜單</a></li>
+            <li><a href="portfolio.html">日光空間</a></li>
+            <li><a href="process.html">小農溯源</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>美味專區</h3>
+          <ul>
+            <li><a href="reviews.html">饕客評價</a></li>
+            <li><a href="blog.html">晨光手札</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂位</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>聯絡資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區新生南路三段 108 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9988</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> hello@lingercafe.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Linger Cafe & Brunch. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Toggle & Window -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">晨光助理 Linger Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與訂位說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎光臨晨光漫步早午餐！我是您的晨光AI管家，今天想了解店內的「低消規定」、「營業時間」還是「推薦菜單」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Menu data
+      const menuData = {
+        'brunch-classic': {
+          title: '晨光小農經典拼盤',
+          price: 'NT$ 380',
+          icon: 'fa-plate-wheat',
+          bg: 'linear-gradient(135deg, #faedcd 0%, #e9d8b3 100%)',
+          desc: '這是晨光漫步的靈魂招牌！選用挪威深海鮭魚，經蒔蘿與海鹽低溫醃製後慢煎，外皮焦香、肉質細嫩。搭配屏東小農有機雞蛋煎製的法式滑蛋，入口極致綿密。麵包則是我們自家烘焙坊的招牌酸種麵包，經36小時低溫慢速發酵，帶有天然的微酸香氣與迷人的咀嚼感。配上香烤季節時蔬，營養均衡且風味層次豐富。',
+          tags: ['經典人氣', '無添加', '不含堅果'],
+          specs: [
+            '小農有機土雞蛋直供',
+            '手作低溫發酵酸種麵包',
+            '進口蒔蘿鮭魚慢火嫩煎',
+            '富含優質 Omega-3 與纖維'
+          ],
+          nut: { cal: 520, pro: 32, carbs: 45 }
+        },
+        'avocado-salad': {
+          title: '酪梨奇亞籽暖沙拉',
+          price: 'NT$ 320',
+          icon: 'fa-leaf',
+          bg: 'linear-gradient(135deg, #faedcd 0%, #faedcd 100%)',
+          desc: '專為注重健康與全素食饕客打造的活力沙拉。主體選用大安小農當季直供的無毒溫室水耕生菜，口感鮮甜脆嫩。主角是熟度完美的哈斯酪梨，口感滑順如奶油，並撒上富含膳食纖維的超級食物奇亞籽。搭配微酸清爽的黃檸檬油醋汁，喚醒全身健康細胞。',
+          tags: ['全素友善', '無麩質', '不含堅果'],
+          specs: [
+            '100% 全素食譜調配',
+            '進口哈斯酪梨新鮮切片',
+            '屏東綠野奇亞籽點綴',
+            '無麩質健康輕食首選'
+          ],
+          nut: { cal: 280, pro: 8, carbs: 18 }
+        },
+        'cinnamon-roll': {
+          title: '焦糖威士忌肉桂捲',
+          price: 'NT$ 160',
+          icon: 'fa-cookie',
+          bg: 'linear-gradient(135deg, #faedcd 0%, #d4a373 100%)',
+          desc: '甜點師每日清晨限量手工揉製烘烤。採用日本凱薩琳麵粉與法國飛雪醱酵奶油，打造蓬鬆濕潤的絕佳質地。肉桂粉選用斯里蘭卡錫蘭肉桂，香氣溫和典雅。頂部淋上主廚特調的焦糖威士忌淋醬，帶有微醺而厚實的層次感，最後撒上低溫烤香的香脆胡桃碎，是無數肉桂捲迷心中的第一名。',
+          tags: ['超人氣', '微醺風味', '含胡桃堅果'],
+          specs: [
+            '日本凱薩琳麵粉製作',
+            '法國飛雪醱酵奶油香氣',
+            '主廚特調焦糖威士忌醬',
+            '斯里蘭卡錫蘭優質肉桂'
+          ],
+          nut: { cal: 410, pro: 6, carbs: 54 }
+        },
+        'yirgacheffe': {
+          title: '衣索比亞 耶加雪菲',
+          price: 'NT$ 200',
+          icon: 'fa-mug-hot',
+          bg: 'linear-gradient(135deg, #faedcd 0%, #8b5a2b 100%)',
+          desc: '嚴選衣索比亞耶加雪菲產區 G1 頂級水洗豆，由本店自家中淺度烘焙，精細保留咖啡豆本身的高雅花果香。手工精心調配水溫與沖煮流速。前調充滿粉紅蜜桃與佛手柑的輕盈芬芳，中調化為迷人的茉莉花茶感，酸質如同新鮮檸檬般乾淨活潑，尾韻甘甜且持久。',
+          tags: ['自家烘焙', '精品手沖', '淺中烘焙'],
+          specs: [
+            '水洗處理法 G1 等級單品豆',
+            '中淺度自家烘焙釋放花果香',
+            '手工精準溫控手沖萃取',
+            '明亮討喜的檸檬柑橘酸質'
+          ],
+          nut: { cal: 5, pro: 0.2, carbs: 1 }
+        },
+        'geisha': {
+          title: '巴拿馬 藝妓 (Geisha)',
+          price: 'NT$ 350',
+          icon: 'fa-coffee-roller',
+          bg: 'linear-gradient(135deg, #f5eedc 0%, #c97a7a 100%)',
+          desc: '被譽為咖啡界皇冠上的明珠。這款來自巴拿馬翡翠莊園的藝妓咖啡豆，以其無與倫比的精緻風味著稱。乾香帶有強烈的玫瑰花與熱帶水果甜香。啜吸時，豐富的草莓、芒果、水蜜桃等熱帶水果風味在口中爆發，伴隨著白茶般的高雅尾韻，酸值極致細緻，層次悠長。',
+          tags: ['限量莊園', '頂級單品', '慢活手沖'],
+          specs: [
+            '巴拿馬精品莊園空運直供',
+            '精緻日曬處理法，層次飽滿',
+            '咖啡界公認最頂級品種之一',
+            '茶香與熱帶水果交織的交響樂'
+          ],
+          nut: { cal: 6, pro: 0.2, carbs: 1.2 }
+        },
+        'mille-feuille': {
+          title: '無麩質法式千層派',
+          price: 'NT$ 180',
+          icon: 'fa-cake-candles',
+          bg: 'linear-gradient(135deg, #faedcd 0%, #faedcd 100%)',
+          desc: '為了讓麩質過敏的顧客也能無憂品嚐法式經典，我們的甜點師開發了這款無麩質千層派。餅皮使用特製無麩質米粉調配，烘烤後口感極致酥脆。每層均勻抹上大溪地香草莢製成的卡士達內餡，風味飽滿、香氣馥郁，給您完美而輕盈的甜點體驗。',
+          tags: ['無麩質', '無蛋奶可諮詢', '法式甜點'],
+          specs: [
+            '特製無麩質米粉千層皮',
+            '嚴選大溪地頂級香草莢',
+            '甜度適中，酥脆與綿密交融',
+            '健康無負擔的法式優雅'
+          ],
+          nut: { cal: 320, pro: 4, carbs: 36 }
+        }
+      };
+
+      // Get item query parameter
+      const params = new URLSearchParams(window.location.search);
+      const itemKey = params.get('item') || 'brunch-classic';
+
+      const data = menuData[itemKey] || menuData['brunch-classic'];
+
+      // Render page contents
+      document.getElementById('page-banner-title').textContent = data.title;
+      document.getElementById('item-title').textContent = data.title;
+      document.getElementById('item-price').textContent = data.price;
+      document.getElementById('item-description').textContent = data.desc;
+      
+      // Render icon & background
+      const iconEl = document.getElementById('item-icon');
+      iconEl.className = `fa-solid ${data.icon}`;
+      
+      const visualBox = document.getElementById('item-visual-box');
+      visualBox.style.background = data.bg;
+      if (data.icon === 'fa-mug-hot' || data.icon === 'fa-coffee-roller') {
+        iconEl.style.color = 'white';
+      } else {
+        iconEl.style.color = 'var(--primary-color)';
+      }
+
+      // Render tags
+      const tagsContainer = document.getElementById('item-tags-container');
+      tagsContainer.innerHTML = '';
+      data.tags.forEach(t => {
+        const span = document.createElement('span');
+        span.className = 'menu-tag diet';
+        span.style.marginRight = '8px';
+        span.style.marginTop = '4px';
+        span.style.display = 'inline-block';
+        span.textContent = t;
+        tagsContainer.appendChild(span);
+      });
+
+      // Render specs
+      const specList = document.getElementById('item-spec-list');
+      specList.innerHTML = '';
+      data.specs.forEach(s => {
+        const li = document.createElement('li');
+        li.innerHTML = `<i class="fa-solid fa-check" style="color: var(--accent-color);"></i> ${s}`;
+        specList.appendChild(li);
+      });
+
+      // Render nutrition
+      document.getElementById('nut-cal').textContent = data.nut.cal;
+      document.getElementById('nut-pro').textContent = data.nut.pro;
+      document.getElementById('nut-carbs').textContent = data.nut.carbs;
+    });
+  </script>
+</body>
+</html>

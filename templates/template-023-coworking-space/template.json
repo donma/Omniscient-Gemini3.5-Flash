@@ -1,0 +1,43 @@
+{
+  "id": "template-023",
+  "name": "聚光空間",
+  "category": "local-brand",
+  "industry": "coworking-space",
+  "theme": "bento-modern-gray-teal",
+  "colorScheme": {
+    "primary": "#008080",
+    "secondary": "#607d8b",
+    "accent": "#ff5722",
+    "background": "#f8f9fa",
+    "text": "#212529"
+  },
+  "fonts": {
+    "body": "Noto Sans TC",
+    "display": "Outfit"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "top-badge-floating-nav",
+    "modern-workspace-collaborative-hero",
+    "space-amenities-bento-plans-booking-map",
+    "meeting-room-interactive-booking",
+    "community-events-blog",
+    "bento-layout-design"
+  ],
+  "targetAudience": "freelancers-startups-remote-workers",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

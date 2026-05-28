@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清水模建築、極簡空間設計專欄 | STUDIO NOIR</title>
+    <meta name="description" content="閱讀 STUDIO NOIR 設計專欄。探索清水混凝土美學、大跨距結構力學、室內隱形收邊與漫射光學設計。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="arch-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="arch-logo">STUDIO<span>.</span>NOIR</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="arch-nav-link">首頁</a>
+                <a href="about.html" class="arch-nav-link">工坊理念</a>
+                <a href="services.html" class="arch-nav-link">建案目錄</a>
+                <a href="portfolio.html" class="arch-nav-link">完工相簿</a>
+                <a href="reviews.html" class="arch-nav-link">業主反饋</a>
+                <a href="faq.html" class="arch-nav-link">常見問題</a>
+                <a href="booking.html" class="arch-nav-link">預約設計</a>
+                <a href="process.html" class="arch-nav-link">委託流程</a>
+                <a href="blog.html" class="arch-nav-link active">前衛專欄</a>
+                <a href="contact.html" class="arch-nav-link">聯絡工坊</a>
+            </nav>
+
+            <button class="arch-hamburger d-lg-none" id="arch-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="arch-overlay" id="arch-overlay"></div>
+    <div class="arch-drawer" id="arch-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="arch-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="arch-nav-link">首頁</a>
+        <a href="about.html" class="arch-nav-link">工坊理念</a>
+        <a href="services.html" class="arch-nav-link">建案目錄</a>
+        <a href="portfolio.html" class="arch-nav-link">完工相簿</a>
+        <a href="reviews.html" class="arch-nav-link">業主反饋</a>
+        <a href="faq.html" class="arch-nav-link">常見問題</a>
+        <a href="booking.html" class="arch-nav-link">預約設計</a>
+        <a href="process.html" class="arch-nav-link">委託流程</a>
+        <a href="blog.html" class="arch-nav-link active">前衛專欄</a>
+        <a href="contact.html" class="arch-nav-link">聯絡工坊</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="arch-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>前衛專欄</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--arch-primary);">// Monolithic Thoughts</span>
+                <h1 class="font-display text-white mt-2 mb-3">NOIR 空間論壇</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">在此記錄我們對現代主義、清水混凝土工藝、幾何力學結構與室內光影秩序的理論探討。</p>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="row g-4 justify-content-center">
+                <!-- Post 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="arch-box h-100 d-flex flex-column justify-content-between p-3" style="background: var(--arch-panel);">
+                        <div>
+                            <div class="mb-3 border border-secondary" style="overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500" alt="清水模牆" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="small font-display" style="color: var(--arch-primary);">2026.05.24 // Concrete Craft</span>
+                            <h3 class="font-serif text-white h5 my-2">清水模混凝土與光影刻痕：原始材料的表情</h3>
+                            <p class="text-muted small">探討清水模拆模後表面所呈現的手工微小孔洞、拉桿孔對齊線，是如何在日光的移動下，產生溫潤的漫射明暗...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="arch-btn arch-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="arch-box h-100 d-flex flex-column justify-content-between p-3" style="background: var(--arch-panel);">
+                        <div>
+                            <div class="mb-3 border border-secondary" style="overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500" alt="極簡設計" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="small font-display" style="color: var(--arch-primary);">2026.05.08 // Interior Minimalism</span>
+                            <h3 class="font-serif text-white h5 my-2">消失的踢腳板：極簡空間收邊與隱形分割線</h3>
+                            <p class="text-muted small">極簡主義的核心在於「看不見的細節」。我們如何透過牆面底部凹槽、隱形門框與極窄五金線，將視覺雜音降到...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="arch-btn arch-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="arch-box h-100 d-flex flex-column justify-content-between p-3" style="background: var(--arch-panel);">
+                        <div>
+                            <div class="mb-3 border border-secondary" style="overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500" alt="大挑簷" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="small font-display" style="color: var(--arch-primary);">2026.04.18 // Structural Physics</span>
+                            <h3 class="font-serif text-white h5 my-2">無支柱大挑簷：建築物理力學的懸挑藝術</h3>
+                            <p class="text-muted small">解析現代別墅在無外露立柱支撐下，如何透過內部鋼骨桁架與拉力平衡，將巨大挑簷伸出牆體 5 米以上...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="arch-btn arch-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #040405; border-top: 1px solid var(--arch-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="arch-logo fs-4">STUDIO<span>.</span>NOIR</a>
+                    <p class="text-muted small mt-2">提供高端清水模自建、豪華住宅規劃與極簡主義室內空間設計之全案委託服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">STUDIO INQUIRIES</h5>
+                    <p class="text-muted small">專案洽談登記專線：<br><span class="text-white">02-2550-9999</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 STUDIO NOIR. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

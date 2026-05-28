@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>好評見證 | 啟航語文學院 Vanguard Language Academy</title>
+  <meta name="description" content="閱讀啟航語文學院學生與家長的真實好評見證。無論是多益、雅思衝刺還是兒童美語，啟航都以高滿意度陪伴學員共同成長。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Reviews Grid layout */
+    .reviews-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .review-bubble {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .review-bubble:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .review-stars {
+      color: #ffc107; /* Bright Star Gold */
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .review-author-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+    }
+
+    .author-avatar-placeholder {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d6efd 0%, #ffca28 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .author-name-group h4 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .author-course-tag {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .review-rating-summary {
+      background-color: var(--bg-darker);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .summary-score-block {
+      text-align: center;
+    }
+
+    .summary-score-val {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1;
+    }
+
+    .summary-stars {
+      color: #ffc107;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+
+    .summary-count {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .summary-bar-chart {
+      flex-grow: 1;
+      max-width: 450px;
+    }
+
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .chart-bar-bg {
+      flex-grow: 1;
+      height: 8px;
+      background-color: #dbe2ec;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      background-color: var(--secondary-color);
+      border-radius: 4px;
+    }
+
+    @media (max-width: 992px) {
+      .reviews-masonry {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .reviews-masonry {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">VANGUARD</span>
+          <span class="logo-sub">啟航語文學院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">核心課程</a></li>
+        <li><a href="portfolio.html">學員佳績</a></li>
+        <li><a href="process.html">學習路徑</a></li>
+        <li><a href="reviews.html" class="active">好評見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">免費預約試聽</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">STUDENT REVIEWS</span>
+      <h1 class="hero-title">聽聽學員們<span>怎麼說</span></h1>
+      <p class="hero-description">每一則評論都是啟航學員與家長最真實的學習回饋，也是我們持續追求教學卓越的動力。</p>
+    </div>
+  </section>
+
+  <!-- Rating Summary and Reviews Grid -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <!-- Rating Summary Block -->
+      <div class="review-rating-summary">
+        <div class="summary-score-block">
+          <span class="summary-score-val">4.9</span>
+          <div class="summary-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <span class="summary-count">基於 240+ 位學員的真實回饋</span>
+        </div>
+        
+        <div class="summary-bar-chart">
+          <!-- 5 star -->
+          <div class="chart-row">
+            <span style="width: 45px;">5 星</span>
+            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 90%;"></div></div>
+            <span style="width: 35px; text-align: right;">90%</span>
+          </div>
+          <!-- 4 star -->
+          <div class="chart-row">
+            <span style="width: 45px;">4 星</span>
+            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 8%;"></div></div>
+            <span style="width: 35px; text-align: right;">8%</span>
+          </div>
+          <!-- 3 star -->
+          <div class="chart-row">
+            <span style="width: 45px;">3 星</span>
+            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 2%;"></div></div>
+            <span style="width: 35px; text-align: right;">2%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Masonry Grid -->
+      <div class="reviews-masonry">
+        <!-- Review 1 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「自從把小學三年級的女兒送到啟航，她回家後對英文的態度完全變了！以前背單字像在上刑，現在每天跟著啟航的線上拼讀 App 玩遊戲，還會抓著爸爸用英文自我介紹，做家長的真的非常驚喜！」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">林</div>
+            <div class="author-name-group">
+              <h4>林雅惠 (Emma的媽媽)</h4>
+              <span class="author-course-tag">啟蒙兒童互動美語班</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「因為申請國外研究所卡在雅思寫作只有 5.5。啟航的 David 老師看出了我文章裡的『台式贅字與文法邏輯錯誤』，幫我重塑了學術段落大綱。經過 8 週一對一特訓直接衝到 7.5，簡直不可思議！」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">張</div>
+            <div class="author-name-group">
+              <h4>張凱傑 (Kevin Chang)</h4>
+              <span class="author-course-tag">雅思 8 週高分衝刺班</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p class="review-text">「外企面試需要英文簡報，我長年不敢開口。啟航的商務英語會話班採取六人極小班沙龍制，老師 David 非常有耐心地引導我們做談判與發言演練，現在跟海外同事開會我再也不發抖了。」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">陳</div>
+            <div class="author-name-group">
+              <h4>陳智明 (George Chen)</h4>
+              <span class="author-course-tag">職場商務英語會話班</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「啟航最大的優點就是學費完全公開，每季付費也不強迫推銷不綁年約，上課時間和教材調整都很彈性。這是我在台北見過最乾淨透明、不玩花招的良心补习班。」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">李</div>
+            <div class="author-name-group">
+              <h4>李美齡 (多益學員)</h4>
+              <span class="author-course-tag">多益金色證照特訓班</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="review-bubble">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「大安校區的硬體設備真的很棒，交誼廳像咖啡館一樣，有很多免費的高階英文原文書和原版雜誌可以借閱。外教老師大方熱情，即使課間在走廊遇到也能很自然聊上幾句。」</p>
+          <div class="review-author-info">
+            <div class="author-avatar-placeholder">王</div>
+            <div class="author-name-group">
+              <h4>王宗翰 (成人學員)</h4>
+              <span class="author-course-tag">職場商務英語會話班</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">VANGUARD</div>
+          <div class="logo-sub">啟航語文學院</div>
+          <p>明亮活力黃藍色彩對比、透明化學費方案，專注於提供真正高成效的兒童美語、出國留學檢定與成人商務英語培訓。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌故事</a></li>
+            <li><a href="services.html">核心課程</a></li>
+            <li><a href="portfolio.html">學員佳績</a></li>
+            <li><a href="process.html">學習路徑</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>學員服務</h3>
+          <ul>
+            <li><a href="reviews.html">好評見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約試聽</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大安旗艦分校</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 88 號 2 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> info@vanguard-language.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vanguard Language Academy. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">啟航課程顧問小助手</div>
+        <div class="chat-header-subtitle">在線即時回覆學費方案與試聽時段</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到啟航語文學院！我是您的線上課程顧問。想了解關於「學費方案對照」、「線上程度分班自測」還是「免費試聽體驗時段」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "template-011",
+  "name": "Music Festival - 獨立音樂祭與電音狂歡盛典",
+  "slug": "music-festival",
+  "description": "專為大型戶外音樂祭、電子音樂節、地下獨立音樂盛典打造的霓虹科技感網頁。包含互動式舞台演出時間表、購票試算器與線上搶票預約系統。",
+  "category": "娛樂與活動",
+  "tags": ["音樂祭", "電音節", "售票系統", "迷幻霓虹", "動態陣容"],
+  "backgroundMode": "dark",
+  "layoutType": "Immersive / Fullscreen 互動型",
+  "themeColor": "#a855f7",
+  "features": [
+    "電子霓虹動態陣容首頁",
+    "互動式不同票種與周邊商品購票計算器",
+    "多舞台演出時間表（Timetable）排程展示",
+    "大型活動入場電子門票線上預約系統"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

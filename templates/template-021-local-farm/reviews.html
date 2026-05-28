@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>遊客好評 | 禾光農場 Golden Ray Farm</title>
+  <meta name="description" content="閱讀參訪禾光農場的遊客真實評價，從一日農夫採摘體驗、有機蔬菜箱配送，到親子手作DIY活動的真心話分享。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Reviews Style */
+    .reviews-summary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 60px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .rating-big {
+      text-align: center;
+      border-right: 1px solid var(--border-color);
+      padding-right: 40px;
+    }
+    
+    .rating-num {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1;
+    }
+    
+    .stars-large {
+      color: var(--accent-color);
+      font-size: 22px;
+      margin: 15px 0 8px;
+    }
+    
+    .rating-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 13px;
+    }
+    
+    .bar-outer {
+      flex: 1;
+      height: 8px;
+      background-color: var(--bg-color);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .bar-inner {
+      height: 100%;
+      background-color: var(--primary-color);
+      border-radius: 4px;
+    }
+    
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+    
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+    
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--bg-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 20px;
+      border: 2px solid var(--border-color);
+    }
+    
+    .user-meta h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    
+    .stars-small {
+      color: var(--accent-color);
+      font-size: 12px;
+    }
+    
+    .review-date {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      opacity: 0.8;
+    }
+    
+    .review-content {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .review-badge {
+      display: inline-block;
+      background-color: rgba(56, 142, 60, 0.08);
+      color: var(--primary-color);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    .form-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      max-width: 700px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .form-control {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(56, 142, 60, 0.1);
+    }
+    
+    .rating-select {
+      display: flex;
+      gap: 10px;
+      font-size: 24px;
+      color: var(--border-color);
+      cursor: pointer;
+      margin: 8px 0;
+    }
+    
+    .rating-select i.active {
+      color: var(--accent-color);
+    }
+
+    @media (max-width: 768px) {
+      .reviews-summary {
+        grid-template-columns: 1fr;
+      }
+      .rating-big {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-right: 0;
+        padding-bottom: 30px;
+      }
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GOLDEN RAY</span>
+          <span class="logo-sub">禾光農場</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="portfolio.html">四季圖鑑</a></li>
+        <li><a href="process.html">配送故事</a></li>
+        <li><a href="reviews.html" class="active">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">線上預約</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">REVIEWS</span>
+      <h1 class="hero-title">遊客與訂戶的<span>真實田園體驗</span></h1>
+      <p class="hero-description">誠實面對自然，大聲傾聽反饋。不論是一日採草莓番茄，還是每週到府蔬菜箱，感謝有您的足跡。</p>
+    </div>
+  </section>
+
+  <!-- Reviews Summary & Grid Section -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <!-- Summary Block -->
+      <div class="reviews-summary">
+        <div class="rating-big">
+          <div class="rating-num">4.9</div>
+          <div class="stars-large">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p style="font-size: 14px; color: var(--text-secondary);">基於 280+ 位遊客及訂戶評價</p>
+        </div>
+        <div class="rating-bars">
+          <div class="rating-bar-row">
+            <span style="width: 50px;">5 顆星</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 92%;"></div></div>
+            <span style="width: 40px; text-align: right;">92%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span style="width: 50px;">4 顆星</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 6%;"></div></div>
+            <span style="width: 40px; text-align: right;">6%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span style="width: 50px;">3 顆星</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 2%;"></div></div>
+            <span style="width: 40px; text-align: right;">2%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedbacks list -->
+      <div class="reviews-grid" id="reviews-container">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="user-meta">
+              <h3>陳雅婷 (大安區家長)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-05-10</div>
+          <div class="review-content">
+            「週末帶小孩來體驗一日農夫課程，挖土、認識落葉堆肥，還有窯烤披薩DIY。孩子玩得滿身泥巴卻超級興奮！最棒的是這裡提倡不灑農藥，帶回家的蕃茄非常甜，非常推薦有小孩的台北市家庭來共學！」
+          </div>
+          <span class="review-badge">體驗：親子食農DIY</span>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="user-meta">
+              <h3>林健明 (上班族)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-05-04</div>
+          <div class="review-content">
+            「訂閱禾光的旬味有機蔬菜箱已經兩個月了。每週三下班前都會準時冷鏈配送到管理室。打開蔬菜箱，葉菜都非常飽滿，甚至還帶有一點清晨的泥土芬芳。比起超市裡包裝精美但乾癟的菜，禾光的菜吃得出生命力與自然的甘甜。」
+          </div>
+          <span class="review-badge">訂閱：週配送蔬菜箱</span>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+            <div class="user-meta">
+              <h3>張筱筠 (健身教練)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-04-28</div>
+          <div class="review-content">
+            「農場在捷運站附近，走一小段路就到了，非常方便。有機小黃瓜口感特別脆爽無澀味，富含水分，簡直是夏天減脂沙拉的極品！農民的解說非常中肯，不吹噓。可惜週末人比較多，強烈建議提早線上預約。」
+          </div>
+          <span class="review-badge">體驗：當季採果體驗</span>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="user-avatar"><i class="fa-solid fa-user-ninja"></i></div>
+            <div class="user-meta">
+              <h3>王志豪 (環保推廣者)</h3>
+              <div class="stars-small">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">2026-04-15</div>
+          <div class="review-content">
+            「支持禾光用都市落葉回收發酵做堆肥的循環做法，這才是真正的減碳農業。他們的草生法雖然要多花很多人工除草，但換來的是土壤滿滿的活力，作物吃起來真的很有風味，這才是食物該有的味道。」
+          </div>
+          <span class="review-badge">訂閱：常態支持者</span>
+        </div>
+      </div>
+
+      <!-- Add Review Form -->
+      <div class="form-wrap">
+        <h2 style="font-size: 24px; text-align: center; margin-bottom: 30px;">撰寫您的<span>體驗好評</span></h2>
+        <form id="feedback-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="review-name">姓名 / 稱呼</label>
+              <input type="text" id="review-name" class="form-control" placeholder="例：陳小姐" required>
+            </div>
+            <div class="form-group">
+              <label for="review-type">體驗項目</label>
+              <select id="review-type" class="form-control" style="appearance: none;">
+                <option value="親子食農DIY">親子食農DIY</option>
+                <option value="當季採果體驗">當季採果體驗</option>
+                <option value="週配送蔬菜箱">週配送蔬菜箱</option>
+                <option value="其他訪客參觀">其他訪客參觀</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label>體驗評分</label>
+            <div class="rating-select" id="rating-stars">
+              <i class="fa-solid fa-star active" data-rating="1"></i>
+              <i class="fa-solid fa-star active" data-rating="2"></i>
+              <i class="fa-solid fa-star active" data-rating="3"></i>
+              <i class="fa-solid fa-star active" data-rating="4"></i>
+              <i class="fa-solid fa-star active" data-rating="5"></i>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label for="review-msg">您的回饋內容</label>
+            <textarea id="review-msg" class="form-control" rows="5" placeholder="請分享您的真實體驗心得，幫助更多市民認識這裡..." required></textarea>
+          </div>
+
+          <div style="text-align: center;">
+            <button type="submit" class="btn btn-primary" style="width: 200px;">送出好評</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GOLDEN RAY</div>
+          <div class="logo-sub">禾光農場</div>
+          <p>以質樸大地色調與長卷軸土地故事為基礎，倡導「地產地消、自然農法」，為台北家庭提供最安心新鮮的有機生鮮配送與親子食農教育。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">四季圖鑑</a></li>
+            <li><a href="process.html">配送故事</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>農場資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區臥龍街 188 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2732-5566</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@goldenrayfarm.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Ray Farm. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">田園小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與蔬菜箱訂閱說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到禾光農場！我是您的線上田園小管家。今天想了解關於「旬味有機蔬菜箱定價」、「本季草莓番茄採摘」還是「週末親子手作DIY體驗時間」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Rating star logic
+    const stars = document.querySelectorAll('#rating-stars i');
+    let selectedRating = 5;
+
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        const rating = parseInt(star.getAttribute('data-rating'));
+        selectedRating = rating;
+        stars.forEach(s => {
+          if (parseInt(s.getAttribute('data-rating')) <= rating) {
+            s.classList.add('active');
+          } else {
+            s.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // Form submit logic
+    const feedbackForm = document.getElementById('feedback-form');
+    const reviewsContainer = document.getElementById('reviews-container');
+
+    feedbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('review-name').value.trim();
+      const type = document.getElementById('review-type').value;
+      const msg = document.getElementById('review-msg').value.trim();
+      
+      if (!name || !msg) return;
+
+      // Create new review element
+      const card = document.createElement('div');
+      card.classList.add('review-card');
+      
+      let starHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= selectedRating) {
+          starHtml += '<i class="fa-solid fa-star"></i> ';
+        } else {
+          starHtml += '<i class="fa-regular fa-star" style="color: var(--border-color);"></i> ';
+        }
+      }
+
+      const today = new Date().toISOString().split('T')[0];
+
+      card.innerHTML = `
+        <div class="review-header">
+          <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="user-meta">
+            <h3>${name}</h3>
+            <div class="stars-small" style="color: var(--accent-color);">
+              ${starHtml}
+            </div>
+          </div>
+        </div>
+        <div class="review-date">${today}</div>
+        <div class="review-content">
+          「${msg}」
+        </div>
+        <span class="review-badge">體驗：${type}</span>
+      `;
+
+      // Insert at the beginning of list
+      reviewsContainer.insertBefore(card, reviewsContainer.firstChild);
+
+      // Reset form
+      feedbackForm.reset();
+      selectedRating = 5;
+      stars.forEach(s => s.classList.add('active'));
+
+      // Show toast
+      if (window.showToast) {
+        window.showToast('感謝您的好評！您的回饋已成功發布。');
+      }
+    });
+  </script>
+</body>
+</html>

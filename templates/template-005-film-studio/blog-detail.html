@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《餘白之處》幕後低光源佈光與曝光控制筆記 | AURA FILM</title>
+    <meta name="description" content="深入探討 AURA FILM 攝製《餘白之處》時所運用的低光源電影佈光、反差控制與動態範圍曝光技巧。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Film Header -->
+    <header class="film-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="film-logo">AURA<span>.</span>FILM</a>
+            <button class="menu-trigger-btn" id="film-menu-trigger"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+        </div>
+    </header>
+
+    <!-- Fullscreen Overlay Menu -->
+    <div class="fullscreen-menu-overlay" id="film-menu-overlay">
+        <button class="fullscreen-menu-close" id="film-menu-close"><i class="bi bi-x"></i></button>
+        <div class="fullscreen-menu-links">
+            <a href="index.html" class="fullscreen-nav-link">首頁</a>
+            <a href="about.html" class="fullscreen-nav-link">導演理念</a>
+            <a href="services.html" class="fullscreen-nav-link">攝製服務</a>
+            <a href="portfolio.html" class="fullscreen-nav-link">作品畫冊</a>
+            <a href="reviews.html" class="fullscreen-nav-link">故事</a>
+            <a href="faq.html" class="fullscreen-nav-link">常見問題</a>
+            <a href="booking.html" class="fullscreen-nav-link">預約檔期</a>
+            <a href="process.html" class="fullscreen-nav-link">製作流程</a>
+            <a href="blog.html" class="fullscreen-nav-link active">創作專欄</a>
+            <a href="contact.html" class="fullscreen-nav-link">聯絡工坊</a>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="py-5">
+        <div class="container" style="max-width: 800px;">
+            <nav class="film-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <a href="blog.html">創作專欄</a> &gt; <span>佈光技術專欄</span>
+            </nav>
+
+            <article class="text-white">
+                <header class="mb-5 text-center">
+                    <span class="badge bg-danger mb-2 font-mono">CINEMATOGRAPHY ARTICLE</span>
+                    <h1 class="font-mono display-6 mt-2">《餘白之處》低光源佈光與曝光控制實戰</h1>
+                    <div class="text-muted small mt-2">
+                        發布日期: 2026-05-18 | 作者: Aura Cinematography Desk
+                    </div>
+                </header>
+
+                <div class="text-muted mb-4 fs-5" style="line-height: 1.9;">
+                    <p>
+                        在紀錄片《餘白之處》的窯爐室內場景中，我們面臨著極為狹窄的物理空間與近乎為零的自然採光。在這種極端環境下，如果直接架設大功率的鎢絲燈或柔光箱，不僅會徹底破壞手工窯爐煙霧繚繞的原始氛圍，還會使陶藝師專注時的臉部反差顯得生硬突兀。
+                    </p>
+                    
+                    <h3 class="text-white font-mono mt-4 mb-3">// 回歸暗影：以反射光做為主光</h3>
+                    <p>
+                        為了保留陶土溫潤的土褐色澤與陰暗室內的微弱層次，我們放棄了直接照射手法，改用反射光。我們將一台 Aputure 600d 打在室內一側略微斑駁的清水模水泥牆面上，利用牆面的粗糙質地形成天然的巨大漫射光源（Bounce Light），做為被攝者的側方主光。
+                    </p>
+
+                    <!-- Technical Script/Code Box -->
+                    <div class="p-4 border border-secondary my-4" style="background: var(--film-panel);">
+                        <div class="text-white font-mono small mb-2">// 攝影機感光度與曝光參數</div>
+                        <ul class="list-unstyled text-muted small mb-0">
+                            <li>機身：ARRI Alexa Mini LF</li>
+                            <li>鏡頭：Cooke Anamorphic 50mm (開至最大光圈 T2.3)</li>
+                            <li>感光度：EI 800 (Native ISO)</li>
+                            <li>快門角度：180° (1/48s at 24fps)</li>
+                            <li>濾鏡：內建 0.6 ND 減光鏡 + 1/8 Black Pro-Mist 柔光鏡</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="text-white font-mono mt-4 mb-3">// 曝光安全與噪點控制</h3>
+                    <p>
+                        在 Alexa Mini 的 LOG-C 曝光曲線中，我們將最暗的陰影區域控制在波形圖的 15-20 IRE 之間。這樣既能在後期調色時，完美保留陰影中陶壁粗糙顆粒的紋路，又不至於讓畫面溢出雜色底噪。這就是我們常說的「守護陰影」：電影的魅力很多時候不在於讓觀眾看清一切，而在於那些沒入黑暗的無限餘白。
+                    </p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #020202; border-top: 1px solid var(--film-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="film-logo fs-4">AURA<span>.</span>FILM</a>
+                    <p class="text-muted small mt-2">獨立電影、紀實攝影與高質感商業廣告攝製工坊。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-mono">CONTACT ATELIER</h5>
+                    <p class="text-muted small">拍攝檔期洽談專線：<br><span class="text-white">02-2550-1111</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 AURA FILM. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

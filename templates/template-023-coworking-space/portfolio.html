@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>空間實景 | 聚光空間 Focus Space</title>
+  <meta name="description" content="瀏覽聚光空間信義基地的實景圖鑑。包括開放式共享工位、高隔音自修座、獨立辦公室、隔音視訊電話亭及手沖咖啡交流大廳。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Portfolio Styling */
+    .filter-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 10px 24px;
+      font-weight: 700;
+      border-radius: 30px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+    
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    
+    .portfolio-card {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .portfolio-img-wrap {
+      height: 220px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--primary-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .portfolio-img-wrap i {
+      font-size: 56px;
+      margin-bottom: 12px;
+    }
+    
+    .portfolio-img-wrap span {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      opacity: 0.8;
+    }
+    
+    .portfolio-tag-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--accent-color);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .portfolio-info {
+      padding: 25px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .portfolio-info h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+    
+    .portfolio-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    
+    .portfolio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 15px;
+      font-size: 12px;
+      color: var(--secondary-color);
+      font-weight: 700;
+    }
+
+    @media (max-width: 992px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">FOCUS SPACE</span>
+          <span class="logo-sub">聚光空間</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html">共享座位</a></li>
+        <li><a href="service-detail.html">會議室</a></li>
+        <li><a href="portfolio.html" class="active">空間實景</a></li>
+        <li><a href="process.html">入駐旅程</a></li>
+        <li><a href="reviews.html">會員好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">一日體驗</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">SPACE TOUR</span>
+      <h1 class="hero-title">高質感商務<span>工作空間實景圖鑑</span></h1>
+      <p class="hero-description">透過實景圖鑑，提早感受信義基地開放動態區、寂靜自修閣及獨立電話亭的硬體魅力。</p>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="section-padding">
+    <div class="container">
+      <!-- Filter Controls -->
+      <div class="filter-wrap">
+        <button class="filter-btn active" data-filter="all">全部實景</button>
+        <button class="filter-btn" data-filter="focus">個人專注</button>
+        <button class="filter-btn" data-filter="collab">團隊協作</button>
+        <button class="filter-btn" data-filter="lounge">休閒吧檯</button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="portfolio-grid" id="portfolio-grid">
+        <!-- Item 1 -->
+        <div class="portfolio-card" data-category="collab">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-laptop-code"></i>
+            <span>開放式共享區</span>
+            <div class="portfolio-tag-badge">團隊協作</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>開放式共享工作長桌</h3>
+            <p>配置北美胡桃木加寬工作桌，多孔獨立整合地插，並搭配護眼無眩光照明，最適合討論專案與交流想法。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-bolt"></i> 整合多插座電源</span>
+              <span>容納：40 席位</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="portfolio-card" data-category="focus">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-chair"></i>
+            <span>二樓寂靜專注區</span>
+            <div class="portfolio-tag-badge">個人專注</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>專屬固定座與自修閣</h3>
+            <p>二樓實行嚴格靜音。配備高背人體工學網椅、獨立密碼收納抽屜與軟式防噪耳機，適合需要高度沉浸思考的極客。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-volume-xmark"></i> 靜音規範自修</span>
+              <span>容納：25 席位</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="portfolio-card" data-category="lounge">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-mug-saucer"></i>
+            <span>精品咖啡吧檯</span>
+            <div class="portfolio-tag-badge">休閒吧檯</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>手沖吧檯與社群交流大廳</h3>
+            <p>每日供應精選單品豆，配置義大利半自動咖啡機及微波爐、冰箱。是工作間隙放鬆大腦、拓展人脈的絕佳地標。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-cookie-bite"></i> 不限供應茶水</span>
+              <span>休閒交流</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="portfolio-card" data-category="focus">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-phone-slash"></i>
+            <span>隔音視訊電話亭</span>
+            <div class="portfolio-tag-badge">個人專注</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>全隱私隔音視訊亭</h3>
+            <p>進口雙層中空隔音玻璃，配備獨立通風新風系統、冷光視訊美顏燈。保護商務通話與跨國線上談判隱私不洩露。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-shield-halved"></i> 100% 隔音保密</span>
+              <span>4 間配置</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="portfolio-card" data-category="collab">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-video"></i>
+            <span>商務會議室</span>
+            <div class="portfolio-tag-badge">團隊協作</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>12人智能液晶會議室</h3>
+            <p>配備 65吋液晶大電視、Jabra 全向降噪會議系統、超大磁吸寫字玻璃板。助您的商業提案展示一錘定音。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-tv"></i> 無線極速投屏</span>
+              <span>Room B 實景</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="portfolio-card" data-category="lounge">
+          <div class="portfolio-img-wrap">
+            <i class="fa-solid fa-champagne-glasses"></i>
+            <span>露天創客露台</span>
+            <div class="portfolio-tag-badge">休閒吧檯</div>
+          </div>
+          <div class="portfolio-info">
+            <h3>戶外休閒綠意露台</h3>
+            <p>配置戶外休閒椅與綠色灌木盆栽，遠眺台北101。是晚上舉辦社群創客沙龍、小酌放鬆或大腦充電的完美場所。</p>
+            <div class="portfolio-meta">
+              <span><i class="fa-solid fa-sun"></i> 101 大樓視野</span>
+              <span>戶外活動</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FOCUS SPACE</div>
+          <div class="logo-sub">聚光空間</div>
+          <p>座落於台北信義區核心，專為高效創作者、新創團隊與自由職人設計的高彈性現代共享辦公空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">共享座位</a></li>
+            <li><a href="service-detail.html">會議室</a></li>
+            <li><a href="portfolio.html">空間實景</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">會員好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>空間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市信義區基隆路一段 100 號 4 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2766-3300</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@focusspace.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Focus Space. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">社群管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與一日座位預約服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到聚光空間！我是您的線上社群管家。今天想了解關於「共享座位月租方案」、「一日體驗預約」、「會議室包場收費」還是「空間地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Simple filter logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+    
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.getAttribute('data-filter');
+        
+        portfolioCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

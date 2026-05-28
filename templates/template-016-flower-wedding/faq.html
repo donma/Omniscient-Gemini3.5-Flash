@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見問題 FAQ | 花樣約定婚禮花藝 Flora Promise</title>
+  <meta name="description" content="解答新人在婚禮花藝會場佈置、道具租借、訂金合約與退改政策、花卉季節等方面的常見疑問。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* FAQ accordion styling */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .faq-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-header-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+    }
+    .faq-header-btn i {
+      font-size: 16px;
+      color: var(--primary-color);
+      transition: var(--transition);
+    }
+    .faq-content {
+      padding: 0 24px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .faq-item.active {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item.active .faq-header-btn i {
+      transform: rotate(180deg);
+      color: var(--accent-color);
+    }
+    .faq-item.active .faq-content {
+      padding: 0 24px 24px 24px;
+      max-height: 200px;
+    }
+
+    /* Sidebar info */
+    .faq-sidebar-card {
+      background-color: var(--bg-darker);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      text-align: center;
+      height: fit-content;
+      position: sticky;
+      top: 120px;
+    }
+    .faq-sidebar-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .faq-sidebar-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .faq-sidebar-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">FLORA PROMISE</span>
+          <span class="logo-sub">Wedding Flowers</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌精神</a></li>
+        <li><a href="services.html">服務方案</a></li>
+        <li><a href="portfolio.html">主題相簿</a></li>
+        <li><a href="process.html">籌備流程</a></li>
+        <li><a href="reviews.html">幸福見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">FAQ</span>
+      <h1 class="hero-title">籌備貼心問答</h1>
+      <p class="hero-description">為您整理最常遇到的佈置合作事宜，幫助您在繁忙的籌備期心中踏實無憂。</p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="faq-layout">
+        <!-- Accordion Side -->
+        <div class="faq-accordion">
+          <!-- Q1 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q1. 建議提前多久預約婚禮花藝檔期？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              為確保頂級花藝設計與施工品質，我們每日在同一區域僅承接限量 2 檔客製佈置。熱門的大吉婚期（如秋季與春季週末）建議提前 3 至 6 個月預約諮詢並支付訂金保留檔期。
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q2. 首次一對一門市諮詢需要收費嗎？要準備什麼？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              首次的 60 分鐘一對一顧問諮詢是完全免費的。預約諮詢前，建議您準備好確定的婚期、宴客飯店廳別、預估桌數，以及收集 3 至 5 張您喜好的婚禮風格參考圖。
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q3. 會場客製化佈置有最低消費限制嗎？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              若是單純訂購新娘捧花與胸花組，並無低消限制。若是包含拍照背板、迎賓相本展示區及主舞台等現場客製化花藝佈置，大台北地區的最低消費為 NT$ 60,000。
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q4. 台北以外的縣市有提供服務嗎？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              有的！全台灣（含台中、高雄、宜蘭等）皆有提供服務。台北/新北以外的地區，我們將根據地點酌收冷鏈車馬費，以及設計團隊的外地架設工時費用。
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q5. 確認合作後的訂金與付款方式為何？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              雙方確認概念提案與預算後，需支付總金額的 30% 訂金以正式鎖定檔期。尾款於婚禮前 14 天進行最終確認並付清。我們接受現金、銀行轉帳及信用卡支付。
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="faq-item">
+            <button class="faq-header-btn">
+              <span>Q6. 若因為不可抗力因素需改期或取消，政策為何？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-content">
+              若因不可抗力天災，我們提供免費延期一次（需视當日檔期是否已滿）。若因私人因素於婚禮前 30 天取消，扣除已採購道具費用後退還訂金 50%；若於 14 天內取消，訂金恕不退還。
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Side -->
+        <div class="faq-sidebar-card">
+          <i class="fa-solid fa-calendar-check" style="font-size: 40px; color: var(--primary-color); margin-bottom: 20px;"></i>
+          <h3>還想深入了解？</h3>
+          <p>與我們的專業顧問進行一對一免費面談，我們將為您解答更詳細的客製細節。</p>
+          <a href="booking.html" class="btn btn-primary" style="width: 100%;">預約免費諮詢 Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FLORA PROMISE</div>
+          <div class="logo-sub">Wedding Flowers</div>
+          <p>高端客製化婚禮花藝會場設計，為每對新人締造夢想中的婚宴舞台，留下永恆的雋永瞬間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌精神</a></li>
+            <li><a href="services.html">服務方案</a></li>
+            <li><a href="portfolio.html">主題相簿</a></li>
+            <li><a href="process.html">籌備流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>顧客服務</h3>
+          <ul>
+            <li><a href="reviews.html">幸福見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>展間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary-color); margin-right: 8px;"></i> 台北市信義區忠孝東路五段 280 號 3 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--primary-color); margin-right: 8px;"></i> 02-2766-5588</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary-color); margin-right: 8px;"></i> info@florapromise.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flora Promise. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">花藝秘書 Flora Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        您好，我是花樣約定的線上花藝小秘書。很高興為您服務！請問您今天想了解「諮詢預約流程」、「低消預算」還是「婚禮設計風格」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const items = document.querySelectorAll('.faq-item');
+
+      items.forEach(item => {
+        const btn = item.querySelector('.faq-header-btn');
+        btn.addEventListener('click', function() {
+          const isActive = item.classList.contains('active');
+          
+          items.forEach(i => i.classList.remove('active'));
+
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

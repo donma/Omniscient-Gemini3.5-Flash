@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>關於安全實驗室 | CYBER SHIELD</title>
+    <meta name="description" content="深入了解 CYBER SHIELD 資安研發與防禦實驗室，我們由頂尖白帽駭客、資安專家與數據科學家組成。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="cyber-navbar navbar navbar-expand-lg py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="cyber-logo">CYBER_SHIELD</a>
+            
+            <nav class="d-none d-lg-flex gap-1">
+                <a href="index.html" class="cyber-nav-link">主控台</a>
+                <a href="about.html" class="cyber-nav-link active">防禦中心</a>
+                <a href="services.html" class="cyber-nav-link">安全服務</a>
+                <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+                <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+                <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+                <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+                <a href="process.html" class="cyber-nav-link">導入流程</a>
+                <a href="blog.html" class="cyber-nav-link">威脅情報</a>
+                <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+            </nav>
+
+            <button class="hamburger-toggle" id="cyber-burger-btn"><i class="bi bi-cpu"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="cyber-overlay" id="cyber-overlay"></div>
+    <div class="cyber-drawer" id="cyber-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="cyber-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="cyber-nav-link">主控台</a>
+        <a href="about.html" class="cyber-nav-link active">防禦中心</a>
+        <a href="services.html" class="cyber-nav-link">安全服務</a>
+        <a href="portfolio.html" class="cyber-nav-link">防禦案例</a>
+        <a href="reviews.html" class="cyber-nav-link">安全信賴</a>
+        <a href="faq.html" class="cyber-nav-link">稽核問答</a>
+        <a href="booking.html" class="cyber-nav-link">預約檢測</a>
+        <a href="process.html" class="cyber-nav-link">導入流程</a>
+        <a href="blog.html" class="cyber-nav-link">威脅情報</a>
+        <a href="contact.html" class="cyber-nav-link">緊急聯絡</a>
+    </div>
+
+    <!-- Main -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="cyber-breadcrumb">
+                <a href="index.html">控制台</a> &gt; <span>防禦中心 / 關於我們</span>
+            </nav>
+
+            <div class="row g-5 align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h1 class="text-white fw-bold mb-4" style="font-family: var(--font-mono);">全天候防禦<br><span style="color: var(--cyber-primary);">數位威脅的核心</span></h1>
+                    <p class="text-muted">
+                        CYBER SHIELD 成立於 2018 年，由多位具備國際防禦競賽背景的白帽駭客與大型電商安全架構主管共同成立。我們專注於端點偵測、雲端架構漏洞檢測，以及為全球科技巨頭與新創公司提供高標準的安全防禦解決方案。
+                    </p>
+                    <p class="text-muted">
+                        我們的任務很單純：將先進的密碼防禦、情資威脅建模與主動式零信任安全，包裝為自動化且高度可靠的產品與架構服務，讓企業在推展業務的同時，無後顧之憂。
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="cyber-panel">
+                        <h3 class="text-white mb-3" style="font-family: var(--font-mono); color: var(--cyber-primary);">// 我們的核心承諾</h3>
+                        <ul class="list-unstyled text-muted d-flex flex-column gap-3">
+                            <li><i class="bi bi-shield-check text-info me-2"></i> <strong>零信任架構</strong>：不信任任何內部或外部存取請求，全面強制憑證驗證。</li>
+                            <li><i class="bi bi-cpu text-info me-2"></i> <strong>AI 智慧防禦</strong>：運用深度學習模型分析端點行為，攔截尚未公開的零日攻擊。</li>
+                            <li><i class="bi bi-arrow-repeat text-info me-2"></i> <strong>即時事件回覆</strong>：保證在 15 分鐘內指派工程師進行紅色警報圍堵。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="my-5">
+                <h2 class="text-center text-white mb-4" style="font-family: var(--font-mono);">專利防護研發團隊</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="cyber-panel text-center">
+                            <div class="p-2 border border-info d-inline-block rounded-circle mb-3">
+                                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=200" alt="技術長" class="rounded-circle" style="width:100px; height:100px; object-fit:cover;">
+                            </div>
+                            <h4 class="text-white">Dr. Aaron Tseng</h4>
+                            <p class="text-info small" style="font-family: var(--font-mono);">Co-Founder & CTO</p>
+                            <p class="text-muted small">前國家級資安防禦研究院核心研究員，專長於大規模加密學與惡意代碼靜態分析。</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="cyber-panel text-center">
+                            <div class="p-2 border border-info d-inline-block rounded-circle mb-3">
+                                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200" alt="安全分析總監" class="rounded-circle" style="width:100px; height:100px; object-fit:cover;">
+                            </div>
+                            <h4 class="text-white">Marcus Lin</h4>
+                            <p class="text-info small" style="font-family: var(--font-mono);">VP of Threat Intelligence</p>
+                            <p class="text-muted small">白帽駭客組織核心幹部，專精於企業滲透測試與防禦系統合規認證。</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="cyber-panel text-center">
+                            <div class="p-2 border border-info d-inline-block rounded-circle mb-3">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200" alt="營運總監" class="rounded-circle" style="width:100px; height:100px; object-fit:cover;">
+                            </div>
+                            <h4 class="text-white">Sophia Chen</h4>
+                            <p class="text-info small" style="font-family: var(--font-mono);">Director of Security Audit</p>
+                            <p class="text-muted small">ISO 27001 / SOC 2 主導稽核員，負責協助客戶取得國際級安全合規認證。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #02040a; border-top: 2px solid var(--cyber-primary);">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="cyber-logo fs-4">CYBER_SHIELD</a>
+                    <p class="text-muted mt-2 small">我們深知安全是一切價值的基石。守護企業資產、防禦境外威脅，是我們不變的使命。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white" style="font-family: var(--font-mono);">SECURITY REPORT</h5>
+                    <p class="text-muted small">緊急漏洞阻堵 (Incident) 24/7 熱線：<br><span style="color: var(--cyber-danger);">0800-999-666</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 CYBER SHIELD. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

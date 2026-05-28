@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服務項目 | LUXURY BAR - VIP會籍、包場與客製服務</title>
+    <meta name="description" content="LUXURY BAR 提供私人奢華包場服務、客製化主題雞尾酒單規劃，以及尊榮的 VIP 常客會籍，為您的一生重要時刻量身定製。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="bar-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="bar-logo">LUXURY BAR</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 bar-nav-menu">
+                <a href="index.html" class="bar-nav-link">首頁</a>
+                <a href="about.html" class="bar-nav-link">品牌故事</a>
+                <a href="services.html" class="bar-nav-link active">服務項目</a>
+                <a href="portfolio.html" class="bar-nav-link">經典調酒</a>
+                <a href="reviews.html" class="bar-nav-link">顧客評價</a>
+                <a href="faq.html" class="bar-nav-link">預約須知</a>
+                <a href="booking.html" class="bar-nav-link">席位預約</a>
+                <a href="process.html" class="bar-nav-link">包場流程</a>
+                <a href="blog.html" class="bar-nav-link">品酒專欄</a>
+                <a href="contact.html" class="bar-nav-link">聯絡我們</a>
+            </nav>
+            <button class="hamburger-toggle" id="bar-hamburger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-overlay" id="bar-mobile-overlay"></div>
+    <div class="mobile-nav-drawer" id="bar-mobile-drawer">
+        <button class="drawer-close-btn" id="bar-drawer-close">&times;</button>
+        <a href="index.html" class="bar-nav-link">首頁</a>
+        <a href="about.html" class="bar-nav-link">品牌故事</a>
+        <a href="services.html" class="bar-nav-link active">服務項目</a>
+        <a href="portfolio.html" class="bar-nav-link">經典調酒</a>
+        <a href="reviews.html" class="bar-nav-link">顧客評價</a>
+        <a href="faq.html" class="bar-nav-link">預約須知</a>
+        <a href="booking.html" class="bar-nav-link">席位預約</a>
+        <a href="process.html" class="bar-nav-link">包場流程</a>
+        <a href="blog.html" class="bar-nav-link">品酒專欄</a>
+        <a href="contact.html" class="bar-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 80px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-200 border-bottom" style="border-color: var(--border-gold) !important;">
+            <div class="container py-4">
+                <span class="text-serif font-serif italic" style="color: var(--gold-primary); font-size: 1.1rem;">Exquisite Offerings</span>
+                <h1 class="mt-2 text-gold">尊榮客製服務</h1>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Service 1 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="menu-card d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="img-hover-scale mb-4 border" style="border-color: var(--border-gold) !important;">
+                                    <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=500" alt="包場派對" class="img-fluid w-100">
+                                </div>
+                                <h3 class="text-gold h4 mb-3">私人派對與商務包場</h3>
+                                <p class="text-muted small">
+                                    我們提供精緻的派對包場、公司尾牙春酒、精品發表會等場地租借。容納人數達 30-50 人，配備頂級音響設備。
+                                </p>
+                            </div>
+                            <a href="service-detail.html" class="btn-outline-gold w-100 mt-4 text-center">包場細節資訊</a>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="menu-card d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="img-hover-scale mb-4 border" style="border-color: var(--border-gold) !important;">
+                                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500" alt="客製酒單" class="img-fluid w-100">
+                                </div>
+                                <h3 class="text-gold h4 mb-3">婚禮與活動客製調酒</h3>
+                                <p class="text-muted small">
+                                    由獲獎調酒大師親自根據您婚禮、週年紀念的主題，專屬策劃客製化雞尾酒單與現場調製服務。
+                                </p>
+                            </div>
+                            <a href="booking.html" class="btn-outline-gold w-100 mt-4 text-center">預約酒單設計</a>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="menu-card d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="img-hover-scale mb-4 border" style="border-color: var(--border-gold) !important;">
+                                    <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=500" alt="VIP會籍" class="img-fluid w-100">
+                                </div>
+                                <h3 class="text-gold h4 mb-3">LUXURY VIP 會席常客</h3>
+                                <p class="text-muted small">
+                                    加入我們的黑金 VIP，享有每日優先訂位權利、免低消限制、隱藏酒單點閱權限及特殊年份酒款珍藏配額。
+                                </p>
+                            </div>
+                            <a href="contact.html" class="btn-outline-gold w-100 mt-4 text-center">諮詢會籍權益</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bar-footer">
+        <div class="container text-center text-md-start">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="footer-logo">LUXURY BAR</div>
+                    <p class="text-muted">隱匿於霓虹背後的精緻殿堂。提供完美調酒工藝，與極致尊榮的個人空間。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-gold mb-4">營業資訊</h5>
+                    <p class="text-muted mb-2">週二至週日 19:00 - 02:00 (每週一公休)</p>
+                    <p class="text-muted">台北市大安區敦化南路二段 88 號</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-gold mb-4">追蹤我們</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-4">
+                        <a href="#" class="text-gold opacity-75"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-gold opacity-75"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-5">
+            <p class="text-center text-muted small mt-4">&copy; 2026 LUXURY BAR. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

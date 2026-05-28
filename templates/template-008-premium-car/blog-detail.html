@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>風的藝術：純電架構下的超跑空氣力學設計 | APEX MOTORS</title>
+    <meta name="description" content="深入探討純電極限超跑的空氣力學科技，如何藉由平整化底盤與主動式扰流翼尋求極速彎道抓地力。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="car-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="car-logo">APEX<span>.</span>MOTORS</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="car-nav-link">首頁</a>
+                <a href="about.html" class="car-nav-link">品牌傳奇</a>
+                <a href="services.html" class="car-nav-link">車款目錄</a>
+                <a href="portfolio.html" class="car-nav-link">尊榮相簿</a>
+                <a href="reviews.html" class="car-nav-link">車主體驗</a>
+                <a href="faq.html" class="car-nav-link">常見問題</a>
+                <a href="booking.html" class="car-nav-link">預約試駕</a>
+                <a href="process.html" class="car-nav-link">購車流程</a>
+                <a href="blog.html" class="car-nav-link">品牌動態</a>
+                <a href="contact.html" class="car-nav-link">聯絡展間</a>
+            </nav>
+
+            <button class="car-hamburger d-lg-none" id="car-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="car-overlay" id="car-overlay"></div>
+    <div class="car-drawer" id="car-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="car-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="car-nav-link">首頁</a>
+        <a href="about.html" class="car-nav-link">品牌傳奇</a>
+        <a href="services.html" class="car-nav-link">車款目錄</a>
+        <a href="portfolio.html" class="car-nav-link">尊榮相簿</a>
+        <a href="reviews.html" class="car-nav-link">車主體驗</a>
+        <a href="faq.html" class="car-nav-link">常見問題</a>
+        <a href="booking.html" class="car-nav-link">預約試駕</a>
+        <a href="process.html" class="car-nav-link">購車流程</a>
+        <a href="blog.html" class="car-nav-link active">品牌動態</a>
+        <a href="contact.html" class="car-nav-link">聯絡展間</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container" style="max-width: 800px;">
+            <nav class="car-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <a href="blog.html">品牌動態</a> &gt; <span>文章詳情</span>
+            </nav>
+
+            <!-- Title -->
+            <header class="mb-5">
+                <span class="text-danger small font-display">2026.05.18 // Aerodynamics</span>
+                <h1 class="font-serif text-white display-6 mt-2 mb-3">風的藝術：純電架構下的超跑空氣力學設計</h1>
+                <p class="text-muted">發表者：APEX 賽道聲學與流體力學實驗室首席 — 程瀚林</p>
+            </header>
+
+            <!-- Image -->
+            <div class="mb-5 border border-secondary p-2" style="background: #000;">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800" alt="跑車側身空氣力學導流槽" class="img-fluid w-100">
+            </div>
+
+            <!-- Content -->
+            <div class="text-muted" style="line-height: 1.9; font-size: 1.05rem;">
+                <p class="mb-4 text-white">
+                    純電超跑在移除傳統內燃機的巨大散熱水箱與排氣管線後，為設計師騰出了前所未有的底部空間。這使我們得以在底盤實施更激進的「全平整文氏管（Venturi Tunnel）」導流槽設計。
+                </p>
+                <p class="mb-4">
+                    利用物理學上的文氏效應（Venturi Effect），高速行駛的空氣在穿過車底收窄通道時流速急遽加快，在車底形成一片強大的低壓區，從而產生極大的「吸地力」。這種氣流產生的下壓力（Downforce）不會像傳統尾翼那樣增加額外的空氣阻力（Drag），是超跑維持 0.23 Cd 超低風阻同時保有過彎貼地性能的最佳方案。
+                </p>
+
+                <blockquote class="p-4 border-start border-danger my-5 font-serif text-white fs-5" style="background: rgba(225, 29, 72, 0.04);">
+                    「在時速 250 公里時，車頂的主動式擾流翼將自動偏轉 12 度，與車底文氏管協同作用，創造出 650 公斤的純空氣淨下壓力。」<br>
+                    <span class="small text-muted font-mono d-block mt-2">— APEX 模擬數值測試報告</span>
+                </blockquote>
+
+                <h2 class="text-white font-display h4 mt-5 mb-3">主動式空力翼板的智能監測</h2>
+                <p class="mb-4">
+                    此外，APEX EV Hyperdrive 搭載的八代車載電腦，會以每秒 200 次的頻率讀取車輪扭力與懸吊伸張感測器的數值，在轉向過度或轉向不足發生的前兆，微幅調控車尾碳纖維扰流翼的傾角，為主動輪實施精準的氣流輔助防滑。這代表空氣力學已不再是單純的幾何塑形，而是成為了主動安全電控系統的一部分。
+                </p>
+            </div>
+
+            <!-- Return button -->
+            <div class="text-center mt-5 pt-4 border-top border-secondary">
+                <a href="blog.html" class="car-btn car-btn-outline">返回品牌專欄列表</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050507; border-top: 1px solid var(--car-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="car-logo fs-4">APEX<span>.</span>MOTORS</a>
+                    <p class="text-muted small mt-2">提供頂級超跑、性能房車與未來純電智能座駕之引進與客製選配服務。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">GLOBAL HEADQUARTERS</h5>
+                    <p class="text-muted small">尊榮賞車熱線：<br><span class="text-white">02-2550-8888</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 APEX MOTORS. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

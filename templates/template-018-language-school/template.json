@@ -1,0 +1,42 @@
+{
+  "id": "template-018",
+  "name": "啟航語文學院",
+  "category": "education-course",
+  "industry": "language-school",
+  "theme": "bright-yellow-blue-vibrant",
+  "colorScheme": {
+    "primary": "#0d6efd",
+    "secondary": "#ffca28",
+    "accent": "#ff7043",
+    "background": "#f8f9fc",
+    "text": "#1a2530"
+  },
+  "fonts": {
+    "body": "Noto Sans TC",
+    "display": "Outfit"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "pricing-tier-comparisons",
+    "level-placement-test",
+    "class-schedule-timetable",
+    "teacher-cards",
+    "class-booking-modal"
+  ],
+  "targetAudience": "students-parents-professionals",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

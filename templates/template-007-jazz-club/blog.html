@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爵士樂黑膠與大稻埕古蹟專欄 | THE BRASS CABIN</title>
+    <meta name="description" content="閱讀 THE BRASS CABIN 爵士樂專欄。探索復古黑膠唱片歷史、現場薩克斯風演奏詮釋、大稻埕老洋樓聲學改造歷程。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Jazz Header Nav -->
+    <header class="jazz-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="jazz-logo">BRASS_CABIN</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="jazz-nav-link">俱樂部首頁</a>
+                <a href="about.html" class="jazz-nav-link">老屋歷史</a>
+                <a href="services.html" class="jazz-nav-link">酒水餐點</a>
+                <a href="portfolio.html" class="jazz-nav-link">演出劇照</a>
+                <a href="reviews.html" class="jazz-nav-link">聽眾留言</a>
+                <a href="faq.html" class="jazz-nav-link">常見問題</a>
+                <a href="booking.html" class="jazz-nav-link">預約座位</a>
+                <a href="process.html" class="jazz-nav-link">入場須知</a>
+                <a href="blog.html" class="jazz-nav-link active">爵士專欄</a>
+                <a href="contact.html" class="jazz-nav-link">聯絡我們</a>
+            </nav>
+
+            <button class="hamburger-toggle d-lg-none" id="jazz-burger-btn"><i class="bi bi-music-note-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="jazz-overlay" id="jazz-overlay"></div>
+    <div class="jazz-drawer" id="jazz-drawer">
+        <button class="drawer-close-btn btn btn-close btn-close-white" id="jazz-drawer-close" style="align-self: flex-end;"></button>
+        <a href="index.html" class="jazz-nav-link">俱樂部首頁</a>
+        <a href="about.html" class="jazz-nav-link">老屋歷史</a>
+        <a href="services.html" class="jazz-nav-link">酒水餐點</a>
+        <a href="portfolio.html" class="jazz-nav-link">演出劇照</a>
+        <a href="reviews.html" class="jazz-nav-link">聽眾留言</a>
+        <a href="faq.html" class="jazz-nav-link">常見問題</a>
+        <a href="booking.html" class="jazz-nav-link">預約座位</a>
+        <a href="process.html" class="jazz-nav-link">入場須知</a>
+        <a href="blog.html" class="jazz-nav-link active">爵士專欄</a>
+        <a href="contact.html" class="jazz-nav-link">聯絡我們</a>
+    </div>
+
+    <!-- Main -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="jazz-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>爵士專欄</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="text-uppercase small font-display" style="color: var(--jazz-primary);">// Editorial & Chronicles</span>
+                <h1 class="font-display text-white mt-2 mb-3">BRASS 爵士專欄</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">在旋律之外，我們用紙筆記錄那些塵封的黑膠故事、老樂手的靈魂絮語，以及大稻埕磚瓦間的音樂回音。</p>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="row g-4 justify-content-center">
+                <!-- Post 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="jazz-card h-100 d-flex flex-column justify-content-between p-3">
+                        <div>
+                            <div class="mb-3" style="border: 1px solid var(--jazz-border); overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=500" alt="黑膠唱片" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="text-primary small font-display">2026.05.15 // Vinyl Record</span>
+                            <h3 class="font-serif text-white h5 my-2">塵封在 33 轉裡的搖擺：探尋 Blue Note 的黃金歲月</h3>
+                            <p class="text-muted small">為什麼復古黑膠總是有一種數位音訊無法複製的空氣溫熱感？本期我們探討 Miles Davis 與 John Coltrane 的經典黑膠刻槽...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="jazz-btn jazz-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="jazz-card h-100 d-flex flex-column justify-content-between p-3">
+                        <div>
+                            <div class="mb-3" style="border: 1px solid var(--jazz-border); overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500" alt="樂手排練" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="text-primary small font-display">2026.04.28 // Acoustic</span>
+                            <h3 class="font-serif text-white h5 my-2">老洋樓的呼吸：大稻埕紅磚牆與自然音場設計</h3>
+                            <p class="text-muted small">不插電的秘密武器！當薩克斯風聲撞擊粗糙紅磚壁面，木頭與泥土的天然微孔隙是如何完美調和出暖調殘響的...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="jazz-btn jazz-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="jazz-card h-100 d-flex flex-column justify-content-between p-3">
+                        <div>
+                            <div class="mb-3" style="border: 1px solid var(--jazz-border); overflow: hidden; background: #000;">
+                                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500" alt="現場演出" class="img-fluid w-100" style="object-fit: cover; height: 200px;">
+                            </div>
+                            <span class="text-primary small font-display">2026.04.10 // Club Culture</span>
+                            <h3 class="font-serif text-white h5 my-2">夜幕下的靈魂容身處：當代現場爵士酒吧的守望</h3>
+                            <p class="text-muted small">在步調快速的數位時代，我們如何透過一間隱身老街區的復古樂席，為城市旅人守護那份深夜的爵士浪漫...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <a href="blog-detail.html" class="jazz-btn jazz-btn-outline w-100 text-center py-2 px-3">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #020202; border-top: 1px solid var(--jazz-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="jazz-logo fs-4">BRASS<span>.</span>CABIN</a>
+                    <p class="text-muted small mt-2">復古現場爵士音樂酒吧與小酒館，重現經典黑膠歲月。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-mono">CONTACT BRASS CABIN</h5>
+                    <p class="text-muted small">座位預約專線：<br><span class="text-white">02-2550-2222</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 THE BRASS CABIN. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

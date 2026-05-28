@@ -1,0 +1,21 @@
+{
+  "id": "template-007",
+  "name": "Jazz Club - 復古爵士俱樂部與現場演出時程表",
+  "slug": "jazz-club",
+  "description": "復古黑金舞台聚光燈效果，融合深煙灰色（#111113）與天鵝絨紅（#7a1c1c）點綴。採用每週現場演出陣容（Weekly Lineup）排程表與黑膠唱片旋轉音樂試聽模擬器。適用於音樂酒吧、Live House、藍調餐廳與展演空間。",
+  "category": "餐飲甜點",
+  "tags": ["現場音樂", "酒吧", "復古風", "節目表", "黑膠唱片"],
+  "backgroundMode": "dark",
+  "layoutType": "影音 / 氛圍導向",
+  "themeColor": "#c5a059",
+  "features": [
+    "每週演出現場陣容排程 (Weekly Gig Lineup Grid)",
+    "復古黑膠唱片旋轉動態音樂試聽播放器",
+    "經典舞台聚光燈氛圍視覺設計 (Stage Spotlight Hero)",
+    "線上門票/訂位預約系統"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服務方案 | 花樣約定婚禮花藝 Flora Promise</title>
+  <meta name="description" content="瀏覽花樣約定的客製化婚禮佈置方案。提供新娘捧花、舞台花藝拱門、迎賓佈置等價格表，並附帶線上即時預算試算計算器。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Services / Calculator specific styles */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+    .package-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      position: relative;
+    }
+    .package-card.featured {
+      border: 2px solid var(--primary-color);
+      transform: scale(1.05);
+    }
+    .badge-pop {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--primary-color);
+      color: white;
+      padding: 4px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    .package-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .package-price {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 24px;
+    }
+    .package-price span {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .package-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .package-features li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .package-features li i {
+      color: var(--accent-color);
+      margin-top: 4px;
+    }
+
+    /* Calculator wrapper */
+    .calculator-box {
+      background-color: var(--bg-darker);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 50px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .calc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 30px 0;
+    }
+    .calc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 16px 24px;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+    }
+    .calc-item:hover {
+      border-color: var(--primary-color);
+    }
+    .calc-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .calc-checkbox-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary-color);
+      cursor: pointer;
+    }
+    .calc-item-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--primary-color);
+      font-size: 16px;
+    }
+    .calc-total-row {
+      border-top: 1px dashed var(--primary-color);
+      padding-top: 24px;
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .calc-total-label {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .calc-total-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent-color);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .form-control {
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-card);
+      outline: none;
+      color: var(--text-primary);
+    }
+    .form-control:focus {
+      border-color: var(--primary-color);
+    }
+
+    @media (max-width: 1024px) {
+      .packages-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .package-card.featured {
+        transform: none;
+      }
+      .calculator-box {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">FLORA PROMISE</span>
+          <span class="logo-sub">Wedding Flowers</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌精神</a></li>
+        <li><a href="services.html">服務方案</a></li>
+        <li><a href="portfolio.html">主題相簿</a></li>
+        <li><a href="process.html">籌備流程</a></li>
+        <li><a href="reviews.html">幸福見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">PACKAGES & CALCULATOR</span>
+      <h1 class="hero-title">服務方案與預算試算</h1>
+      <p class="hero-description">透明的計價、彈性的品項搭配，讓您輕鬆掌握理想中的婚宴預算規劃。</p>
+    </div>
+  </section>
+
+  <!-- Service Packages Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="page-intro">
+        <h2>精選定制方案 Packages</h2>
+        <p>我們根據不同婚宴規模，整理了以下三款最受歡迎的精緻花藝包套組合。</p>
+      </div>
+
+      <div class="packages-grid">
+        <!-- P1 -->
+        <div class="package-card">
+          <div>
+            <h3 class="package-name">精緻捧花儀式組</h3>
+            <div class="package-price">NT$ 9,800 <span>起</span></div>
+            <ul class="package-features">
+              <li><i class="fa-solid fa-check"></i> 訂製新娘鮮花捧花 × 1</li>
+              <li><i class="fa-solid fa-check"></i> 新郎精緻胸花 × 1</li>
+              <li><i class="fa-solid fa-check"></i> 主婚人精緻胸花 × 4</li>
+              <li><i class="fa-solid fa-check"></i> 儀式交換戒指手枕盆花 × 1</li>
+              <li><i class="fa-solid fa-check"></i> 附贈進口保鮮噴霧及防潮包裝</li>
+            </ul>
+          </div>
+          <a href="service-detail.html?package=ritual" class="btn btn-secondary">方案細節 Details</a>
+        </div>
+
+        <!-- P2 -->
+        <div class="package-card featured">
+          <span class="badge-pop">最受歡迎 Popular</span>
+          <div>
+            <h3 class="package-name">唯美宴會經典佈置</h3>
+            <div class="package-price">NT$ 88,000 <span>起</span></div>
+            <ul class="package-features">
+              <li><i class="fa-solid fa-check"></i> 客製主題拍照背板設計 (3.6m × 2.4m)</li>
+              <li><i class="fa-solid fa-check"></i> 背板半弧形立體鮮花拱門佈置</li>
+              <li><i class="fa-solid fa-check"></i> 迎賓相本展示桌及落地花藝</li>
+              <li><i class="fa-solid fa-check"></i> 大器收禮桌檯面精緻盆花 × 2</li>
+              <li><i class="fa-solid fa-check"></i> 迎賓區專屬 LED 美化軌道燈光</li>
+              <li><i class="fa-solid fa-check"></i> 包含大台北地區當日架設與拆除</li>
+            </ul>
+          </div>
+          <a href="service-detail.html?package=classic" class="btn btn-primary">方案細節 Details</a>
+        </div>
+
+        <!-- P3 -->
+        <div class="package-card">
+          <div>
+            <h3 class="package-name">全場花境奢華訂製</h3>
+            <div class="package-price">NT$ 180,000 <span>起</span></div>
+            <ul class="package-features">
+              <li><i class="fa-solid fa-check"></i> 拍照迎賓區 + 儀式主舞台 雙區客製</li>
+              <li><i class="fa-solid fa-check"></i> 紅毯走道高立柱花藝 × 8 組</li>
+              <li><i class="fa-solid fa-check"></i> 宴會主桌大器盆花 × 2 組</li>
+              <li><i class="fa-solid fa-check"></i> 客席精美桌花佈置 (最高 25 桌)</li>
+              <li><i class="fa-solid fa-check"></i> 全套新人捧花與胸花組 (價值 8 千)</li>
+              <li><i class="fa-solid fa-check"></i> 首席花藝總監當天現場全程調度</li>
+            </ul>
+          </div>
+          <a href="service-detail.html?package=luxury" class="btn btn-secondary">方案細節 Details</a>
+        </div>
+      </div>
+
+      <!-- Interactive Budget Calculator -->
+      <div class="calculator-box" id="budget-calculator">
+        <h3 style="font-size: 26px; text-align: center; margin-bottom: 12px; font-family: var(--font-display);">預算自選試算器</h3>
+        <p style="text-align: center; font-size: 13px; color: var(--text-secondary); max-width: 500px; margin: 0 auto 30px;">
+          自由挑選您婚宴所需的單品花藝項目，系統將為您即時估算大致預算。
+        </p>
+
+        <div class="calc-list">
+          <!-- Item 1 -->
+          <div class="calc-item">
+            <label class="calc-checkbox-label">
+              <input type="checkbox" class="calc-cb" value="4500" checked> 新娘手工捧花與胸花組
+            </label>
+            <span class="calc-item-price">NT$ 4,500</span>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="calc-item">
+            <label class="calc-checkbox-label">
+              <input type="checkbox" class="calc-cb" value="68000" checked> 舞台/拍照背景客製立體花藝拱門
+            </label>
+            <span class="calc-item-price">NT$ 68,000</span>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="calc-item">
+            <label class="calc-checkbox-label">
+              <input type="checkbox" class="calc-cb" value="22000"> 迎賓展示相本區精緻道具與花藝佈置
+            </label>
+            <span class="calc-item-price">NT$ 22,000</span>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="calc-item">
+            <label class="calc-checkbox-label">
+              <input type="checkbox" class="calc-cb" value="18000"> 宴會客席精緻桌花 (以15桌組計)
+            </label>
+            <span class="calc-item-price">NT$ 18,000</span>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="calc-item">
+            <label class="calc-checkbox-label">
+              <input type="checkbox" class="calc-cb" value="8000"> 主婚宴大桌氣勢盆花 × 1
+            </label>
+            <span class="calc-item-price">NT$ 8,000</span>
+          </div>
+        </div>
+
+        <div class="calc-total-row">
+          <span class="calc-total-label">估算總金額 Estimated Total:</span>
+          <span class="calc-total-num" id="calc-total-num">NT$ 72,500</span>
+        </div>
+
+        <!-- CTA Form inside Calculator -->
+        <form id="calc-cta-form" style="border-top: 1px dashed var(--border-color); padding-top: 30px; margin-top: 30px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div class="form-group">
+              <label for="calc-name" style="font-size: 13px; font-weight: 700;">聯絡大名 *</label>
+              <input type="text" id="calc-name" class="form-control" placeholder="請輸入姓名" required>
+            </div>
+            <div class="form-group">
+              <label for="calc-email" style="font-size: 13px; font-weight: 700;">電子信箱 *</label>
+              <input type="email" id="calc-email" class="form-control" placeholder="yourname@example.com" required>
+            </div>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-accent" style="width: 100%; padding: 14px 0;">送出預算清單並索取詳細提案</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FLORA PROMISE</div>
+          <div class="logo-sub">Wedding Flowers</div>
+          <p>高端客製化婚禮花藝會場設計，為每對新人締造夢想中的婚宴舞台，留下永恆的雋永瞬間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌精神</a></li>
+            <li><a href="services.html">服務方案</a></li>
+            <li><a href="portfolio.html">主題相簿</a></li>
+            <li><a href="process.html">籌備流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>顧客服務</h3>
+          <ul>
+            <li><a href="reviews.html">幸福見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>展間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary-color); margin-right: 8px;"></i> 台北市信義區忠孝東路五段 280 號 3 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--primary-color); margin-right: 8px;"></i> 02-2766-5588</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary-color); margin-right: 8px;"></i> info@florapromise.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flora Promise. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">花藝秘書 Flora Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        您好，我是花樣約定的線上花藝小秘書。很高興為您服務！請問您今天想了解「諮詢預約流程」、「低消預算」還是「婚禮設計風格」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const checkboxes = document.querySelectorAll('.calc-cb');
+      const totalNumEl = document.getElementById('calc-total-num');
+      const ctaForm = document.getElementById('calc-cta-form');
+
+      function calculateTotal() {
+        let total = 0;
+        checkboxes.forEach(cb => {
+          if (cb.checked) {
+            total += parseInt(cb.value);
+          }
+        });
+        totalNumEl.textContent = 'NT$ ' + total.toLocaleString();
+      }
+
+      // Checkbox event listeners
+      checkboxes.forEach(cb => {
+        cb.addEventListener('change', calculateTotal);
+        // Toggle parent item highlighting on click
+        cb.closest('.calc-item').addEventListener('click', function(e) {
+          if (e.target !== cb) {
+            cb.checked = !cb.checked;
+            calculateTotal();
+          }
+        });
+      });
+
+      // Submit Form
+      if (ctaForm) {
+        ctaForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('calc-name').value.trim();
+          if (typeof showToast === 'function') {
+            showToast("預算明細已成功寄送至您的信箱，花藝顧問將會為您規劃專屬的空間佈置圖。");
+          }
+          ctaForm.reset();
+          checkboxes.forEach(cb => {
+            // Keep default checked ones
+            if (cb.value === "4500" || cb.value === "68000") {
+              cb.checked = true;
+            } else {
+              cb.checked = false;
+            }
+          });
+          calculateTotal();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

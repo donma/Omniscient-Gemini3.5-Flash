@@ -1,0 +1,42 @@
+{
+  "id": "template-021",
+  "name": "禾光農場",
+  "category": "local-brand",
+  "industry": "local-farm",
+  "theme": "storytelling-earthy-green",
+  "colorScheme": {
+    "primary": "#388e3c",
+    "secondary": "#8d6e63",
+    "accent": "#fbc02d",
+    "background": "#f1f8e9",
+    "text": "#1b321e"
+  },
+  "fonts": {
+    "body": "Noto Sans TC",
+    "display": "Outfit"
+  },
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "service-detail.html",
+    "portfolio.html",
+    "reviews.html",
+    "faq.html",
+    "booking.html",
+    "process.html",
+    "blog.html",
+    "blog-detail.html",
+    "contact.html"
+  ],
+  "features": [
+    "storytelling-scrolling-timeline",
+    "seasonal-harvest-calendar",
+    "farm-to-table-diy-booking",
+    "farmer-journal-blog",
+    "interactive-contact-map"
+  ],
+  "targetAudience": "eco-tourists-organic-consumers-families",
+  "language": "zh-TW",
+  "version": "1.0.0"
+}

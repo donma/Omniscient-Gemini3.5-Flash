@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API 串接與系統架構詳情 | AI SAAS - 企業級自動化技術文件</title>
+    <meta name="description" content="深入了解 AI SAAS 的 API 串接規格與安全合規架構。提供 SDK 下載說明、SOC2 安全性認證、以及沙盒環境測試指南。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="tech-header">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="index.html" class="tech-logo">AI SAAS</a>
+            <nav class="d-none d-lg-flex align-items-center gap-2 tech-nav-menu">
+                <a href="index.html" class="tech-nav-link">首頁</a>
+                <a href="about.html" class="tech-nav-link">關於願景</a>
+                <a href="services.html" class="tech-nav-link">解決方案</a>
+                <a href="portfolio.html" class="tech-nav-link">客戶案例</a>
+                <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+                <a href="faq.html" class="tech-nav-link">常見問題</a>
+                <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+                <a href="process.html" class="tech-nav-link">導入流程</a>
+                <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+                <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+            </nav>
+            <div class="d-flex align-items-center gap-2">
+                <a href="booking.html" class="btn-neon-pill d-none d-sm-inline-block">免費試用</a>
+                <button class="hamburger-btn" id="tech-burger-btn"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="tech-overlay" id="tech-overlay"></div>
+    <div class="tech-drawer" id="tech-drawer">
+        <button class="tech-drawer-close btn btn-close-white" id="tech-drawer-close" style="background:none; border:none; color:white; font-size:2rem; align-self:flex-end;">&times;</button>
+        <a href="index.html" class="tech-nav-link">首頁</a>
+        <a href="about.html" class="tech-nav-link">關於願景</a>
+        <a href="services.html" class="tech-nav-link">解決方案</a>
+        <a href="portfolio.html" class="tech-nav-link active">客戶案例</a>
+        <a href="reviews.html" class="tech-nav-link">顧客評價</a>
+        <a href="faq.html" class="tech-nav-link">常見問題</a>
+        <a href="booking.html" class="tech-nav-link">預約 Demo</a>
+        <a href="process.html" class="tech-nav-link">導入流程</a>
+        <a href="blog.html" class="tech-nav-link">AI 專欄</a>
+        <a href="contact.html" class="tech-nav-link">聯絡我們</a>
+    </div>
+
+    <main style="padding-top: 120px;">
+        <!-- Banner -->
+        <section class="py-5 text-center bg-dark-100 border-bottom border-secondary">
+            <div class="container">
+                <span class="hero-tagline">API &amp; Security</span>
+                <h1 class="text-light mt-2">API 串接與安全合規細節</h1>
+            </div>
+        </section>
+
+        <!-- Service Detail Content -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-8">
+                        <h2 class="text-light mb-4">極簡的高效串接架構</h2>
+                        <p class="text-muted">
+                            AI SAAS 提供業界最友善的 RESTful 與 GraphQL API 整合機制。開發人員可在 10 分鐘內讀取 SDK，並利用簡短的代碼塊調用預訓練的工作流代理，將 AI 自動化功能融入企業現有的系統中。
+                        </p>
+                        
+                        <h4 class="text-light mt-5 mb-3">安全合規與防護</h4>
+                        <ul class="text-muted" style="line-height: 2;">
+                            <li><strong>傳輸加密</strong>：所有資料流經 TLS 1.3 協議傳輸，並以 AES-256 進行儲存加密。</li>
+                            <li><strong>合規認證</strong>：已獲 SOC2 Type II 審計核發，完全相容於 GDPR、HIPAA 等數據處理合規。</li>
+                            <li><strong>沙盒環境</strong>：提供 100% 擬真的測試沙盒（Sandbox Mode），讓您在正式部署前進行全面代碼測試。</li>
+                        </ul>
+
+                        <h4 class="text-light mt-5 mb-3">快速整合代碼示例</h4>
+                        <div class="p-3 bg-black border border-secondary rounded-3">
+                            <pre class="text-info m-0" style="font-family: monospace; font-size: 0.85rem;">
+const aisaas = require('@aisaas/sdk')('your_api_key');
+
+// 調用智慧工作流代理
+aisaas.agents.run({
+  agentId: 'workflow_summarizer_01',
+  inputs: {
+    documentUrl: 'https://corporate.com/reports/invoice_2026.pdf',
+    extractFields: ['total_amount', 'tax_id', 'items']
+  }
+}).then(result => {
+  console.log('AI 自動化處理結果：', result.summary);
+});
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="bento-card border border-info">
+                            <h4 class="text-light mb-3">獲取開發者試用金鑰</h4>
+                            <p class="text-muted small">填寫以下欄位，我們將寄送免費測試 API Key 與 SDK 文檔包至您的信箱。</p>
+                            
+                            <div id="tech-contact-feedback"></div>
+                            
+                            <form id="tech-contact-form">
+                                <div class="mb-3">
+                                    <label class="form-label text-light small">工程師姓名</label>
+                                    <input type="text" id="contact-name" class="form-control bg-dark border-secondary text-light" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-light small">工作電子信箱</label>
+                                    <input type="email" class="form-control bg-dark border-secondary text-light" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-light small">主要串接系統</label>
+                                    <select class="form-select bg-dark border-secondary text-light">
+                                        <option value="ERP">ERP 系統</option>
+                                        <option value="CRM">Salesforce / CRM</option>
+                                        <option value="Slack">Slack / Teams Bot</option>
+                                        <option value="Other">自研內部系統</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-light small">專案簡述</label>
+                                    <textarea class="form-control bg-dark border-secondary text-light" rows="3"></textarea>
+                                </div>
+                                <button type="submit" class="btn-neon-pill w-100">發送 Key 申請</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-black border-top border-secondary">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="tech-logo">AI SAAS</div>
+                    <p class="text-muted small">智能化工作流程自動化平台。</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <h5 class="text-light mb-3">技術中心</h5>
+                    <p class="text-muted small">台北市信義區忠孝東路五段 101 號</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <h5 class="text-light mb-3">資源連結</h5>
+                    <div class="d-flex justify-content-center justify-content-lg-end gap-3 fs-5">
+                        <a href="#" class="text-light opacity-75"><i class="bi bg-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="text-center text-muted small">&copy; 2026 AI SAAS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

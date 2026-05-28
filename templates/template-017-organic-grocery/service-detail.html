@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生鮮詳情 | 綠脈有機生鮮 Green Vein</title>
+  <meta name="description" content="深入了解綠脈有機生鮮單品的農產品履歷、營養價值、小農故事與安心檢驗報告。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Service Detail specific styles */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      margin-top: 40px;
+    }
+    .detail-visual {
+      background: linear-gradient(135deg, #f0f4c3 0%, #c5e1a5 100%);
+      border-radius: var(--border-radius);
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-visual i {
+      font-size: 120px;
+      color: var(--primary-color);
+      opacity: 0.85;
+    }
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .detail-header {
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    .detail-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .detail-name {
+      font-size: 34px;
+    }
+    .detail-price-badge {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-color);
+    }
+    .detail-desc-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+    .spec-block {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+    .spec-block h4 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: var(--primary-color);
+    }
+    .spec-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .spec-list li {
+      font-size: 14px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .spec-list li i {
+      color: var(--accent-color);
+    }
+
+    .nutrition-table {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 20px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+    }
+    .nut-item .num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    .nut-item .unit {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .detail-visual {
+        min-height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">GREEN VEIN</span>
+          <span class="logo-sub">Organic Market</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">永續理念</a></li>
+        <li><a href="services.html">生鮮目錄</a></li>
+        <li><a href="portfolio.html">契作地圖</a></li>
+        <li><a href="process.html">配送流程</a></li>
+        <li><a href="reviews.html">大眾好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li style="position: relative; margin-left: 10px;">
+          <a href="booking.html" aria-label="Shopping Cart" style="display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-basket-shopping" style="font-size: 18px;"></i>
+            <span id="cart-count" style="display: none; background-color: var(--accent-color); color: white; font-size: 10px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; text-align: center; line-height: 18px; position: absolute; top: -5px; right: -12px;">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">PRODUCT SPECIFICATION</span>
+      <h1 class="hero-title" id="page-banner-title">生鮮食材履歷</h1>
+      <p class="hero-description">透明的溯源管理，讓您清楚了解吃進家人口中每一口食材的來歷與價值。</p>
+    </div>
+  </section>
+
+  <!-- Detail Content Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="detail-grid">
+        <!-- Visual Side -->
+        <div class="detail-visual" id="item-visual-box">
+          <i class="fa-solid fa-carrot" id="item-icon"></i>
+        </div>
+
+        <!-- Info Side -->
+        <div class="detail-info">
+          <div>
+            <div class="detail-header">
+              <div class="detail-name-row">
+                <h2 class="detail-name" id="item-title">載入中...</h2>
+                <span class="detail-price-badge" id="item-price">...</span>
+              </div>
+              <div id="item-tags-container"></div>
+            </div>
+
+            <p class="detail-desc-text" id="item-description">正在載入詳細的生鮮農產品履歷與產地說明，請稍候...</p>
+
+            <div class="spec-block">
+              <h4>產地履歷與營養指標</h4>
+              <ul class="spec-list" id="item-spec-list">
+                <li><i class="fa-solid fa-circle-check"></i> 有機無農藥栽培</li>
+              </ul>
+              
+              <!-- Nutrition facts -->
+              <div class="nutrition-table" id="nutrition-area">
+                <div class="nut-item">
+                  <span class="num" id="nut-cal">-</span>
+                  <span class="unit">熱量 (kcal)</span>
+                </div>
+                <div class="nut-item">
+                  <span class="num" id="nut-fiber">-</span>
+                  <span class="unit">膳食纖維 (g)</span>
+                </div>
+                <div class="nut-item">
+                  <span class="num" id="nut-vit">-</span>
+                  <span class="unit">主要維生素</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap;">
+            <a href="services.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> 返回目錄</a>
+            <button class="btn btn-primary" id="detail-add-btn">加入購物車</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GREEN VEIN</div>
+          <div class="logo-sub">Organic Market</div>
+          <p>嚴選契作小農生鮮食材，倡導零廢棄減塑裸賣生活，為台北居民帶來綠色無毒健康滋味。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">永續理念</a></li>
+            <li><a href="services.html">生鮮目錄</a></li>
+            <li><a href="portfolio.html">契作地圖</a></li>
+            <li><a href="process.html">配送流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">大眾好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上訂購</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>門市資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--bg-darker); margin-right: 8px;"></i> 台北市大安區和平東路二段 46 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--bg-darker); margin-right: 8px;"></i> 02-2368-1122</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--bg-darker); margin-right: 8px;"></i> service@greenvein.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Green Vein Organic Market. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">健康管家 Green Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與宅配說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到綠脈有機生鮮！我是您的線上健康管家，今天想了解關於「免運配送門檻」、「自備容器裸賣折扣」還是「蔬菜有機認證」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Products data
+      const productsData = {
+        'tomato': {
+          title: '有機溫室牛番茄',
+          price: 'NT$ 95 / 盒',
+          icon: 'fa-carrot',
+          bg: 'linear-gradient(135deg, #f0f4c3 0%, #c5e1a5 100%)',
+          desc: '選自台北大安綠野水耕溫室契作。溫室高密度隔絕昆蟲，使用生物防治法耕作，全程絕無化學農藥與催熟劑，牛番茄在植株上自然完熟。皮薄肉厚，酸甜多汁，富含極高抗氧化的茄紅素與維生素C，非常適合生食沙拉或熬製燉湯。',
+          tags: ['大安契作', '水耕溫室', '無農藥殘留'],
+          specs: [
+            '契作夥伴：大安綠野水耕溫室',
+            '栽培方式：無毒生物防治水耕',
+            '認證標章：國家有機農產品標章',
+            '農藥殘留檢驗：SGS 381項農藥零殘留'
+          ],
+          nut: { cal: 22, fiber: 1.5, vit: 'Vit C, A' }
+        },
+        'passionfruit': {
+          title: '埔里特級百香果',
+          price: 'NT$ 120 / 袋',
+          icon: 'fa-lemon',
+          bg: 'linear-gradient(135deg, #faedcd 0%, #ffcc80 100%)',
+          desc: '來自南投埔里高海拔契作果園。我們的小農堅持「吊網落果採收」，決不人工強摘，確保果實糖酸比例在樹上達到最完美的平衡。百香果香氣強烈而高雅，果肉金黃飽滿，多汁可口，是優良的膳食纖維與維生素A來源。',
+          tags: ['南投契作', '吊網落果', '甜度極佳'],
+          specs: [
+            '契作夥伴：埔里陽光果園',
+            '栽培方式：草生栽培友善農法',
+            '特色：自然完熟掉落吊網採收',
+            '農藥殘留檢驗：綠盾農藥殘留篩檢合格'
+          ],
+          nut: { cal: 97, fiber: 10.4, vit: 'Vit A, C' }
+        },
+        'kale': {
+          title: '有機生食羽衣甘藍',
+          price: 'NT$ 110 / 包',
+          icon: 'fa-seedling',
+          bg: 'linear-gradient(135deg, #d0f4de 0%, #81c784 100%)',
+          desc: '被譽為「超級食物」的羽衣甘藍。我們採用溫室水耕栽培，特別挑選質地較為細嫩的品種，克服了傳統羽衣甘藍偏硬、帶苦味的缺點，口感脆嫩多汁，非常適合直接生食做成沙拉，或是早晨加入百香果、燕麥打成高纖排毒綠拿鐵。',
+          tags: ['超級食物', '溫室水耕', '可生食等級'],
+          specs: [
+            '契作夥伴：大安溫室水耕合作社',
+            '栽培方式：無塵水耕溫室種植',
+            '認證標章：慈心有機驗證',
+            '農藥殘留檢驗：完全無化學殺蟲劑檢出'
+          ],
+          nut: { cal: 49, fiber: 3.6, vit: 'Vit K, A, C' }
+        },
+        'cabbage': {
+          title: '特選高山高麗菜',
+          price: 'NT$ 85 / 顆',
+          icon: 'fa-stroopwafel',
+          bg: 'linear-gradient(135deg, #f0f4c3 0%, #c5e1a5 100%)',
+          desc: '選自南投梨山海拔 1,800 公尺之契作農地。高海拔強烈的日夜溫差，讓高麗菜葉片緊實且蘊含大量醣分。口感極其清脆脆甜，含水量高，不管是大火快炒、切絲涼拌做沙拉，還是熬煮高湯，都能體驗到高山蔬菜天然的原汁清甜。',
+          tags: ['高山契作', '爽脆多汁', '當季特選'],
+          specs: [
+            '契作夥伴：南投梨山張大哥農場',
+            '栽培方式：高山友善休耕輪作',
+            '特色：高海拔低溫凝結醣分',
+            '農藥殘留檢驗：農會無毒殘留檢測合格'
+          ],
+          nut: { cal: 25, fiber: 2.5, vit: 'Vit K, C' }
+        },
+        'quinoa': {
+          title: '有機三色藜麥',
+          price: 'NT$ 90 / 100g',
+          icon: 'fa-wheat-awn',
+          bg: 'linear-gradient(135deg, #faedcd 0%, #d4a373 100%)',
+          desc: '引進特級有機三色藜麥（紅藜、黃藜、白藜），以無包裝裸賣形式提供。藜麥是聯合國認證的完美全營養食物，含有人體所需的全部 8 種必需胺基酸，高蛋白低升糖。自備容器到門市秤重購買，為地球減塑減碳。',
+          tags: ['無包裝裸賣', '全營養食物', '自備容器折5元'],
+          specs: [
+            '進口認證：USDA美國有機認證',
+            '販售形式：裸賣專區自備容器秤重',
+            '特色：三色比例均衡調配',
+            '農藥殘留檢驗：無農藥與化學防腐劑殘留'
+          ],
+          nut: { cal: 368, fiber: 7.0, vit: 'Iron, Magnesium' }
+        },
+        'eggs': {
+          title: '放牧無毒土雞蛋',
+          price: 'NT$ 140 / 盒',
+          icon: 'fa-egg',
+          bg: 'linear-gradient(135deg, #fff 0%, #f0f4c3 100%)',
+          desc: '屏東契作大武山樂活牧場直供。採用高規格的平地人道放牧法，不關籠、不打抗生素。母雞們在沙地上自由沙浴奔跑，吃著益生菌與穀物特調飼料，產出的土雞蛋蛋黃深橙飽滿，質地濃稠，蛋香極其濃郁，無任何腥味。',
+          tags: ['放牧平飼', '人道飼養', '無抗生素'],
+          specs: [
+            '契作夥伴：屏東大武山樂活牧場',
+            '飼養方式：人道平地放牧法',
+            '特色：蛋黃飽滿，蛋香濃郁無腥味',
+            '藥物檢驗：動物用藥與抗生素零殘留'
+          ],
+          nut: { cal: 143, fiber: 0, vit: 'Vit D, B12' }
+        }
+      };
+
+      // Get parameter
+      const params = new URLSearchParams(window.location.search);
+      const itemKey = params.get('item') || 'tomato';
+
+      const data = productsData[itemKey] || productsData['tomato'];
+
+      // Render
+      document.getElementById('page-banner-title').textContent = data.title;
+      document.getElementById('item-title').textContent = data.title;
+      document.getElementById('item-price').textContent = data.price;
+      document.getElementById('item-description').textContent = data.desc;
+      
+      // Icon and bg
+      document.getElementById('item-icon').className = `fa-solid ${data.icon}`;
+      const visualBox = document.getElementById('item-visual-box');
+      visualBox.style.background = data.bg;
+
+      // Render tags
+      const tagsContainer = document.getElementById('item-tags-container');
+      tagsContainer.innerHTML = '';
+      data.tags.forEach(t => {
+        const span = document.createElement('span');
+        span.className = 'btn btn-secondary';
+        span.style.padding = '4px 12px';
+        span.style.fontSize = '10px';
+        span.style.letterSpacing = '1px';
+        span.style.marginRight = '8px';
+        span.style.pointerEvents = 'none';
+        span.textContent = t;
+        tagsContainer.appendChild(span);
+      });
+
+      // Render specs
+      const specList = document.getElementById('item-spec-list');
+      specList.innerHTML = '';
+      data.specs.forEach(s => {
+        const li = document.createElement('li');
+        li.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${s}`;
+        specList.appendChild(li);
+      });
+
+      // Render nutrition
+      document.getElementById('nut-cal').textContent = data.nut.cal;
+      document.getElementById('nut-fiber').textContent = data.nut.fiber;
+      document.getElementById('nut-vit').textContent = data.nut.vit;
+
+      // Set Add to Cart action
+      const addBtn = document.getElementById('detail-add-btn');
+      if (addBtn) {
+        addBtn.addEventListener('click', function() {
+          if (typeof window.addToCart === 'function') {
+            window.addToCart(data.title, parseFloat(data.price.replace(/[^0-9]/g, '')));
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

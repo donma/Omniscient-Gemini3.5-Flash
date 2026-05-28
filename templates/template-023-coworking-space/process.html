@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入駐故事與流程 | 聚光空間 Focus Space</title>
+  <meta name="description" content="了解入駐聚光空間共享辦公室的五大簡便流程。從線上體驗預約、實地參觀導覽、簽約選位、門禁登錄，到無縫融入信義區創客社群。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Curation Process styling */
+    .process-timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 50px auto 0;
+      padding: 20px 0;
+    }
+    
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--border-color);
+      transform: translateX(-50%);
+    }
+    
+    .process-node {
+      position: relative;
+      width: 100%;
+      margin-bottom: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .process-node:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    
+    .process-badge-circle {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      border: 4px solid var(--primary-color);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      z-index: 5;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .process-content-card {
+      width: 45%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    
+    .process-content-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+    
+    .process-visual-placeholder {
+      width: 45%;
+      height: 250px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--border-color) 100%);
+      border-radius: var(--border-radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 50px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .process-visual-placeholder span {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 15px;
+      color: var(--text-secondary);
+    }
+    
+    .process-content-card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .process-content-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .process-details-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(33, 37, 41, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .process-details-modal.active {
+      display: flex;
+    }
+    
+    .modal-card {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 2px solid var(--primary-color);
+      max-width: 600px;
+      width: 90%;
+      padding: 40px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    
+    .modal-close:hover {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .process-timeline::before {
+        left: 30px;
+      }
+      .process-node {
+        flex-direction: column !important;
+        align-items: flex-start;
+        padding-left: 70px;
+        margin-bottom: 50px;
+      }
+      .process-badge-circle {
+        left: 30px;
+        top: 10px;
+      }
+      .process-content-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      .process-visual-placeholder {
+        width: 100%;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">FOCUS SPACE</span>
+          <span class="logo-sub">聚光空間</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html">共享座位</a></li>
+        <li><a href="service-detail.html">會議室</a></li>
+        <li><a href="portfolio.html">空間實景</a></li>
+        <li><a href="process.html" class="active">入駐旅程</a></li>
+        <li><a href="reviews.html">會員好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">一日體驗</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">MEMBER JOURNEY</span>
+      <h1 class="hero-title">快捷流暢的<span>社群入駐故事流程</span></h1>
+      <p class="hero-description">我們深知新創團隊的快節奏。僅需 5 個步驟，我們幫您快速安置好辦公室，無縫專注於產品研發。</p>
+    </div>
+  </section>
+
+  <!-- Process Timeline Section -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <div class="page-intro">
+        <h2>點擊下方步驟<span>閱讀深度入駐大綱</span></h2>
+        <p>從線上初步諮詢，到為您的公司設計門禁防禦與登記商業地址，我們提供誠實高效的一條龍服務。</p>
+      </div>
+
+      <div class="process-timeline">
+        
+        <!-- Step 1 -->
+        <div class="process-node">
+          <div class="process-badge-circle">1</div>
+          <div class="process-content-card" onclick="openStory(1)">
+            <h3><i class="fa-solid fa-keyboard"></i> 線上登記一日免費體驗</h3>
+            <p>首次預約的個人創客，可於線上提交一日自由桌體驗。我們期望您能實地坐下來，敲一天代碼、喝一杯咖啡，親自驗證網路與工作氣氛...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-keyboard" style="color: var(--secondary-color);"></i>
+            <span>ONLINE ENROLL</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="process-node">
+          <div class="process-badge-circle">2</div>
+          <div class="process-content-card" onclick="openStory(2)">
+            <h3><i class="fa-solid fa-user-gear"></i> 實地參觀與社群管家導覽</h3>
+            <p>到達基隆路基地後，我們的社群管家會為您帶領導覽。為您展示開放協作區、電話亭位置、靜音自修閣、並在吧檯現沖一杯單品豆供您品嚐...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-user-gear" style="color: var(--secondary-color);"></i>
+            <span>SPACE TOUR</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="process-node">
+          <div class="process-badge-circle">3</div>
+          <div class="process-content-card" onclick="openStory(3)">
+            <h3><i class="fa-solid fa-file-signature"></i> 方案選定與合約簽署</h3>
+            <p>根據您是一人自修、需要商業登記，還是多人團隊需要獨立辦公室，我們提供合適的方案。電子簽署合約，支持按月按季彈性付款...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-file-signature" style="color: var(--secondary-color);"></i>
+            <span>SIGNING AGREEMENT</span>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="process-node">
+          <div class="process-badge-circle">4</div>
+          <div class="process-content-card" onclick="openStory(4)">
+            <h3><i class="fa-solid fa-fingerprint"></i> 智能卡發放與門禁指紋錄入</h3>
+            <p>簽約完畢後，我們會即時登錄您的會員身份，並為您錄入指紋或人臉識別，分發智能進出門禁感應卡。至此您可 24 小時自由刷卡進出基地...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-fingerprint" style="color: var(--secondary-color);"></i>
+            <span>SECURE PROVISION</span>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="process-node">
+          <div class="process-badge-circle">5</div>
+          <div class="process-content-card" onclick="openStory(5)">
+            <h3><i class="fa-solid fa-rocket"></i> 融入新創社群，業務起飛</h3>
+            <p>入駐後，社群管家會將您介紹給基地內的其他優秀創客。您可獲准免費參加我們的週會、講座，並在 APP 中使用會議室預訂，開啟高效日常...</p>
+            <span style="font-size: 12px; color: var(--accent-color); font-weight: 700; margin-top: 10px; display: inline-block;">點擊閱讀深度故事 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="process-visual-placeholder">
+            <i class="fa-solid fa-rocket" style="color: var(--secondary-color);"></i>
+            <span>COMMUNITY LAUNCH</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Details Modal -->
+  <div class="process-details-modal" id="story-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeStory()">&times;</button>
+      <div id="modal-content-area">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FOCUS SPACE</div>
+          <div class="logo-sub">聚光空間</div>
+          <p>座落於台北信義區核心，專為高效創作者、新創團隊與自由職人設計的高彈性現代共享辦公空間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於我們</a></li>
+            <li><a href="services.html">共享座位</a></li>
+            <li><a href="service-detail.html">會議室</a></li>
+            <li><a href="portfolio.html">空間實景</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員服務</h3>
+          <ul>
+            <li><a href="reviews.html">會員好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>空間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市信義區基隆路一段 100 號 4 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2766-3300</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> info@focusspace.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Focus Space. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">社群管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與一日座位預約服務</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到聚光空間！我是您的線上社群管家。今天想了解關於「共享座位月租方案」、「一日體驗預約」、「會議室包場收費」還是「空間地址交通」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const stories = {
+      1: {
+        title: "第一步：線上提交一日免費共享座體驗",
+        desc: "百聞不如一讀，紙上談兵不如親自實地敲一天代碼。我們的體驗流程完全線上化，只需在「線上預約」頁面選擇「一日共享桌免費體驗」，填寫真實的聯絡資料即可。社群管家會即時為您分配當天的訪客感應條碼，發送至您的信箱與簡訊。在預約當日，您只需在基隆路基地前台出示條碼，即可辦理登記進館，開啟您在信義區的高效工作日。"
+      },
+      2: {
+        title: "第二步：前台簽到與社群管家空間導覽",
+        desc: "當您持條碼到達大廳時，社群管家會迎接您。我們深信，溫暖的人際指引能消除對新環境的陌生感。我們會帶領您實地走訪一樓動態辦公長桌區、介紹隔音電話亭的靜音新風如何操作、展示二樓需靜音的專注自修閣，並在前台為您現場磨製手沖一杯來自耶加雪菲的單品咖啡。隨後，我們會指引您入座您的當日體驗共享工位。"
+      },
+      3: {
+        title: "第三步：精準對接方案，簽署電子合約",
+        desc: "在體驗結束後，如果您認可這裡的網路速度與辦公氣氛，決定常駐在此。我們會為您提供針對性的方案規劃：自由職業可選擇靈活共享座位月租，需要開立發票和實體地址的可選擇加購公司登記服務，微型創業團隊則可申請獨立隱私辦公室。我們提供純線上的合約簽署，免去冗長的紙張列印手續，支援信用卡自動按月扣款，讓您的財務流程最精簡靈活。"
+      },
+      4: {
+        title: "第四步：分發感應卡與智能防禦登錄",
+        desc: "方案選定簽約後，前台小管家會為您開通個人的 Focus Card 智能感應卡。我們會在後台登錄您的指紋或人臉識別數據。信義基地採用全智能防禦系統，感應卡和指紋與防盜警報主機連線。至此，您擁有了 24/7 隨時進出基隆路基地的全天候權限。無論是清晨靈感突發，還是深夜臨近上線的加緊趕工，聚光都為您敞開大門。"
+      },
+      5: {
+        title: "第五步：融入聚光創客社群，開啟高效事業",
+        desc: "當您搬入個人位置後，選書與入駐旅程便進入了最核心的一環——社群交融。管家會將您加入我們的 Slack 創客社群中，向大家介紹您的專業背景，方便在空間內拓展人脈。您可以免費報名我們每週舉辦的法律智財權諮詢、新創融資對接會、AI工具工作坊以及露台閃電沙龍。在這裡，與志同道合的極客並肩作戰，助力您的公司與個人事業騰飛。"
+      }
+    };
+
+    function openStory(stepId) {
+      const story = stories[stepId];
+      if (!story) return;
+
+      const contentArea = document.getElementById('modal-content-area');
+      contentArea.innerHTML = `
+        <h2 style="font-size: 22px; color: var(--primary-color); margin-bottom: 20px; font-weight: 800;">${story.title}</h2>
+        <p style="font-size: 15px; color: var(--text-secondary); line-height: 1.8; text-align: justify; margin-bottom: 25px;">${story.desc}</p>
+        <div style="text-align: right;">
+          <button class="btn btn-primary" onclick="closeStory()">我了解了</button>
+        </div>
+      `;
+
+      document.getElementById('story-modal').classList.add('active');
+    }
+
+    function closeStory() {
+      document.getElementById('story-modal').classList.remove('active');
+    }
+
+    // Close modal on overlay click
+    document.getElementById('story-modal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('story-modal')) {
+        closeStory();
+      }
+    });
+  </script>
+</body>
+</html>

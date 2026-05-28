@@ -1,0 +1,234 @@
+/* Architecture Dark Minimal Grid Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+    --arch-bg: #08080a;
+    --arch-panel: #111114;
+    --arch-border: rgba(202, 138, 4, 0.15);
+    --arch-border-light: rgba(202, 138, 4, 0.35);
+    --arch-primary: #ca8a04; /* Structural Matte Gold */
+    --arch-text: #f3f4f6;
+    --arch-text-muted: #cbd5e1; /* Off-white Slate for extreme high contrast */
+    --font-sans: 'Montserrat', sans-serif;
+    --font-display: 'Cinzel', serif;
+}
+
+body {
+    background-color: var(--arch-bg);
+    color: var(--arch-text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    letter-spacing: 0.08em;
+}
+
+.text-muted {
+    color: var(--arch-text-muted) !important;
+}
+
+.font-display {
+    font-family: var(--font-display);
+    letter-spacing: 2px;
+}
+
+/* Header & Nav */
+.arch-header {
+    background: rgba(8, 8, 10, 0.96);
+    border-bottom: 1px solid var(--arch-border);
+    backdrop-filter: blur(15px);
+}
+.arch-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: #ffffff !important;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+.arch-logo span {
+    color: var(--arch-primary);
+}
+.arch-nav-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--arch-text-muted) !important;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+.arch-nav-link:hover, .arch-nav-link.active {
+    color: var(--arch-primary) !important;
+}
+
+/* Hamburger */
+.arch-hamburger {
+    background: none;
+    border: 1px solid var(--arch-primary);
+    color: var(--arch-primary);
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1.3rem;
+    border-radius: 4px;
+}
+
+/* Mobile Drawer */
+.arch-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(5px);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.arch-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.arch-drawer {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background: var(--arch-panel);
+    border-left: 2px solid var(--arch-primary);
+    z-index: 1050;
+    transition: right 0.3s ease;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.arch-drawer.open {
+    right: 0;
+}
+.arch-drawer .arch-nav-link {
+    font-size: 1.1rem;
+    padding: 0.6rem 0 !important;
+}
+
+/* Hero Section */
+.arch-hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 100px 0;
+    background: radial-gradient(circle at bottom left, rgba(202, 138, 4, 0.05) 0%, rgba(8, 8, 10, 1) 75%);
+}
+
+/* Structural Wireframe Box */
+.arch-box {
+    background: var(--arch-panel);
+    border: 1px solid var(--arch-border);
+    padding: 2.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+.arch-box:hover {
+    border-color: var(--arch-primary);
+    box-shadow: 0 10px 20px rgba(202, 138, 4, 0.06);
+}
+
+/* Buttons */
+.arch-btn {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 1rem 2.5rem;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+.arch-btn-primary {
+    background: var(--arch-primary);
+    color: #000000 !important;
+}
+.arch-btn-primary:hover {
+    background: #a16207;
+    color: #ffffff !important;
+    box-shadow: 0 0 15px rgba(202, 138, 4, 0.4);
+}
+.arch-btn-outline {
+    background: transparent;
+    color: var(--arch-primary) !important;
+    border: 1px solid var(--arch-border-light);
+}
+.arch-btn-outline:hover {
+    background: rgba(202, 138, 4, 0.05);
+    border-color: var(--arch-primary);
+}
+
+/* Forms */
+.arch-input {
+    background: #0d0d10 !important;
+    border: 1px solid var(--arch-border) !important;
+    color: #ffffff !important;
+    border-radius: 2px;
+    padding: 0.8rem 1rem;
+}
+.arch-input:focus {
+    border-color: var(--arch-primary) !important;
+    box-shadow: 0 0 8px rgba(202, 138, 4, 0.25) !important;
+    background: #15151a !important;
+}
+.arch-input option {
+    background-color: #0d0d10 !important;
+    color: #ffffff !important;
+}
+
+/* Accordion */
+.arch-faq-q {
+    cursor: pointer;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--arch-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-family: var(--font-sans);
+}
+.arch-faq-a {
+    padding: 1rem 0;
+    color: var(--arch-text-muted);
+    border-bottom: 1px solid var(--arch-border);
+    display: none;
+}
+
+/* Breadcrumb */
+.arch-breadcrumb {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--arch-text-muted);
+    margin-bottom: 2rem;
+}
+.arch-breadcrumb a {
+    color: var(--arch-text-muted);
+    text-decoration: none;
+}
+.arch-breadcrumb a:hover {
+    color: var(--arch-primary);
+}
+
+/* Table */
+.arch-table {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+.arch-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--arch-border);
+}
+.arch-table tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}

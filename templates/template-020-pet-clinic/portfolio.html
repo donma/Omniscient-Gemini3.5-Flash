@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>康復案例 | 溫馨寵物醫院 Warm Pet Clinic</title>
+  <meta name="description" content="瀏覽溫馨寵物醫院的康復案例榮譽牆，包含骨折重建手術、老年犬貓慢性病管理及流浪動物重獲新生的感人故事。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Portfolio layout */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 10px 24px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-tab.active, .filter-tab:hover {
+      border-color: var(--primary-color);
+      background-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .portfolio-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: var(--transition);
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-color);
+    }
+
+    .score-badge-wrap {
+      height: 160px;
+      background: linear-gradient(135deg, #198754 0%, #ffc107 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: var(--font-display);
+      position: relative;
+    }
+
+    .score-badge-val {
+      font-size: 32px;
+      font-weight: 800;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .score-badge-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    .portfolio-info {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .portfolio-student {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .portfolio-program {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-bottom: 12px;
+    }
+
+    .portfolio-story {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .portfolio-school-tag {
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 992px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <span>🚨 夜間急診綠色通道專線：(02) 2362-9988（每日 21:30 - 翌日 08:30）</span>
+      <a href="contact.html">查看交通指引 <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</span>
+          <span class="logo-sub">溫馨寵物醫院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">醫療項目</a></li>
+        <li><a href="portfolio.html" class="active">康復案例</a></li>
+        <li><a href="process.html">看診流程</a></li>
+        <li><a href="reviews.html">飼主好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">預約掛號</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">RECOVERY HEROES</span>
+      <h1 class="hero-title">生命的奇蹟：<span>毛孩康復榮譽牆</span></h1>
+      <p class="hero-description">記錄了在溫馨寵物醫院接受重大手術、內科慢性病管理後，健康出院的勇敢毛孩與飼主故事。</p>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="filter-tabs">
+        <span class="filter-tab active">全部案例</span>
+        <span class="filter-tab">外科骨科</span>
+        <span class="filter-tab">貓科門診</span>
+        <span class="filter-tab">老年保健</span>
+        <span class="filter-tab">急診搶救</span>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- Case 1 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">骨折康復</span>
+            <span class="score-badge-label">微創接骨手術</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">哈利 (Harry) - 2歲柴犬</h3>
+            <span class="portfolio-program">小動物骨科重建門診</span>
+            <p class="portfolio-story">「哈利因車禍導致後肢骨折錯位，送至溫馨醫院急診。陳建宏主治醫師連夜進行微創鋼釘內固定手術。術後配合物理復健，六週後哈利已重新恢復奔跑，沒有留下長短腳後遺症！」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-clock-rotate-left"></i> 復原週期：6 週
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">貓腎衰控制</span>
+            <span class="score-badge-label">ISFM 貓慢性病管理</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">咪咪 (Mimi) - 13歲波斯貓</h3>
+            <span class="portfolio-program">老年貓慢性腎衰竭精準門診</span>
+            <p class="portfolio-story">「咪咪送醫時精神極度萎靡、拒絕進食，血檢肌酐酸指數超標。林家瑜院長採取溫和點滴輸液及抗緊迫無痛給藥，目前肌酐酸回歸平穩控制值，咪咪食慾大增，重展笑顏。」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-clock-rotate-left"></i> 復原週期：持續控制良好
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">誤食搶救</span>
+            <span class="score-badge-label">24H 夜間綠色急診</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">樂樂 (Lulu) - 1歲柯基</h3>
+            <span class="portfolio-program">夜間內視鏡異物取出手術</span>
+            <p class="portfolio-story">「樂樂在深夜誤食塑膠玩具碎片導致劇烈嘔吐。飼主撥打夜間急診專線後，值班醫療團隊立即準備內視鏡，免開刀僅用 20 分鐘便將胃內尖銳碎片安全取出，翌日即開活潑出院。」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-clock-rotate-left"></i> 復原週期：1 天
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 4 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">重度牙周</span>
+            <span class="score-badge-label">安全氣麻全口洗牙</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">多多 (Dodo) - 9歲貴賓</h3>
+            <span class="portfolio-program">老年犬心臟麻醉評估與洗牙</span>
+            <p class="portfolio-story">「多多長年牙結石嚴重、伴有嚴重口臭，但因為有輕微心臟肥大，飼主極度擔心麻醉風險。張少婷醫師精密檢視心臟超音波後，使用高階氣麻儀全程心電監控，安全拔除3顆壞牙並洗淨牙結石。」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-clock-rotate-left"></i> 復原週期：3 天
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 5 -->
+        <div class="portfolio-card">
+          <div class="score-badge-wrap">
+            <span class="score-badge-val">流浪貓重生</span>
+            <span class="score-badge-label">愛心惜食剩食補給計畫</span>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-student">橘子 (Orange) - 3歲浪貓</h3>
+            <span class="portfolio-program">流浪動物愛心醫療補助專案</span>
+            <p class="portfolio-story">「橘子獲救時患有嚴重貓感冒與嘴角潰瘍，體力衰退。經溫馨團隊長達三週的隔離抗病毒治療與高營養補給，嘴部傷口完全痊癒，現已被愛心家庭成功認養。」</p>
+            <div class="portfolio-school-tag">
+              <i class="fa-solid fa-clock-rotate-left"></i> 復原週期：3 週
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main"><i class="fa-solid fa-paw" style="margin-right: 5px;"></i>WARM VET</div>
+          <div class="logo-sub">溫馨寵物醫院</div>
+          <p>以溫馨親切色彩與貓友善ISFM專業認證為基礎，提供大安區居民高成效、透明化的小動物與貓科全方位醫療照護服務。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">核心醫療</a></li>
+            <li><a href="portfolio.html">康復案例</a></li>
+            <li><a href="process.html">看診流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>飼主專區</h3>
+          <ul>
+            <li><a href="reviews.html">飼主好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約掛號</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>分校資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 120 號 1 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> care@warmvet.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Warm Vet Clinic. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">溫馨醫療小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與急診綠色通道指示</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到溫馨寵物醫院！我是您的線上健康小管家。今天想了解關於「預防針施打規定」、「洗牙與全套健檢費用」還是「夜間緊急送診流程」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

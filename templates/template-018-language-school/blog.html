@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學習專欄 | 啟航語文學院 Vanguard Language Academy</title>
+  <meta name="description" content="瀏覽啟航語文學院的外語學習知識專欄，分享實用文法解析、多益雅思備考策略、單字記憶秘訣與英語學習資源。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Blog Layout */
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 2.8fr 1.2fr;
+      gap: 50px;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .blog-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: var(--transition);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .blog-img-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, #0d6efd 0%, #ffca28 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .blog-img-placeholder i {
+      font-size: 50px;
+      opacity: 0.9;
+    }
+
+    .blog-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--accent-color);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .blog-content {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .blog-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .blog-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .blog-excerpt {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .blog-more-btn {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sidebar Widgets */
+    .sidebar-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .widget-title {
+      font-size: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-color);
+      position: relative;
+    }
+
+    .widget-title::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background-color: var(--primary-color);
+    }
+
+    .category-list {
+      list-style: none;
+    }
+
+    .category-list li {
+      margin-bottom: 12px;
+    }
+
+    .category-list a {
+      color: var(--text-primary);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .category-list a:hover {
+      color: var(--primary-color);
+      padding-left: 5px;
+    }
+
+    .category-count {
+      background-color: var(--bg-darker);
+      color: var(--primary-color);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .recent-post-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .recent-post-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #eef2f7 0%, #dbe2ec 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .recent-post-thumb i {
+      font-size: 20px;
+      color: var(--primary-color);
+    }
+
+    .recent-post-title {
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .recent-post-title a {
+      color: var(--text-primary);
+    }
+
+    .recent-post-title a:hover {
+      color: var(--primary-color);
+    }
+
+    .recent-post-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-link {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .tag-link:hover {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .page-num {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .page-num.active {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    @media (max-width: 992px) {
+      .blog-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">VANGUARD</span>
+          <span class="logo-sub">啟航語文學院</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌故事</a></li>
+        <li><a href="services.html">核心課程</a></li>
+        <li><a href="portfolio.html">學員佳績</a></li>
+        <li><a href="process.html">學習路徑</a></li>
+        <li><a href="reviews.html">好評見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">免費預約試聽</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">EDUCATION BLOG</span>
+      <h1 class="hero-title">啟航英語補給站</h1>
+      <p class="hero-description">分享實用文法解析、多益雅思備考心法與高效語言學習策略，讓您的學習事半功倍。</p>
+    </div>
+  </section>
+
+  <!-- Main Content Layout -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="blog-layout">
+        
+        <!-- Left: Blog Grid -->
+        <div>
+          <div class="blog-grid">
+            <!-- Post 1 -->
+            <div class="blog-card">
+              <div class="blog-img-placeholder">
+                <span class="blog-tag">雅思備考</span>
+                <i class="fa-solid fa-headphones-simple"></i>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fa-solid fa-calendar"></i> 2026-05-24</span>
+                  <span><i class="fa-solid fa-user"></i> David 老師</span>
+                </div>
+                <h2 class="blog-title">雅思聽力突破 8.0？前官方考官私藏的 3 個跟讀法</h2>
+                <p class="blog-excerpt">台灣學生在雅思聽力常卡在「單字懂卻寫不出來」或「跟不上語速」。David 老師教你如何利用影子跟讀法（Shadowing）與精聽法，在八週內有效提升發音捕捉敏銳度。</p>
+                <a href="blog-detail.html" class="blog-more-btn">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="blog-card">
+              <div class="blog-img-placeholder">
+                <span class="blog-tag">高效記憶</span>
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fa-solid fa-calendar"></i> 2026-05-18</span>
+                  <span><i class="fa-solid fa-user"></i> 學習輔導組</span>
+                </div>
+                <h2 class="blog-title">背單字老是忘？試試這 5 個科學證實的間歇記憶法</h2>
+                <p class="blog-excerpt">死記字典是無效率的。本文為您解析如何利用艾賓浩斯遺忘曲線，結合間隔重複系統（SRS）與心智圖圖像記憶，每天只需 15 分鐘，輕鬆內化 50 個高頻單字。</p>
+                <a href="blog-detail.html" class="blog-more-btn">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Post 3 -->
+            <div class="blog-card">
+              <div class="blog-img-placeholder">
+                <span class="blog-tag">選考指南</span>
+                <i class="fa-solid fa-compass"></i>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fa-solid fa-calendar"></i> 2026-05-12</span>
+                  <span><i class="fa-solid fa-user"></i> 留學諮詢組</span>
+                </div>
+                <h2 class="blog-title">托福 (TOEFL) 與雅思 (IELTS) 計分對照與選考策略</h2>
+                <p class="blog-excerpt">出國留學該選考托福還是雅思？本文從考試題型、聽說讀寫偏重比例、機考適應性，到各國大學認可標準，為您進行 360 度無死角大分析，避免走彎路。</p>
+                <a href="blog-detail.html" class="blog-more-btn">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Post 4 -->
+            <div class="blog-card">
+              <div class="blog-img-placeholder">
+                <span class="blog-tag">日常文法</span>
+                <i class="fa-solid fa-spell-check"></i>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fa-solid fa-calendar"></i> 2026-05-06</span>
+                  <span><i class="fa-solid fa-user"></i> Helens 老師</span>
+                </div>
+                <h2 class="blog-title">拒絕中式英文！5 個連高階白領都常犯的商務英語錯誤</h2>
+                <p class="blog-excerpt">在跨國會議或 Email 寫作中，不小心用錯介系詞或動詞時態，可能會讓語句顯得不禮貌或不夠專業。Helens 老師整理了五個最常見的高頻盲點與標準句型修正。</p>
+                <a href="blog-detail.html" class="blog-more-btn">閱讀全文 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <a href="#" class="page-num active">1</a>
+            <a href="#" class="page-num">2</a>
+            <a href="#" class="page-num"><i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Right: Sidebar -->
+        <aside>
+          <!-- Categories -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">文章分類</h3>
+            <ul class="category-list">
+              <li><a href="#">雅思備考 <span class="category-count">10</span></a></li>
+              <li><a href="#">多益速成 <span class="category-count">7</span></a></li>
+              <li><a href="#">商務英文 <span class="category-count">12</span></a></li>
+              <li><a href="#">高效學習法 <span class="category-count">5</span></a></li>
+            </ul>
+          </div>
+
+          <!-- Recent Posts -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">最新文章</h3>
+            <div class="recent-post-item">
+              <div class="recent-post-thumb"><i class="fa-solid fa-headphones"></i></div>
+              <div>
+                <h4 class="recent-post-title"><a href="blog-detail.html">雅思聽力如何突破8.0？前考官私藏的3個跟讀法</a></h4>
+                <span class="recent-post-date">2026-05-24</span>
+              </div>
+            </div>
+            <div class="recent-post-item">
+              <div class="recent-post-thumb"><i class="fa-solid fa-brain"></i></div>
+              <div>
+                <h4 class="recent-post-title"><a href="blog-detail.html">背單字老是忘？試試這5個經科學證實的記憶法</a></h4>
+                <span class="recent-post-date">2026-05-18</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Tags -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">熱門標籤</h3>
+            <div class="tag-cloud">
+              <a href="#" class="tag-link">雅思官方</a>
+              <a href="#" class="tag-link">多益金色</a>
+              <a href="#" class="tag-link">商務溝通</a>
+              <a href="#" class="tag-link">影子跟讀</a>
+              <a href="#" class="tag-link">記憶曲線</a>
+              <a href="#" class="tag-link">英文文法</a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">VANGUARD</div>
+          <div class="logo-sub">啟航語文學院</div>
+          <p>明亮活力黃藍色彩對比、透明化學費方案，專注於提供真正高成效的兒童美語、出國留學檢定與成人商務英語培訓。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌故事</a></li>
+            <li><a href="services.html">核心課程</a></li>
+            <li><a href="portfolio.html">學員佳績</a></li>
+            <li><a href="process.html">學習路徑</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>學員服務</h3>
+          <ul>
+            <li><a href="reviews.html">好評見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約試聽</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>大安旗艦分校</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--secondary-color); margin-right: 8px;"></i> 台北市大安區和平東路二段 88 號 2 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> 02-2362-9900</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> info@vanguard-language.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vanguard Language Academy. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">啟航課程顧問小助手</div>
+        <div class="chat-header-subtitle">在線即時回覆學費方案與試聽時段</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到啟航語文學院！我是您的線上課程顧問。想了解關於「學費方案對照」、「線上程度分班自測」還是「免費試聽體驗時段」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

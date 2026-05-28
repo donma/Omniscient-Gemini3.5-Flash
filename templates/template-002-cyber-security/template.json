@@ -1,0 +1,21 @@
+{
+  "id": "template-002",
+  "name": "Cyber Security - 企業級資安防禦與威脅監測",
+  "slug": "cyber-security",
+  "description": "專為企業級安全與防禦技術團隊打造的科技感數據儀表板風網頁。包含即時防禦威脅地圖模擬、資安合規評估（ISO 27001 / SOC 2）與資安稽核預約系統。",
+  "category": "技術與資安",
+  "tags": ["資安", "SaaS", "Dashboard", "深色科技", "數據信任"],
+  "backgroundMode": "dark",
+  "layoutType": "Dashboard / Data 信任型",
+  "themeColor": "#00f0ff",
+  "features": [
+    "動態數據防禦儀表板模擬",
+    "互動式資安事件模擬檢測",
+    "ISO 27001 資安合規認證進度展示",
+    "緊急事件應變中心（Incident Response）聯絡熱線"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

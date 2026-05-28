@@ -1,0 +1,21 @@
+{
+  "id": "template-009",
+  "name": "Night Spa - 奢華深夜溫泉與心靈靜療會館",
+  "slug": "night-spa",
+  "description": "專為高端深夜溫泉、五星級芳療SPA、心靈禪修會館設計的沈浸式療癒網頁。包含療程自選配對估價器與療程線上預約系統。",
+  "category": "美容與健康",
+  "tags": ["溫泉", "SPA", "身心療癒", "深夜會館", "沈浸式"],
+  "backgroundMode": "dark",
+  "layoutType": "Split Layout / Immersive 沈浸型",
+  "themeColor": "#14b8a6",
+  "features": [
+    "深夜療癒光影沈浸式主頁",
+    "互動式身心疲勞度與療程配對計算器",
+    "奢華湯屋與芳療客製化預約系統",
+    "古法按摩與草本精油療程細節介紹"
+  ],
+  "author": "Antigravity Design Team",
+  "year": 2026,
+  "pagesCount": 12,
+  "hasZip": false
+}

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>線上預約 | 禾光農場 Golden Ray Farm</title>
+  <meta name="description" content="預約禾光農場的一日農夫採摘體驗、週末親子手作窯烤DIY課程，或直接線上訂閱每週配送的旬味有機蔬菜箱。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Booking Page Styling */
+    .booking-grid-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: start;
+    }
+    
+    .booking-card-main {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .booking-sidebar {
+      background-color: var(--bg-darker);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 35px;
+      position: sticky;
+      top: 110px;
+    }
+    
+    .tabs-wrapper {
+      display: flex;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 30px;
+      gap: 15px;
+    }
+    
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 15px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: var(--transition);
+      text-align: center;
+    }
+    
+    .tab-btn.active {
+      color: var(--primary-color);
+      border-bottom-color: var(--primary-color);
+    }
+    
+    .booking-form-section {
+      display: none;
+    }
+    
+    .booking-form-section.active {
+      display: block;
+    }
+    
+    .form-group-booking {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group-booking label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .form-control-booking {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+    
+    .form-control-booking:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(56, 142, 60, 0.1);
+    }
+    
+    .row-booking {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .sidebar-info-title {
+      font-size: 18px;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    
+    .sidebar-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 25px;
+    }
+    
+    .sidebar-info-list li {
+      display: flex;
+      gap: 10px;
+      line-height: 1.6;
+    }
+    
+    .sidebar-info-list i {
+      color: var(--primary-color);
+      margin-top: 4px;
+    }
+    
+    .success-overlay {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .success-overlay i {
+      font-size: 64px;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+    
+    .success-overlay h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    
+    .success-overlay p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 992px) {
+      .booking-grid-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .booking-sidebar {
+        position: static;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .row-booking {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span class="logo-main">GOLDEN RAY</span>
+          <span class="logo-sub">禾光農場</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於宗旨</a></li>
+        <li><a href="services.html">體驗項目</a></li>
+        <li><a href="portfolio.html">四季圖鑑</a></li>
+        <li><a href="process.html">配送故事</a></li>
+        <li><a href="reviews.html">遊客好評</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+        <li>
+          <a href="booking.html" class="btn btn-accent" style="color: white; padding: 8px 20px; font-size: 13px; display: inline-block;">線上預約</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">RESERVATION</span>
+      <h1 class="hero-title">預約您的<span>田園鮮活時光</span></h1>
+      <p class="hero-description">歡迎在此訂閱每週冷鏈配送的「有機蔬菜箱」，或是預約週末的一日農夫採摘及親子DIY體驗課程。</p>
+    </div>
+  </section>
+
+  <!-- Booking Layout Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="booking-grid-layout">
+        
+        <!-- Main Form Card -->
+        <div class="booking-card-main" id="booking-container">
+          <div class="tabs-wrapper">
+            <button class="tab-btn active" id="tab-experience" onclick="switchTab('experience')">預約田園體驗活動</button>
+            <button class="tab-btn" id="tab-box" onclick="switchTab('box')">訂閱旬味蔬菜箱</button>
+          </div>
+
+          <!-- EXPERIENCE FORM -->
+          <form id="form-experience" class="booking-form-section active" onsubmit="handleBookingSubmit(event, 'experience')">
+            <div class="row-booking">
+              <div class="form-group-booking">
+                <label for="exp-name">聯絡人姓名</label>
+                <input type="text" id="exp-name" class="form-control-booking" placeholder="請輸入姓名" required>
+              </div>
+              <div class="form-group-booking">
+                <label for="exp-phone">聯絡電話</label>
+                <input type="tel" id="exp-phone" class="form-control-booking" placeholder="例：0912345678" required>
+              </div>
+            </div>
+
+            <div class="form-group-booking">
+              <label for="exp-email">電子信箱</label>
+              <input type="email" id="exp-email" class="form-control-booking" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="row-booking">
+              <div class="form-group-booking">
+                <label for="exp-type">選擇體驗項目</label>
+                <select id="exp-type" class="form-control-booking" style="appearance: none;" required>
+                  <option value="當季有機草莓與番茄採摘">當季有機草莓與番茄採摘 (NT$150/人)</option>
+                  <option value="親子食農窯烤披薩與落葉堆肥課">親子食農窯烤披薩與落葉堆肥課 (NT$600/組)</option>
+                  <option value="小農職人一日農活體驗">小農職人一日農活體驗 (NT$800/人)</option>
+                </select>
+              </div>
+              <div class="form-group-booking">
+                <label for="exp-count">參加人數</label>
+                <input type="number" id="exp-count" class="form-control-booking" min="1" max="10" value="2" required>
+              </div>
+            </div>
+
+            <div class="row-booking">
+              <div class="form-group-booking">
+                <label for="exp-date">預約日期</label>
+                <input type="date" id="exp-date" class="form-control-booking" required>
+              </div>
+              <div class="form-group-booking">
+                <label for="exp-time">預約時段</label>
+                <select id="exp-time" class="form-control-booking" style="appearance: none;" required>
+                  <option value="上午場 09:30 - 11:30">上午場 09:30 - 11:30</option>
+                  <option value="下午場 14:00 - 16:00">下午場 14:00 - 16:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group-booking">
+              <label for="exp-notes">特殊備註 (如嬰兒推車、寵物隨行等)</label>
+              <textarea id="exp-notes" class="form-control-booking" rows="3" placeholder="有任何需要協助的地方，請告訴我們..."></textarea>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;" id="btn-exp-submit">確認提交體驗預約</button>
+            </div>
+          </form>
+
+          <!-- VEGGIE BOX FORM -->
+          <form id="form-box" class="booking-form-section" onsubmit="handleBookingSubmit(event, 'box')">
+            <div class="row-booking">
+              <div class="form-group-booking">
+                <label for="box-name">收件人姓名</label>
+                <input type="text" id="box-name" class="form-control-booking" placeholder="請輸入收件人姓名" required>
+              </div>
+              <div class="form-group-booking">
+                <label for="box-phone">收件人電話</label>
+                <input type="tel" id="box-phone" class="form-control-booking" placeholder="例：0912345678" required>
+              </div>
+            </div>
+
+            <div class="form-group-booking">
+              <label for="box-email">電子信箱 (用於發送電子發票)</label>
+              <input type="email" id="box-email" class="form-control-booking" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="row-booking">
+              <div class="form-group-booking">
+                <label for="box-plan">訂閱方案</label>
+                <select id="box-plan" class="form-control-booking" style="appearance: none;" required>
+                  <option value="單次嘗鮮體驗箱 (NT$650/箱)">單次嘗鮮體驗箱 (NT$650/箱)</option>
+                  <option value="月配家庭健康方案 - 4週共4箱 (NT$2,400)">月配家庭健康方案 - 4週 (NT$2,400，享免運)</option>
+                  <option value="季配大地永續方案 - 12週共12箱 (NT$6,600)">季配大地永續方案 - 12週 (NT$6,600，享9折免運)</option>
+                </select>
+              </div>
+              <div class="form-group-booking">
+                <label for="box-day">每週配送時間</label>
+                <select id="box-day" class="form-control-booking" style="appearance: none;" required>
+                  <option value="每週三下午 13:00 - 18:00">每週三下午 13:00 - 18:00</option>
+                  <option value="每週六下午 13:00 - 18:00">每週六下午 13:00 - 18:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group-booking">
+              <label for="box-address">台北市/新北市 配送地址</label>
+              <input type="text" id="box-address" class="form-control-booking" placeholder="請輸入詳細地址 (限雙北自有車隊配送範圍)" required>
+            </div>
+
+            <div class="form-group-booking">
+              <label for="box-notes">特殊飲食偏好或忌口 (例如：不要香菜、多配根莖類)</label>
+              <textarea id="box-notes" class="form-control-booking" rows="3" placeholder="我們會誠實為您的蔬菜箱進行彈性微調..."></textarea>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;" id="btn-box-submit">確認提交蔬菜箱訂閱</button>
+            </div>
+          </form>
+
+          <!-- SUCCESS STATE -->
+          <div class="success-overlay" id="success-overlay">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3 id="success-title">預約已成功提交！</h3>
+            <p id="success-message">
+              感謝您支持禾光農場。我們已向您的電子信箱發送了確認明細，田園小管家將在 24 小時內與您電話核對訂購/行程詳情。
+            </p>
+            <button class="btn btn-secondary" onclick="resetFormState()">繼續預約其他項目</button>
+          </div>
+        </div>
+
+        <!-- Sidebar Info -->
+        <div class="booking-sidebar">
+          <div class="sidebar-info-title">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>預約須知說明</span>
+          </div>
+          <ul class="sidebar-info-list">
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span><strong>實名認證：</strong>預約完成後，我們將透過電話進行二次核對，以確保備料品質。</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span><strong>退改說明：</strong>體驗活動可於預約日期前 3 天免費取消或改期，蔬菜箱可隨時申請暫停延期。</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span><strong>自備裝備：</strong>農場體驗建議穿著不怕髒的布鞋及長褲，並自備防蚊液與遮陽帽。</span>
+            </li>
+          </ul>
+          
+          <div class="sidebar-info-title" style="margin-top: 30px;">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <span>蔬菜箱配送說明</span>
+          </div>
+          <ul class="sidebar-info-list" style="margin-bottom: 0;">
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span><strong>配送範圍：</strong>限台北市全區（山區除外），及新北市板橋、中永和、新店。</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span><strong>冷鏈保鮮：</strong>我們使用專屬 8°C 冷藏物流車隊進行直送，確保蔬果不會因炎熱高溫枯萎。</span>
+            </li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">GOLDEN RAY</div>
+          <div class="logo-sub">禾光農場</div>
+          <p>以質樸大地色調與長卷軸土地故事為基礎，倡導「地產地消、自然農法」，為台北家庭提供最安心新鮮的有機生鮮配送與親子食農教育。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">關於宗旨</a></li>
+            <li><a href="services.html">體驗項目</a></li>
+            <li><a href="portfolio.html">四季圖鑑</a></li>
+            <li><a href="process.html">配送故事</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>會員專區</h3>
+          <ul>
+            <li><a href="reviews.html">遊客好評</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">線上預約</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>農場資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--accent-color); margin-right: 8px;"></i> 台北市大安區臥龍街 188 號</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--accent-color); margin-right: 8px;"></i> 02-2732-5566</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--accent-color); margin-right: 8px;"></i> contact@goldenrayfarm.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Ray Farm. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">田園小管家</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與蔬菜箱訂閱說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        歡迎來到禾光農場！我是您的線上田園小管家。今天想了解關於「旬味有機蔬菜箱定價」、「本季草莓番茄採摘」還是「週末親子手作DIY體驗時間」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Tab switching logic
+    function switchTab(tabType) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.booking-form-section').forEach(form => form.classList.remove('active'));
+      
+      if (tabType === 'experience') {
+        document.getElementById('tab-experience').classList.add('active');
+        document.getElementById('form-experience').classList.add('active');
+      } else {
+        document.getElementById('tab-box').classList.add('active');
+        document.getElementById('form-box').classList.add('active');
+      }
+    }
+
+    // Set today as minimum booking date
+    const todayStr = new Date().toISOString().split('T')[0];
+    const dateInput = document.getElementById('exp-date');
+    if (dateInput) {
+      dateInput.min = todayStr;
+    }
+
+    // Dynamic Form Submission Handler
+    function handleBookingSubmit(event, type) {
+      event.preventDefault();
+      
+      const submitBtn = type === 'experience' ? document.getElementById('btn-exp-submit') : document.getElementById('btn-box-submit');
+      const originalText = submitBtn.textContent;
+      
+      // Simulate loading state
+      submitBtn.disabled = true;
+      submitBtn.textContent = '預約資料處理中...';
+      
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        
+        // Hide forms
+        document.getElementById('form-experience').classList.remove('active');
+        document.getElementById('form-box').classList.remove('active');
+        document.querySelector('.tabs-wrapper').style.display = 'none';
+        
+        // Custom message update
+        const titleEl = document.getElementById('success-title');
+        const msgEl = document.getElementById('success-message');
+        
+        if (type === 'experience') {
+          titleEl.textContent = '體驗預約已成功提交！';
+          const nameVal = document.getElementById('exp-name').value;
+          const expVal = document.getElementById('exp-type').value;
+          const countVal = document.getElementById('exp-count').value;
+          const dateVal = document.getElementById('exp-date').value;
+          const timeVal = document.getElementById('exp-time').value;
+          msgEl.innerHTML = `親愛的 <strong>${nameVal}</strong> 先生/小姐，您已預約 <strong>${dateVal} (${timeVal})</strong> 的 <strong>${expVal}</strong> 共 <strong>${countVal}</strong> 人。我們已向您的電子信箱發送了預約明細，田園小管家將在 24 小時內與您電話對數核實！`;
+        } else {
+          titleEl.textContent = '蔬菜箱訂閱已成功提交！';
+          const nameVal = document.getElementById('box-name').value;
+          const planVal = document.getElementById('box-plan').value;
+          const dayVal = document.getElementById('box-day').value;
+          const addressVal = document.getElementById('box-address').value;
+          msgEl.innerHTML = `親愛的 <strong>${nameVal}</strong> 先生/小姐，您已成功訂閱 <strong>${planVal}</strong>，首期將於 <strong>${dayVal}</strong> 配送至 <strong>${addressVal}</strong>。我們已寄送出發票與配送明細，我們會在首次出貨前電話聯絡確認收件資訊！`;
+        }
+        
+        // Show success screen
+        document.getElementById('success-overlay').style.display = 'block';
+        
+        // Trigger Toast Notification
+        if (window.showToast) {
+          window.showToast('提交成功！禾光已收到您的申請。');
+        }
+      }, 1000);
+    }
+
+    // Reset back to form
+    function resetFormState() {
+      // Show tab selection again
+      document.querySelector('.tabs-wrapper').style.display = 'flex';
+      document.getElementById('success-overlay').style.display = 'none';
+      
+      // Reset forms content
+      document.getElementById('form-experience').reset();
+      document.getElementById('form-box').reset();
+      
+      // Default to active tab
+      const activeTab = document.querySelector('.tab-btn.active').id;
+      if (activeTab === 'tab-experience') {
+        document.getElementById('form-experience').classList.add('active');
+      } else {
+        document.getElementById('form-box').classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Responsive styles for T013 Beauty Studio */
+
+@media (max-width: 991px) {
+    .split-left {
+        padding: 50px 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    h2 {
+        font-size: 1.8rem;
+    }
+    
+    .btn-rose, .btn-outline-rose {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+}

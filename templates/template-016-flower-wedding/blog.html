@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>花藝日誌 部落格 | 花樣約定婚禮花藝 Flora Promise</title>
+  <meta name="description" content="閱讀花樣約定的花藝靈感日誌。分享最新婚禮佈置色彩趨勢、新娘捧花保鮮技巧、以及全球罕見花材介紹。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Blog layout custom styles */
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+    
+    /* Featured post */
+    .featured-post {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    .featured-img-placeholder {
+      height: 350px;
+      background: linear-gradient(135deg, #e8dacf 0%, #d49b99 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .featured-img-placeholder i {
+      font-size: 80px;
+      color: white;
+      opacity: 0.9;
+    }
+    .featured-content {
+      padding: 40px;
+    }
+    .post-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+    .post-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .featured-title {
+      font-size: 28px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .featured-excerpt {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    /* Grid */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .blog-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .blog-card-img {
+      height: 200px;
+      background: linear-gradient(135deg, #fbf5ee 0%, #e8dacf 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .blog-card-img i {
+      font-size: 48px;
+      color: var(--primary-color);
+      opacity: 0.8;
+    }
+    .blog-card-content {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .blog-card-title {
+      font-size: 18px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .blog-card-excerpt {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* Sidebar widget */
+    .sidebar-widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .widget-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+    .categories-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .categories-list a {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .categories-list a:hover {
+      color: var(--accent-color);
+    }
+    .categories-list .count {
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 50px;
+    }
+    .page-num {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+    .page-num.active, .page-num:hover {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .blog-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      .featured-content {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <span class="logo-main">FLORA PROMISE</span>
+          <span class="logo-sub">Wedding Flowers</span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">品牌精神</a></li>
+        <li><a href="services.html">服務方案</a></li>
+        <li><a href="portfolio.html">主題相簿</a></li>
+        <li><a href="process.html">籌備流程</a></li>
+        <li><a href="reviews.html">幸福見證</a></li>
+        <li><a href="faq.html">常見問題</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-subtitle">FLORAL INSPIRATIONS</span>
+      <h1 class="hero-title">花藝靈感日誌</h1>
+      <p class="hero-description">為您奉上最新歐洲宴會設計美學、手工新娘捧花挑選技巧與花卉保鮮常識。</p>
+    </div>
+  </section>
+
+  <!-- Blog Main Content -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="blog-layout">
+        <!-- Main Posts -->
+        <div>
+          <!-- Featured -->
+          <div class="featured-post">
+            <div class="featured-img-placeholder">
+              <i class="fa-solid fa-tree"></i>
+            </div>
+            <div class="featured-content">
+              <div class="post-meta">
+                <span><i class="fa-solid fa-calendar"></i> 2026-05-24</span>
+                <span><i class="fa-solid fa-user"></i> Emily Lin</span>
+                <span><i class="fa-solid fa-tag"></i> 戶外美學</span>
+              </div>
+              <h2 class="featured-title"><a href="blog-detail.html?post=outdoor-forest">戶外森林系美式婚禮：如何挑選抗風與耐熱的完美花卉</a></h2>
+              <p class="featured-excerpt">近年來，陽明山溫室與淡水海邊的戶外婚禮受到越來越多台北新人的追捧。然而，戶外高溫與突如其來的強風往往是鮮花嬌嫩花瓣的隱形殺手。本文將為您揭秘，如何挑選既能展現波希米亞自然質感，又具備超強耐候性的完美戶外花材...</p>
+              <a href="blog-detail.html?post=outdoor-forest" class="btn btn-primary">閱讀全文 Read More</a>
+            </div>
+          </div>
+
+          <!-- Grid -->
+          <div class="blog-grid">
+            <!-- C1 -->
+            <div class="blog-card">
+              <div class="blog-card-img" style="background: linear-gradient(135deg, #fbf5ee 0%, #fffbf7 100%);">
+                <i class="fa-solid fa-leaf"></i>
+              </div>
+              <div class="blog-card-content">
+                <div>
+                  <div class="post-meta">
+                    <span><i class="fa-solid fa-calendar"></i> 2026-05-18</span>
+                  </div>
+                  <h3 class="blog-card-title">新娘捧花保鮮四大秘訣，讓幸福綻放至深夜</h3>
+                  <p class="blog-card-excerpt">捧花是新娘步入紅毯時的第二件嫁衣。從迎娶、戶外證婚到晚宴二進，如何防止嬌嫩的玫瑰與風信子在漫長的環節中枯萎...</p>
+                </div>
+                <a href="blog-detail.html?post=bouquet-care" class="theme-link">閱讀日誌 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- C2 -->
+            <div class="blog-card">
+              <div class="blog-card-img" style="background: linear-gradient(135deg, #e8dacf 0%, #d49b99 100%);">
+                <i class="fa-solid fa-globe" style="color: white;"></i>
+              </div>
+              <div class="blog-card-content">
+                <div>
+                  <div class="post-meta">
+                    <span><i class="fa-solid fa-calendar"></i> 2026-05-12</span>
+                  </div>
+                  <h3 class="blog-card-title">直擊荷蘭皇家拍買會，追尋罕見香檳金玫瑰</h3>
+                  <p class="blog-card-excerpt">為了解密高階客製花卉的源頭，我們採購團隊親赴全球最大的荷蘭阿斯米爾花卉拍賣市場，為新人們尋訪最優雅飽滿的稀有玫瑰...</p>
+                </div>
+                <a href="blog-detail.html?post=holland-auction" class="theme-link">閱讀日誌 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <a href="#" class="page-num active">1</a>
+            <a href="#" class="page-num">2</a>
+            <a href="#" class="page-num"><i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+          <!-- Search -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">搜尋靈感</h3>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" class="form-control" placeholder="輸入關鍵字..." style="flex: 1; padding: 8px 12px; font-size: 13px;" aria-label="Search diary">
+              <button class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;" onclick="showToast('正在搜尋相關日誌文章...')"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+          </div>
+
+          <!-- Categories -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">文章分類</h3>
+            <ul class="categories-list">
+              <li><a href="#"><span>戶外婚禮美學</span> <span class="count">(6)</span></a></li>
+              <li><a href="#"><span>新娘捧花常識</span> <span class="count">(4)</span></a></li>
+              <li><a href="#"><span>進口花材履歷</span> <span class="count">(5)</span></a></li>
+              <li><a href="#"><span>展間日常紀實</span> <span class="count">(3)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="logo-main">FLORA PROMISE</div>
+          <div class="logo-sub">Wedding Flowers</div>
+          <p>高端客製化婚禮花藝會場設計，為每對新人締造夢想中的婚宴舞台，留下永恆的雋永瞬間。</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>導覽目錄</h3>
+          <ul>
+            <li><a href="about.html">品牌精神</a></li>
+            <li><a href="services.html">服務方案</a></li>
+            <li><a href="portfolio.html">主題相簿</a></li>
+            <li><a href="process.html">籌備流程</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>顧客服務</h3>
+          <ul>
+            <li><a href="reviews.html">幸福見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>展間資訊</h3>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary-color); margin-right: 8px;"></i> 台北市信義區忠孝東路五段 280 號 3 樓</p>
+          <p><i class="fa-solid fa-phone" style="color: var(--primary-color); margin-right: 8px;"></i> 02-2766-5588</p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary-color); margin-right: 8px;"></i> info@florapromise.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flora Promise. All rights reserved. 版權所有。</p>
+        <p>設計：Antigravity Premium Design Suite</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Assistant -->
+  <button id="chat-toggle" aria-label="Open Chat Assistant">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">花藝秘書 Flora Bot</div>
+        <div class="chat-header-subtitle">在線提供即時諮詢與預約說明</div>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        您好，我是花樣約定的線上花藝小秘書。很高興為您服務！請問您今天想了解「諮詢預約流程」、「低消預算」還是「婚禮設計風格」呢？
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="請輸入您的問題..." aria-label="Chat input">
+      <button class="chat-send" id="chat-send" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

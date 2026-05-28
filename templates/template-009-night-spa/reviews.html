@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>來賓體驗反饋與心靈迴響 | THE SILENT WATER</title>
+    <meta name="description" content="閱讀 THE SILENT WATER 來賓對溫泉、頌缽與精油按摩的身心放鬆評價與五感反饋。">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="spa-header py-3 sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="spa-logo">SILENT<span>.</span>WATER</a>
+            
+            <nav class="d-none d-lg-flex">
+                <a href="index.html" class="spa-nav-link">首頁</a>
+                <a href="about.html" class="spa-nav-link">五感哲學</a>
+                <a href="services.html" class="spa-nav-link">療程目錄</a>
+                <a href="portfolio.html" class="spa-nav-link">會館相簿</a>
+                <a href="reviews.html" class="spa-nav-link active">來賓反饋</a>
+                <a href="faq.html" class="spa-nav-link">常見問題</a>
+                <a href="booking.html" class="spa-nav-link">預約療程</a>
+                <a href="process.html" class="spa-nav-link">療癒流程</a>
+                <a href="blog.html" class="spa-nav-link">靜心專欄</a>
+                <a href="contact.html" class="spa-nav-link">聯絡會館</a>
+            </nav>
+
+            <button class="spa-hamburger d-lg-none" id="spa-burger-btn"><i class="bi bi-list"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="spa-overlay" id="spa-overlay"></div>
+    <div class="spa-drawer" id="spa-drawer">
+        <button class="btn-close btn-close-white ms-auto" id="spa-drawer-close" aria-label="Close"></button>
+        <a href="index.html" class="spa-nav-link">首頁</a>
+        <a href="about.html" class="spa-nav-link">五感哲學</a>
+        <a href="services.html" class="spa-nav-link">療程目錄</a>
+        <a href="portfolio.html" class="spa-nav-link">會館相簿</a>
+        <a href="reviews.html" class="spa-nav-link active">來賓反饋</a>
+        <a href="faq.html" class="spa-nav-link">常見問題</a>
+        <a href="booking.html" class="spa-nav-link">預約療程</a>
+        <a href="process.html" class="spa-nav-link">療癒流程</a>
+        <a href="blog.html" class="spa-nav-link">靜心專欄</a>
+        <a href="contact.html" class="spa-nav-link">聯絡會館</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <nav class="spa-breadcrumb">
+                <a href="index.html">首頁</a> &gt; <span>來賓反饋</span>
+            </nav>
+
+            <div class="text-center mb-5">
+                <span class="small text-uppercase font-display" style="color: var(--spa-primary);">// Silent Reflection</span>
+                <h1 class="font-serif text-white mt-2 mb-3">心靈淨化之聲</h1>
+                <p class="text-muted" style="max-width: 600px; margin: 0 auto;">傾聽踏上療癒之旅的來賓們，在溫泉與自然香氛洗禮後的真實感悟。</p>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="row g-4">
+                <!-- Review 1 -->
+                <div class="col-md-6">
+                    <div class="p-4 border border-secondary" style="background: var(--spa-panel); border-radius: 8px;">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <span class="ms-auto badge font-mono small" style="background: rgba(20, 184, 166, 0.1); color: var(--spa-primary);">GUEST #208</span>
+                        </div>
+                        <p class="text-white font-serif fs-5 mb-3">「極致安靜。當頌缽被敲擊的瞬間，能感覺到聲波在胸腔震盪，長期的腦部壓力瞬間消散。」</p>
+                        <div class="border-top border-secondary pt-3 d-flex align-items-center justify-content-between">
+                            <span class="font-display small text-teal" style="color: var(--spa-primary);">— 許舒涵 // 文字工作者</span>
+                            <span class="text-muted small">預約：90分鐘熱石療程</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="col-md-6">
+                    <div class="p-4 border border-secondary" style="background: var(--spa-panel); border-radius: 8px;">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <i class="bi bi-star-fill text-success" style="color: var(--spa-primary) !important;"></i>
+                            <span class="ms-auto badge font-mono small" style="background: rgba(20, 184, 166, 0.1); color: var(--spa-primary);">GUEST #114</span>
+                        </div>
+                        <p class="text-white font-serif fs-5 mb-3">「湯屋內的微光設計讓人非常放鬆。碳酸溫泉的質地溫潤，泡完後緊繃已久的肩頸與失眠完全改善。」</p>
+                        <div class="border-top border-secondary pt-3 d-flex align-items-center justify-content-between">
+                            <span class="font-display small text-teal" style="color: var(--spa-primary);">— 陳冠中 // 軟體業技術主管</span>
+                            <span class="text-muted small">預約：私人溫泉湯屋禪修</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #050405; border-top: 1px solid var(--spa-border);">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="index.html" class="spa-logo fs-4">SILENT<span>.</span>WATER</a>
+                    <p class="text-muted small mt-2">深夜奢華溫泉湯屋與大自然芳療會館，守護您深夜的靈魂寄託。</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="text-white font-display fs-6">THERMAL RESERVATION</h5>
+                    <p class="text-muted small">深夜療癒登記專線：<br><span class="text-white">03-988-1111</span></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-muted small">&copy; 2026 THE SILENT WATER. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

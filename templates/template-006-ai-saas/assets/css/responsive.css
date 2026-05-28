@@ -1,0 +1,38 @@
+/* Responsive adjustments for AI SaaS bento layout */
+
+@media (max-width: 1199px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 991px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .bento-container {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-title {
+        font-size: 2.25rem;
+    }
+    
+    .tech-hero {
+        padding-top: 120px;
+        padding-bottom: 60px;
+    }
+    
+    .bento-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.8rem;
+    }
+}
