@@ -5,6 +5,8 @@
 >
 > [示範網站](https://donma.github.io/Omniscient-Gemini3.5-Flash/)
 >
+
+>主要透過 Gemini 3.5 Flash 生成
  
 
 ---
